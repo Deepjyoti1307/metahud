@@ -1,0 +1,96 @@
+import type { ApiError } from "@aroma/shared";
+
+/**
+ * Typed fetch wrapper for the Aroma API.
+ *  - Bearer access token attached from in-memory storage.
+ *  - On a 401, transparently calls POST /api/auth/refresh (HttpOnly cookie)
+ *    once and retries the original request. No second retry — a second 401
+ *    means the session is truly gone.
+ *  - `credentials: "include"` so the HttpOnly refresh cookie is sent cross-site.
+ */
+
+const API_BASE =
+  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_API_URL) ||
+  "http://localhost:4000";
+
+export type ApiToken = string | null;
+
+let accessToken: ApiToken = null;
+/** Set by the login/signup response and by successful refreshes. */
+export function setAccessToken(token: ApiToken): void {
+  accessToken = token;
+}
+
+/** Serialize an API error to a user-safe message. */
+export function apiErrorMessage(err: unknown): string {
+  if (err && typeof err === "object" && "error" in err) {
+    const e = err as ApiError;
+    return e.error?.message ?? "Request failed";
+  }
+  return "Request failed";
+}
+
+async function refreshSession(): Promise<string | null> {
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/refresh`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    setAccessToken(data.accessToken);
+    return data.accessToken as string;
+  } catch {
+    return null;
+  }
+}
+
+interface RequestOptions {
+  method?: string;
+  body?: unknown;
+  /** Send the refresh cookie (login/refresh already do; safe to always include). */
+  auth?: boolean;
+}
+
+export async function api<T = unknown>(
+  path: string,
+  opts: RequestOptions = {},
+  retried = false,
+): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (opts.body !== undefined) headers["Content-Type"] = "application/json";
+  if (opts.auth !== false && accessToken) headers.Authorization = `Bearer ${accessToken}`;
+
+  const res = await fetch(`${API_BASE}${path}`, {
+    method: opts.method ?? "GET",
+    headers,
+    credentials: "include",
+    body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+  });
+
+  // One transparent refresh-and-retry on 401.
+  if (res.status === 401 && !retried) {
+    const newToken = await refreshSession();
+    if (newToken) {
+      return api<T>(path, opts, true);
+    }
+    setAccessToken(null);
+    // Fall through to return the 401 body so the caller can redirect to login.
+  }
+
+  const text = await res.text();
+  const json = text ? JSON.parse(text) : null;
+
+  if (!res.ok) {
+    throw Object.assign(new Error(apiErrorMessage(json) || `HTTP ${res.status}`), {
+      status: res.status,
+      body: json,
+    });
+  }
+
+  return json as T;
+}
+
+export { API_BASE };

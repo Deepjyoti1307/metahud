@@ -29,3 +29,6 @@ logs/
 Thumbs.db
 .idea/
 .vscode/
+
+# TS incremental build info
+*.tsbuildinfo
