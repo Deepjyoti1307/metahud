@@ -123,12 +123,12 @@ model User {
   updatedAt    DateTime   @updatedAt
 
   // Platform
-  salesReps      SalesRep[]
-  leads          Lead[]
+  salesReps        SalesRep[]
+  refreshTokens    RefreshToken[]
   // Merchant side
-  ownedMerchants Merchant[]   @relation("MerchantCreatedBy")
+  ownedMerchants   Merchant[]          @relation("MerchantCreatedBy")
   staffMemberships StaffMembership[]
-  staffInvites   StaffInvite[]
+  staffInvites     StaffInvite[]
 
   @@index([email])
   @@map("User")
@@ -170,7 +170,6 @@ model Merchant {
   store            Store?
   staffMemberships StaffMembership[]
   staffInvites     StaffInvite[]
-  salesReps        SalesRep[]        @relation("RepsCrediting")
   referrals        Referral[]
   leads            Lead[]
   categories       Category[]
@@ -180,7 +179,6 @@ model Merchant {
   themes           Theme[]
   feedback         Feedback[]
   importJobs       ImportJob[]
-  plans            Plan[]
   subscriptions    Subscription[]
   followUps        FollowUpAssignment[]
   auditLogs        AuditLog[]
@@ -257,10 +255,10 @@ model SalesRep {
   teamAdminId   String?
   createdAt     DateTime @default(now())
 
-  user           User             @relation(fields: [userId], references: [id])
-  // Credits are the source of referral (separate from follow-up ownership).
-  creditedMerchants Merchant[]     @relation("RepsCrediting", fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id])
 
+  // Referral credit is tracked via Merchant.creditedRepId / Referral.creditedRepId
+  // (scalars, intentionally immutable) — not a Prisma relation.
   @@map("SalesRep")
 }
 

@@ -1,0 +1,160 @@
+import type { Permission } from "../permissions";
+import type { Role } from "../roles";
+
+/**
+ * API response DTOs. Backend services return these; the frontend api-client
+ * types its calls against them. Safe by design: no password hashes, no
+ * internal tokens, no event payload secrets, no storage credentials.
+ */
+
+export interface UserDTO {
+  id: string;
+  email: string;
+  role: Role;
+  status: "ACTIVE" | "SUSPENDED" | "BLOCKED";
+  createdAt: string; // ISO 8601 UTC
+}
+
+export interface AuthResponse {
+  user: UserDTO;
+  accessToken: string;
+}
+
+export interface StoreDTO {
+  id: string;
+  slug: string;
+  name: string;
+  publishedAt: string | null;
+}
+
+export interface MerchantDTO {
+  id: string;
+  name: string;
+  slug: string;
+  status: "PENDING" | "ACTIVE" | "SUSPENDED";
+  conversion: "NOT_PAID" | "PAID";
+  store: StoreDTO | null;
+}
+
+export interface CategoryDTO {
+  id: string;
+  name: string;
+  slug: string;
+  sortOrder: number;
+}
+
+export interface ProductDTO {
+  id: string;
+  merchantId: string;
+  storeId: string;
+  sku: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  price: string | null; // Decimal serialized as string to avoid float drift
+  stock: number;
+  status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+  categoryId: string;
+  subcategoryId: string | null;
+  mediaCount?: number;
+  updatedAt: string;
+}
+
+/**
+ * Public storefront DTO — the ONLY shape the unauthenticated customer route
+ * may return. Never includes staff, payments, audit logs, private drafts, or
+ * internal merchant IDs beyond the store slug.
+ */
+export interface PublicProductDTO {
+  id: string;
+  slug: string;
+  name: string;
+  sku: string;
+  description: string | null;
+  price: string | null;
+  stock: number;
+  outOfStock: boolean; // derived: stock === 0
+  media: PublicMediaDTO[];
+}
+
+export interface PublicMediaDTO {
+  id: string;
+  type: "IMAGE" | "VIDEO" | "MODEL";
+  url: string;
+  altText: string | null;
+  sortOrder: number;
+}
+
+export interface Paginated<T> {
+  items: T[];
+  page: number;
+  pageSize: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface ImportSummary {
+  totalRows: number;
+  created: number;
+  updated: number;
+  unchanged: number;
+  rejected: number;
+}
+
+export interface ImportRowResultDTO {
+  rowNumber: number;
+  sku: string | null;
+  status: "CREATED" | "UPDATED" | "UNCHANGED" | "REJECTED";
+  reason: string | null;
+  productId: string | null;
+}
+
+export type SubscriptionStatus =
+  | "TRIAL"
+  | "PENDING"
+  | "ACTIVE"
+  | "PAST_DUE"
+  | "CANCEL_SCHEDULED"
+  | "CANCELED"
+  | "SUSPENDED";
+
+export interface SubscriptionDTO {
+  status: SubscriptionStatus;
+  planName: string;
+  currentPeriodStart: string | null;
+  currentPeriodEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+  entitlements: Permission[]; // resolved server-side, e.g. BANNER_UPLOAD
+}
+
+export interface AuditLogDTO {
+  id: string;
+  actorId: string;
+  merchantId: string | null;
+  action: string;
+  entityType: string;
+  entityId: string | null;
+  before: unknown;
+  after: unknown;
+  createdAt: string;
+}
+
+/**
+ * Typed API error envelope. `code` is a stable machine-readable tag; `message`
+ * is safe to show end users. Internal details (SQL, stack, payment payloads)
+ * are NEVER included.
+ */
+export interface ApiError {
+  error: {
+    code:
+      | "VALIDATION_ERROR"
+      | "UNAUTHENTICATED"
+      | "FORBIDDEN"
+      | "NOT_FOUND"
+      | "CONFLICT"
+      | "FILE_TOO_LARGE"
+      | "RATE_LIMITED"
+      | "INTERNAL_ERROR";
+    message: string;
+  };
+}
