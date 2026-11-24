@@ -1,0 +1,578 @@
+// Aroma — multi-tenant digital catalogue SaaS
+// PostgreSQL via Supabase. UUID PKs, UTC timestamps, tenant-scoped composite uniques.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ───────────────────────────────────────────────────────────────
+// Enums
+// ───────────────────────────────────────────────────────────────
+
+enum Role {
+  MAIN_ADMIN
+  SALES_ADMIN
+  SALES_REP
+  CLIENT_ADMIN
+  CLIENT_STAFF
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  BLOCKED
+}
+
+enum MerchantStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum ConversionStatus {
+  NOT_PAID
+  PAID
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  WON
+  LOST
+}
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  MODEL
+}
+
+enum SubscriptionStatus {
+  TRIAL
+  PENDING
+  ACTIVE
+  PAST_DUE
+  CANCEL_SCHEDULED
+  CANCELED
+  SUSPENDED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+}
+
+enum PaymentEventType {
+  FIRST_PAYMENT_SUCCEEDED
+  FIRST_PAYMENT_FAILED
+  RENEWAL_SUCCEEDED
+  RENEWAL_FAILED
+  RETRY_SUCCEEDED
+  CANCEL_REQUESTED
+  PLAN_CHANGE_SCHEDULED
+}
+
+enum PaymentEventStatus {
+  RECEIVED
+  PROCESSING
+  PROCESSED
+  FAILED
+  DUPLICATE
+}
+
+enum ImportJobStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  COMPLETED_WITH_ERRORS
+  FAILED
+}
+
+enum ImportRowStatus {
+  CREATED
+  UPDATED
+  UNCHANGED
+  REJECTED
+}
+
+// ───────────────────────────────────────────────────────────────
+// Identity & Access
+// ───────────────────────────────────────────────────────────────
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String
+  role         Role
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  // Platform
+  salesReps      SalesRep[]
+  leads          Lead[]
+  // Merchant side
+  ownedMerchants Merchant[]   @relation("MerchantCreatedBy")
+  staffMemberships StaffMembership[]
+  staffInvites   StaffInvite[]
+
+  @@index([email])
+  @@map("User")
+}
+
+// Rotating, DB-backed refresh tokens (HttpOnly cookie).
+model RefreshToken {
+  id           String    @id @default(uuid())
+  userId       String
+  tokenHash    String    @unique
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  replacedById String?
+  createdAt    DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("RefreshToken")
+}
+
+// ───────────────────────────────────────────────────────────────
+// Tenant (Merchant / Store)
+// ───────────────────────────────────────────────────────────────
+
+model Merchant {
+  id                String          @id @default(uuid())
+  name              String
+  slug              String          @unique
+  status            MerchantStatus  @default(PENDING)
+  conversion        ConversionStatus @default(NOT_PAID)
+  createdByUserId   String?
+  creditedRepId     String?          // immutable referral credit
+  followUpOwnerId   String?          // separate, reassignable
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  createdBy        User?            @relation("MerchantCreatedBy", fields: [createdByUserId], references: [id])
+  store            Store?
+  staffMemberships StaffMembership[]
+  staffInvites     StaffInvite[]
+  salesReps        SalesRep[]        @relation("RepsCrediting")
+  referrals        Referral[]
+  leads            Lead[]
+  categories       Category[]
+  subcategories    Subcategory[]
+  products         Product[]
+  productMedia     ProductMedia[]
+  themes           Theme[]
+  feedback         Feedback[]
+  importJobs       ImportJob[]
+  plans            Plan[]
+  subscriptions    Subscription[]
+  followUps        FollowUpAssignment[]
+  auditLogs        AuditLog[]
+
+  @@index([status])
+  @@index([creditedRepId])
+  @@map("Merchant")
+}
+
+model Store {
+  id         String     @id @default(uuid())
+  merchantId String     @unique
+  name       String
+  slug       String     @unique
+  publishedAt DateTime?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  merchant    Merchant        @relation(fields: [merchantId], references: [id])
+  themes      Theme[]
+  products    Product[]
+  feedback    Feedback[]
+
+  @@map("Store")
+}
+
+// Tenant membership + scoped permissions.
+model StaffMembership {
+  id         String   @id @default(uuid())
+  merchantId String
+  userId     String
+  // Explicit small permission set, e.g. ["CATALOG_READ","CATALOG_WRITE","CATEGORY_WRITE","MEDIA_WRITE","FEEDBACK_READ"]
+  permissions String[]
+  status     String   @default("ACTIVE")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  merchant Merchant @relation(fields: [merchantId], references: [id])
+  user     User     @relation(fields: [userId], references: [id])
+
+  @@unique([merchantId, userId])
+  @@index([userId])
+  @@map("StaffMembership")
+}
+
+// One-time, expiring staff invite (token hash only).
+model StaffInvite {
+  id           String    @id @default(uuid())
+  merchantId   String
+  email        String
+  permissions  String[]
+  tokenHash    String    @unique
+  invitedById  String?
+  expiresAt    DateTime
+  acceptedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  merchant Merchant @relation(fields: [merchantId], references: [id])
+  invitedBy User?    @relation(fields: [invitedById], references: [id])
+
+  @@index([merchantId, email])
+  @@map("StaffInvite")
+}
+
+// ───────────────────────────────────────────────────────────────
+// Sales & Referral
+// ───────────────────────────────────────────────────────────────
+
+model SalesRep {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  salesId       String   @unique
+  referralToken String   @unique
+  teamAdminId   String?
+  createdAt     DateTime @default(now())
+
+  user           User             @relation(fields: [userId], references: [id])
+  // Credits are the source of referral (separate from follow-up ownership).
+  creditedMerchants Merchant[]     @relation("RepsCrediting", fields: [userId], references: [id])
+
+  @@map("SalesRep")
+}
+
+model Lead {
+  id         String       @id @default(uuid())
+  merchantId String?
+  repId      String?
+  source     String
+  status     LeadStatus  @default(NEW)
+  contact    String?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  merchant     Merchant? @relation(fields: [merchantId], references: [id])
+  followUps    FollowUpAssignment[]
+
+  @@index([status])
+  @@map("Lead")
+}
+
+// Immutable attribution record; corrections create a new history entry.
+model Referral {
+  id              String    @id @default(uuid())
+  merchantId      String
+  creditedRepId   String?
+  originalToken   String?
+  correctedById   String?
+  correctedAt     DateTime?
+  correctionReason String?
+  createdAt       DateTime  @default(now())
+
+  merchant Merchant @relation(fields: [merchantId], references: [id])
+
+  @@index([merchantId])
+  @@map("Referral")
+}
+
+model FollowUpAssignment {
+  id                String   @id @default(uuid())
+  merchantId        String?
+  leadId            String?
+  ownerRepId        String
+  assignedById      String
+  previousOwnerRepId String?
+  assignedAt        DateTime @default(now())
+
+  merchant Merchant? @relation(fields: [merchantId], references: [id])
+  lead     Lead?     @relation(fields: [leadId], references: [id])
+
+  @@index([ownerRepId])
+  @@map("FollowUpAssignment")
+}
+
+// ───────────────────────────────────────────────────────────────
+// Catalogue
+// ───────────────────────────────────────────────────────────────
+
+model Category {
+  id         String     @id @default(uuid())
+  merchantId String
+  name       String
+  slug       String
+  sortOrder  Int        @default(0)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  merchant    Merchant        @relation(fields: [merchantId], references: [id])
+  subcategories Subcategory[]
+  products    Product[]
+
+  @@unique([merchantId, slug])
+  @@map("Category")
+}
+
+model Subcategory {
+  id         String   @id @default(uuid())
+  merchantId String
+  categoryId String
+  name       String
+  slug       String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  merchant Merchant  @relation(fields: [merchantId], references: [id])
+  category Category  @relation(fields: [categoryId], references: [id])
+  products Product[]
+
+  @@unique([categoryId, slug])
+  @@map("Subcategory")
+}
+
+model Product {
+  id            String      @id @default(uuid())
+  merchantId    String
+  storeId       String
+  categoryId    String
+  subcategoryId String?
+  sku           String
+  skuNormalized String
+  name          String
+  slug          String
+  description   String?
+  price         Decimal?    @db.Decimal(10, 2)
+  stock         Int         @default(0)
+  status        ProductStatus @default(DRAFT)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  merchant   Merchant        @relation(fields: [merchantId], references: [id])
+  store      Store           @relation(fields: [storeId], references: [id])
+  category   Category        @relation(fields: [categoryId], references: [id])
+  subcategory Subcategory?   @relation(fields: [subcategoryId], references: [id])
+  media      ProductMedia[]
+
+  // Tenant-scoped SKU uniqueness — the import upsert key.
+  @@unique([merchantId, skuNormalized])
+  @@index([merchantId, status, updatedAt])
+  @@index([merchantId, categoryId, subcategoryId])
+  @@map("Product")
+}
+
+model ProductMedia {
+  id         String   @id @default(uuid())
+  merchantId String
+  productId  String
+  type       MediaType
+  storageKey String
+  mimeType   String
+  size       Int?
+  altText    String?
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  merchant Merchant @relation(fields: [merchantId], references: [id])
+  product  Product  @relation(fields: [productId], references: [id])
+
+  @@index([productId])
+  @@map("ProductMedia")
+}
+
+// ───────────────────────────────────────────────────────────────
+// Theme & Feedback
+// ───────────────────────────────────────────────────────────────
+
+model Theme {
+  id           String    @id @default(uuid())
+  storeId      String
+  merchantId   String
+  draftJson    Json
+  publishedJson Json?
+  publishedAt  DateTime?
+  version      Int       @default(0)
+  updatedAt    DateTime  @updatedAt
+  createdAt    DateTime  @default(now())
+
+  store    Store    @relation(fields: [storeId], references: [id])
+  merchant Merchant @relation(fields: [merchantId], references: [id])
+
+  @@unique([storeId])
+  @@map("Theme")
+}
+
+model Feedback {
+  id         String   @id @default(uuid())
+  merchantId String
+  storeId    String
+  productId  String?
+  name       String?
+  phone      String?
+  message    String
+  createdAt  DateTime @default(now())
+
+  merchant Merchant @relation(fields: [merchantId], references: [id])
+  store    Store    @relation(fields: [storeId], references: [id])
+
+  @@index([merchantId, createdAt])
+  @@map("Feedback")
+}
+
+// ───────────────────────────────────────────────────────────────
+// Plans & Subscriptions
+// ───────────────────────────────────────────────────────────────
+
+model Plan {
+  id              String   @id @default(uuid())
+  name            String
+  price           Decimal  @db.Decimal(10, 2)
+  billingInterval String
+  limitsJson      Json?
+  entitlementsJson Json
+  active          Boolean  @default(true)
+  merchantIds     String[] @default([]) // which merchants are on this plan (simple binding for demo)
+  createdAt       DateTime @default(now())
+
+  subscriptions Subscription[]
+
+  @@map("Plan")
+}
+
+model Subscription {
+  id                  String           @id @default(uuid())
+  merchantId          String
+  planId              String
+  status              SubscriptionStatus @default(TRIAL)
+  currentPeriodStart  DateTime?
+  currentPeriodEnd    DateTime?
+  cancelAtPeriodEnd   Boolean          @default(false)
+  effectiveChangeAt   DateTime?
+  nextPlanId          String?          // scheduled downgrade
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+
+  merchant Merchant      @relation(fields: [merchantId], references: [id])
+  plan     Plan         @relation(fields: [planId], references: [id])
+  payments Payment[]
+  events   PaymentEvent[]
+
+  @@unique([merchantId])
+  @@index([status])
+  @@map("Subscription")
+}
+
+model Payment {
+  id             String        @id @default(uuid())
+  subscriptionId String
+  amount         Decimal       @db.Decimal(10, 2)
+  type           String
+  status         PaymentStatus @default(PENDING)
+  eventId        String?
+  processedAt    DateTime?
+  createdAt      DateTime      @default(now())
+
+  subscription Subscription @relation(fields: [subscriptionId], references: [id])
+
+  @@index([subscriptionId])
+  @@map("Payment")
+}
+
+// Idempotent event inbox — unique eventId is the final concurrency guard.
+model PaymentEvent {
+  id           String             @id @default(uuid())
+  subscriptionId String
+  eventId      String             @unique
+  type         PaymentEventType
+  payloadJson  Json?
+  status       PaymentEventStatus @default(RECEIVED)
+  processedAt  DateTime?
+  failureReason String?
+  createdAt    DateTime           @default(now())
+
+  subscription Subscription @relation(fields: [subscriptionId], references: [id])
+
+  @@index([eventId])
+  @@map("PaymentEvent")
+}
+
+// ───────────────────────────────────────────────────────────────
+// Bulk Imports
+// ───────────────────────────────────────────────────────────────
+
+model ImportJob {
+  id         String        @id @default(uuid())
+  merchantId String
+  fileName   String
+  fileType   String
+  status     ImportJobStatus @default(QUEUED)
+  totalsJson Json
+  createdById String?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  merchant Merchant         @relation(fields: [merchantId], references: [id])
+  rows     ImportRowResult[]
+
+  @@index([merchantId, createdAt])
+  @@map("ImportJob")
+}
+
+model ImportRowResult {
+  id         String          @id @default(uuid())
+  jobId      String
+  rowNumber  Int
+  sku        String?
+  status     ImportRowStatus
+  reason     String?
+  productId  String?
+  createdAt  DateTime        @default(now())
+
+  job ImportJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@map("ImportRowResult")
+}
+
+// ───────────────────────────────────────────────────────────────
+// Audit
+// ───────────────────────────────────────────────────────────────
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  actorUserId String
+  merchantId  String?
+  action      String
+  entityType  String
+  entityId    String?
+  beforeJson  Json?
+  afterJson   Json?
+  createdAt   DateTime @default(now())
+
+  merchant Merchant? @relation(fields: [merchantId], references: [id])
+
+  @@index([actorUserId])
+  @@index([createdAt])
+  @@map("AuditLog")
+}
