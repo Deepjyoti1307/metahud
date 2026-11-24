@@ -1,0 +1,31 @@
+# Spec documents (local only, not pushed)
+docs/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Build / output
+dist/
+build/
+out/
+.next/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Media / uploads
+uploads/
+media/
+
+# Logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
