@@ -5,6 +5,8 @@ import cookieParser from "cookie-parser";
 import { env, isDemoMode } from "./config/env";
 import { authRouter } from "./modules/auth/auth.routes";
 import { staffRouter } from "./modules/staff/staff.routes";
+import { catalogueRouter } from "./modules/catalogue/catalogue.routes";
+import { storefrontRouter } from "./modules/storefront/storefront.routes";
 import { notFoundHandler, errorHandler } from "./middleware/errorHandler";
 import { prisma } from "./lib/prisma";
 
@@ -46,6 +48,8 @@ function createApp() {
 
   app.use("/api/auth", authRouter());
   app.use("/api", staffRouter());
+  app.use("/api", catalogueRouter());
+  app.use("/api", storefrontRouter());
 
   // ── Later-day domain modules mount here ────────────────────
   // app.use("/api/catalog", catalogRouter());

@@ -36,11 +36,25 @@ export interface MerchantDTO {
   store: StoreDTO | null;
 }
 
+export interface SubcategoryDTO {
+  id: string;
+  merchantId: string;
+  categoryId: string;
+  name: string;
+  slug: string;
+  createdAt: string;
+  productCount?: number;
+}
+
 export interface CategoryDTO {
   id: string;
+  merchantId: string;
   name: string;
   slug: string;
   sortOrder: number;
+  createdAt: string;
+  subcategories?: SubcategoryDTO[];
+  productCount?: number;
 }
 
 export interface ProductDTO {
@@ -48,6 +62,7 @@ export interface ProductDTO {
   merchantId: string;
   storeId: string;
   sku: string;
+  skuNormalized: string;
   name: string;
   slug: string;
   description: string | null;
@@ -56,8 +71,31 @@ export interface ProductDTO {
   status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   categoryId: string;
   subcategoryId: string | null;
+  category?: { id: string; name: string; slug: string };
+  subcategory?: { id: string; name: string; slug: string } | null;
   mediaCount?: number;
+  createdAt: string;
   updatedAt: string;
+}
+
+export interface PublicStoreDTO {
+  name: string;
+  slug: string;
+  publishedAt: string | null;
+  theme: unknown | null;
+}
+
+export interface PublicSubcategoryDTO {
+  id: string;
+  name: string;
+  slug: string;
+}
+
+export interface PublicCategoryDTO {
+  id: string;
+  name: string;
+  slug: string;
+  subcategories: PublicSubcategoryDTO[];
 }
 
 /**
@@ -74,6 +112,8 @@ export interface PublicProductDTO {
   price: string | null;
   stock: number;
   outOfStock: boolean; // derived: stock === 0
+  category?: { id: string; name: string; slug: string };
+  subcategory?: { id: string; name: string; slug: string } | null;
   media: PublicMediaDTO[];
 }
 

@@ -29,6 +29,30 @@ export type ProductCreateInput = z.infer<typeof productCreateSchema>;
 export const productUpdateSchema = productCreateSchema.partial();
 export type ProductUpdateInput = z.infer<typeof productUpdateSchema>;
 
+export const productQuerySchema = z.object({
+  page: z.coerce.number().int().positive().default(1),
+  pageSize: z.coerce.number().int().positive().max(100).default(25),
+  search: z.string().trim().optional(),
+  categoryId: z.string().uuid().optional(),
+  subcategoryId: z.string().uuid().optional(),
+  stock: z.enum(["ALL", "IN_STOCK", "OUT_OF_STOCK"]).default("ALL"),
+  status: z.enum(["ALL", "DRAFT", "PUBLISHED", "ARCHIVED"]).default("ALL"),
+  sortBy: z.enum(["name", "price", "stock", "updatedAt"]).default("updatedAt"),
+  sortOrder: z.enum(["asc", "desc"]).default("desc"),
+});
+export type ProductQueryInput = z.infer<typeof productQuerySchema>;
+
+export const publicProductQuerySchema = z.object({
+  page: z.coerce.number().int().positive().default(1),
+  pageSize: z.coerce.number().int().positive().max(100).default(24),
+  search: z.string().trim().optional(),
+  categorySlug: z.string().trim().optional(),
+  subcategorySlug: z.string().trim().optional(),
+  sortBy: z.enum(["name", "price", "updatedAt"]).default("updatedAt"),
+  sortOrder: z.enum(["asc", "desc"]).default("desc"),
+});
+export type PublicProductQueryInput = z.infer<typeof publicProductQuerySchema>;
+
 /**
  * A single row of a CSV/XLSX import file. All values arrive as strings from
  * the parser; this schema encodes the *per-row* validation. A row failing
