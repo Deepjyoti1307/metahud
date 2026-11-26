@@ -15,10 +15,10 @@ import { authenticate } from "../../middleware/authenticate";
 import { signup, login, rotateRefreshToken, logout } from "./authService";
 import { env } from "../../config/env";
 
-const REFRESH_COOKIE = "aroma_refresh";
+export const REFRESH_COOKIE = "aroma_refresh";
 
 /** Refresh cookie: HttpOnly + Secure (prod) + cross-site for Vercel → Railway. */
-function refreshCookieOpts() {
+export function refreshCookieOpts() {
   const secure = env.APP_URL.startsWith("https://");
   const sameSite: "none" | "lax" = secure ? "none" : "lax";
   return {

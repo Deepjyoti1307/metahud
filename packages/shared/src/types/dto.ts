@@ -139,6 +139,33 @@ export interface AuditLogDTO {
   createdAt: string;
 }
 
+export interface StaffMemberDTO {
+  id: string;
+  userId: string;
+  merchantId: string;
+  email: string;
+  role: Role;
+  permissions: Permission[];
+  status: string;
+  createdAt: string;
+}
+
+export interface StaffInviteDTO {
+  id: string;
+  merchantId: string;
+  email: string;
+  permissions: Permission[];
+  expiresAt: string;
+  acceptedAt: string | null;
+  createdAt: string;
+  inviteToken?: string; // Only returned on creation
+}
+
+export interface StaffListDTO {
+  members: StaffMemberDTO[];
+  invites: StaffInviteDTO[];
+}
+
 /**
  * Typed API error envelope. `code` is a stable machine-readable tag; `message`
  * is safe to show end users. Internal details (SQL, stack, payment payloads)

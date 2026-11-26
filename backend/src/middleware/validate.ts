@@ -10,9 +10,12 @@ type Part = "body" | "query" | "params";
  * Validation errors become a 400 VALIDATION_ERROR with per-field messages.
  */
 export function validate(
-  part: Part,
-  schema: ZodTypeAny,
+  partOrSchema: Part | ZodTypeAny,
+  maybeSchema?: ZodTypeAny,
 ): (req: Request, res: Response, next: NextFunction) => void {
+  const part: Part = typeof partOrSchema === "string" ? partOrSchema : "body";
+  const schema: ZodTypeAny = typeof partOrSchema === "string" ? maybeSchema! : partOrSchema;
+
   return (req, _res, next) => {
     const result = schema.safeParse(req[part]);
     if (!result.success) {

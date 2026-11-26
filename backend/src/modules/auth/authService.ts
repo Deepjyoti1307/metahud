@@ -46,7 +46,7 @@ function toUserDTO(user: {
   };
 }
 
-async function issueTokens(
+export async function issueTokens(
   userId: string,
   role: Role,
   email: string,

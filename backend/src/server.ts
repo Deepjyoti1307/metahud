@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { env, isDemoMode } from "./config/env";
 import { authRouter } from "./modules/auth/auth.routes";
+import { staffRouter } from "./modules/staff/staff.routes";
 import { notFoundHandler, errorHandler } from "./middleware/errorHandler";
 import { prisma } from "./lib/prisma";
 
@@ -44,6 +45,7 @@ function createApp() {
   });
 
   app.use("/api/auth", authRouter());
+  app.use("/api", staffRouter());
 
   // ── Later-day domain modules mount here ────────────────────
   // app.use("/api/catalog", catalogRouter());
