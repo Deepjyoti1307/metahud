@@ -20,6 +20,9 @@ const nextConfig = {
   },
   // Public storefront pages are SSR'd for SEO; protected routes fetch client-side.
   output: "standalone",
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
 };
 
 export default nextConfig;

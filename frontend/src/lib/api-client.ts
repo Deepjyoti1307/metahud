@@ -16,9 +16,16 @@ const API_BASE =
 export type ApiToken = string | null;
 
 let accessToken: ApiToken = null;
+let activeMerchantId: string | null = null;
+
 /** Set by the login/signup response and by successful refreshes. */
 export function setAccessToken(token: ApiToken): void {
   accessToken = token;
+}
+
+/** Set by the active store selection in AuthContext. */
+export function setActiveMerchantId(merchantId: string | null): void {
+  activeMerchantId = merchantId;
 }
 
 /** Serialize an API error to a user-safe message. */
@@ -50,6 +57,9 @@ async function refreshSession(): Promise<string | null> {
 interface RequestOptions {
   method?: string;
   body?: unknown;
+  headers?: Record<string, string>;
+  /** Explicit merchant ID context, overrides activeMerchantId. */
+  merchantId?: string;
   /** Send the refresh cookie (login/refresh already do; safe to always include). */
   auth?: boolean;
 }
@@ -59,9 +69,14 @@ export async function api<T = unknown>(
   opts: RequestOptions = {},
   retried = false,
 ): Promise<T> {
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = { ...(opts.headers ?? {}) };
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
   if (opts.auth !== false && accessToken) headers.Authorization = `Bearer ${accessToken}`;
+
+  const targetMerchantId = opts.merchantId || activeMerchantId;
+  if (targetMerchantId && !headers["x-merchant-id"]) {
+    headers["x-merchant-id"] = targetMerchantId;
+  }
 
   const res = await fetch(`${API_BASE}${path}`, {
     method: opts.method ?? "GET",

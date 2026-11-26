@@ -7,7 +7,7 @@ import { useAuth, homeForRole } from "@/lib/auth-context";
 import { apiErrorMessage } from "@/lib/api-client";
 import { Button, Input, Label } from "@/components/ui";
 
-export default function SignupPage() {
+function SignupForm() {
   const { signup } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -104,5 +104,13 @@ export default function SignupPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function SignupPage() {
+  return (
+    <React.Suspense fallback={<div className="p-8 text-center text-sm text-muted-foreground">Loading signup...</div>}>
+      <SignupForm />
+    </React.Suspense>
   );
 }

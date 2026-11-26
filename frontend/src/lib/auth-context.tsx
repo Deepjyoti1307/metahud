@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   setAccessToken,
+  setActiveMerchantId as setApiClientMerchantId,
   api,
 } from "./api-client";
 import type { Permission, Role, UserDTO } from "@aroma/shared";
@@ -58,6 +59,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [memberships, setMemberships] = React.useState<MerchantMembership[]>([]);
   const [activeMerchantId, setActiveMerchantId] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    setApiClientMerchantId(activeMerchantId);
+  }, [activeMerchantId]);
 
   React.useEffect(() => {
     // Hydrate from an existing refresh cookie via /me. If unauthenticated we
