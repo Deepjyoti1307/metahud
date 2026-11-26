@@ -24,6 +24,7 @@ const config: Config = {
         accent: {
           DEFAULT: "hsl(var(--accent))",
           violet: "hsl(var(--accent-violet))",
+          "violet-bright": "hsl(var(--accent-violet-bright))",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",

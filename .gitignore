@@ -9,7 +9,7 @@ npm-debug.log*
 dist/
 build/
 out/
-.next/
+.next*/
 
 # Environment
 .env

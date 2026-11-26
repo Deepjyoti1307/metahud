@@ -146,6 +146,9 @@ export interface WaveGridBackgroundProps {
   waveMaxHeight?: number;
   /** Per-cube positional jitter. Defaults to 0.2. */
   waveJitter?: number;
+  /** Height of each cube (world units). Higher = taller pillar grid; lower =
+   * finer, more background-like texture. Defaults to 3. */
+  cubeHeight?: number;
   /** Emit gentle random ripples while the cursor is idle. Defaults to true. */
   autoAnimate?: boolean;
   /** Apply the vignette + RGB-shift post-processing pass. Defaults to true. */
@@ -164,6 +167,7 @@ export function WaveGridBackground({
   waveWidth = 3.0,
   waveMaxHeight = 0.4,
   waveJitter = 0.2,
+  cubeHeight = 3,
   autoAnimate = true,
   vignette = true,
 }: WaveGridBackgroundProps) {
@@ -203,7 +207,6 @@ export function WaveGridBackground({
     if (!container || !canvas) return;
 
     const cubeWidth = 0.8;
-    const cubeHeight = 3;
     const gap = 0.01;
     const bounds = gridSize * (cubeWidth + gap);
 
@@ -529,7 +532,7 @@ export function WaveGridBackground({
     // Scene is built once; live values flow through propsRef. Rebuild only when
     // structural inputs change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gridSize, vignette]);
+  }, [gridSize, cubeHeight, vignette]);
 
   return (
     <div ref={containerRef} className={cn("relative h-full w-full overflow-hidden", className)}>

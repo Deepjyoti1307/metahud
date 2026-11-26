@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth, homeForRole } from "@/lib/auth-context";
 import { apiErrorMessage } from "@/lib/api-client";
-import { Button, Input, Label, Card } from "@/components/ui";
+import { Button, Input, Label } from "@/components/ui";
 
 export default function SignupPage() {
   const { signup } = useAuth();
@@ -34,13 +34,23 @@ export default function SignupPage() {
   }
 
   return (
-    <Card>
+    <div>
+      <div className="mb-9">
+        <p className="mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.35em] text-muted-foreground">
+          <span className="inline-block h-px w-8 bg-accent-violet-bright/60" aria-hidden="true" />
+          Create a store
+        </p>
+        <h1 className="font-display text-4xl leading-tight tracking-tight text-foreground">Open your store.</h1>
+        <p className="mt-3 text-sm text-secondary">
+          Create a merchant account — your catalogue, theme, and team come with it.
+        </p>
+      </div>
       {ref && (
-        <p className="mb-4 rounded-md border border-border bg-panel-2 px-3 py-2 text-xs text-muted-foreground">
+        <p className="mb-7 rounded-xl border border-border bg-panel px-4 py-3 text-xs leading-relaxed text-muted-foreground">
           Referring link detected — your store will be attributed to the referring sales rep.
         </p>
       )}
-      <form onSubmit={submit} className="space-y-4">
+      <form onSubmit={submit} className="space-y-6">
         <div className="space-y-1.5">
           <Label htmlFor="merchantName">Store name</Label>
           <Input
@@ -77,17 +87,22 @@ export default function SignupPage() {
 
         {error && <p className="text-sm text-destructive">{error}</p>}
 
-        <Button type="submit" disabled={busy} className="w-full">
+        <Button type="submit" disabled={busy} className="h-12 w-full text-sm">
           {busy ? "Creating store…" : "Create store"}
         </Button>
       </form>
 
-      <p className="mt-4 text-center text-sm text-muted-foreground">
-        Already have an account?{" "}
-        <Link href="/login" className="text-accent-foreground underline">
-          Sign in
-        </Link>
-      </p>
-    </Card>
+      <div className="mt-8 border-t hairline pt-5">
+        <p className="text-sm text-muted-foreground">
+          Already have an account?{" "}
+          <Link
+            href="/login"
+            className="font-medium text-foreground underline-offset-4 hover:underline"
+          >
+            Sign in
+          </Link>
+        </p>
+      </div>
+    </div>
   );
 }
