@@ -19,7 +19,7 @@ describe("Phase 2: Catalogue, Categories, Products & SKU Normalization", () => {
     // Login as Merchant A
     const resA = await request(app)
       .post("/api/auth/login")
-      .send({ email: "merchant.a@aroma.demo", password: "aroma1234" });
+      .send({ email: "merchant.a@aroma.com", password: "aroma1234" });
     expect(resA.status).toBe(200);
     merchantAToken = resA.body.accessToken;
 
@@ -31,7 +31,7 @@ describe("Phase 2: Catalogue, Categories, Products & SKU Normalization", () => {
     // Login as Merchant B
     const resB = await request(app)
       .post("/api/auth/login")
-      .send({ email: "merchant.b@aroma.demo", password: "aroma1234" });
+      .send({ email: "merchant.b@aroma.com", password: "aroma1234" });
     expect(resB.status).toBe(200);
     merchantBToken = resB.body.accessToken;
 
@@ -43,7 +43,7 @@ describe("Phase 2: Catalogue, Categories, Products & SKU Normalization", () => {
     // Login as Staff A (holds CATALOG_READ, CATALOG_WRITE, but NOT CATEGORY_WRITE)
     const resStaff = await request(app)
       .post("/api/auth/login")
-      .send({ email: "staff.a@aroma.demo", password: "aroma1234" });
+      .send({ email: "staff@aroma.com", password: "aroma1234" });
     expect(resStaff.status).toBe(200);
     staffAToken = resStaff.body.accessToken;
   }, 45000);

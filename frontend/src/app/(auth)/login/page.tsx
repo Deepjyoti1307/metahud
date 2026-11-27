@@ -62,7 +62,7 @@ export default function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@aroma.demo"
+            placeholder="you@aroma.com"
             className="w-full border-b border-border bg-transparent pb-2.5 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-foreground"
           />
         </div>
@@ -117,15 +117,22 @@ export default function LoginPage() {
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {[
-            { label: "Platform", email: "admin@aroma.demo" },
-            { label: "Sales rep", email: "repa@aroma.demo" },
-            { label: "Merchant", email: "merchant.a@aroma.demo" },
+            { label: "Admin", email: "admin@aroma.com" },
+            { label: "Sales", email: "sales@aroma.com" },
+            { label: "Rep A", email: "repa@aroma.com" },
+            { label: "Rep B", email: "repb@aroma.com" },
+            { label: "Merchant A", email: "merchant.a@aroma.com" },
+            { label: "Merchant B", email: "merchant.b@aroma.com" },
+            { label: "Staff", email: "staff@aroma.com" },
           ].map((d) => (
             <button
               key={d.email}
               type="button"
-              onClick={() => setEmail(d.email)}
-              className="rounded-capsule border border-border bg-panel-2 px-3.5 py-1.5 text-xs font-medium text-secondary transition-colors hover:border-foreground hover:text-foreground"
+              onClick={() => {
+                setEmail(d.email);
+                setPassword("aroma1234");
+              }}
+              className="rounded-capsule border border-border bg-panel-2 px-3 py-1 text-xs font-medium text-secondary transition-colors hover:border-foreground hover:text-foreground"
             >
               {d.label}
             </button>

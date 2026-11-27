@@ -18,7 +18,7 @@ describe("Phase 3: Public Storefront API & Published Boundary", () => {
     // Login as Merchant A
     const resA = await request(app)
       .post("/api/auth/login")
-      .send({ email: "merchant.a@aroma.demo", password: "aroma1234" });
+      .send({ email: "merchant.a@aroma.com", password: "aroma1234" });
     expect(resA.status).toBe(200);
     merchantAToken = resA.body.accessToken;
 
@@ -30,7 +30,7 @@ describe("Phase 3: Public Storefront API & Published Boundary", () => {
     // Login as Merchant B
     const resB = await request(app)
       .post("/api/auth/login")
-      .send({ email: "merchant.b@aroma.demo", password: "aroma1234" });
+      .send({ email: "merchant.b@aroma.com", password: "aroma1234" });
     expect(resB.status).toBe(200);
     merchantBToken = resB.body.accessToken;
 
@@ -132,8 +132,9 @@ describe("Phase 3: Public Storefront API & Published Boundary", () => {
   });
 
   it("3. Public products query returns PUBLISHED products and strictly omits DRAFT products", async () => {
+    // Filter specifically by search or category to ensure targeted verification despite 1000+ imported items
     const res = await request(app).get(
-      "/api/public/stores/demo-furniture/products?page=1&pageSize=50",
+      `/api/public/stores/demo-furniture/products?search=Scandinavian&pageSize=50`,
     );
 
     expect(res.status).toBe(200);

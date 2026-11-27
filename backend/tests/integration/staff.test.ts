@@ -16,7 +16,7 @@ describe("Phase 1: Staff Invites, RBAC & Tenant Isolation", () => {
     // Login as Merchant A (Client Admin)
     const resA = await request(app)
       .post("/api/auth/login")
-      .send({ email: "merchant.a@aroma.demo", password: "aroma1234" });
+      .send({ email: "merchant.a@aroma.com", password: "aroma1234" });
     expect(resA.status).toBe(200);
     merchantAToken = resA.body.accessToken;
 
@@ -28,7 +28,7 @@ describe("Phase 1: Staff Invites, RBAC & Tenant Isolation", () => {
     // Login as Merchant B (Client Admin)
     const resB = await request(app)
       .post("/api/auth/login")
-      .send({ email: "merchant.b@aroma.demo", password: "aroma1234" });
+      .send({ email: "merchant.b@aroma.com", password: "aroma1234" });
     expect(resB.status).toBe(200);
     merchantBToken = resB.body.accessToken;
 
@@ -40,7 +40,7 @@ describe("Phase 1: Staff Invites, RBAC & Tenant Isolation", () => {
     // Login as Staff A (Client Staff under Merchant A)
     const resStaff = await request(app)
       .post("/api/auth/login")
-      .send({ email: "staff.a@aroma.demo", password: "aroma1234" });
+      .send({ email: "staff@aroma.com", password: "aroma1234" });
     expect(resStaff.status).toBe(200);
     staffAToken = resStaff.body.accessToken;
   }, 45000);
@@ -55,8 +55,8 @@ describe("Phase 1: Staff Invites, RBAC & Tenant Isolation", () => {
     expect(res.body.ok).toBe(true);
     expect(Array.isArray(res.body.data.members)).toBe(true);
     const emails = res.body.data.members.map((m: { email: string }) => m.email);
-    expect(emails).toContain("merchant.a@aroma.demo");
-    expect(emails).toContain("staff.a@aroma.demo");
+    expect(emails).toContain("merchant.a@aroma.com");
+    expect(emails).toContain("staff@aroma.com");
   });
 
   it("2. Cross-tenant isolation: Merchant B cannot access Merchant A staff list", async () => {
@@ -83,7 +83,7 @@ describe("Phase 1: Staff Invites, RBAC & Tenant Isolation", () => {
       .set("Authorization", `Bearer ${staffAToken}`)
       .set("x-merchant-id", merchantAId)
       .send({
-        email: "rogue.invite@aroma.demo",
+        email: "rogue.invite@aroma.com",
         permissions: ["CATALOG_READ"],
       });
     expect(inviteRes.status).toBe(403);
@@ -95,7 +95,7 @@ describe("Phase 1: Staff Invites, RBAC & Tenant Isolation", () => {
       .set("Authorization", `Bearer ${merchantAToken}`)
       .set("x-merchant-id", merchantAId)
       .send({
-        email: "billing.attempt@aroma.demo",
+        email: "billing.attempt@aroma.com",
         permissions: ["BILLING_READ"], // Prohibited!
       });
 
@@ -104,7 +104,7 @@ describe("Phase 1: Staff Invites, RBAC & Tenant Isolation", () => {
   });
 
   let inviteToken: string;
-  const testNewEmail = `new.hire.${Date.now()}@aroma.demo`;
+  const testNewEmail = `new.hire.${Date.now()}@aroma.com`;
 
   it("5. Merchant A creates a valid staff invite with hashed token", async () => {
     const res = await request(app)
@@ -202,7 +202,7 @@ describe("Phase 1: Staff Invites, RBAC & Tenant Isolation", () => {
       .set("x-merchant-id", merchantAId);
 
     const owner = listRes.body.data.members.find(
-      (m: { email: string }) => m.email === "merchant.a@aroma.demo",
+      (m: { email: string }) => m.email === "merchant.a@aroma.com",
     );
     expect(owner).toBeDefined();
 

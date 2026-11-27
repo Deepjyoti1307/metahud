@@ -206,6 +206,34 @@ export interface StaffListDTO {
   invites: StaffInviteDTO[];
 }
 
+export interface ImportJobTotals {
+  total: number;
+  created: number;
+  updated: number;
+  unchanged: number;
+  rejected: number;
+}
+
+export interface ImportRowResultDTO {
+  id: string;
+  rowNumber: number;
+  sku: string | null;
+  status: "CREATED" | "UPDATED" | "UNCHANGED" | "REJECTED";
+  reason: string | null;
+  productId: string | null;
+}
+
+export interface ImportJobDTO {
+  id: string;
+  merchantId: string;
+  fileName: string;
+  fileType: string;
+  status: "QUEUED" | "PROCESSING" | "COMPLETED" | "COMPLETED_WITH_ERRORS" | "FAILED";
+  totals: ImportJobTotals;
+  createdAt: string;
+  updatedAt: string;
+}
+
 /**
  * Typed API error envelope. `code` is a stable machine-readable tag; `message`
  * is safe to show end users. Internal details (SQL, stack, payment payloads)

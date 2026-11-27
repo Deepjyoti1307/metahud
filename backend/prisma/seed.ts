@@ -77,15 +77,19 @@ async function main() {
   });
 
   // ── Platform & sales users ───────────────────────────────
-  await upsertUser("admin@aroma.demo", Role.MAIN_ADMIN, "Main Admin");
-  const salesAdmin = await upsertUser("salesadmin@aroma.demo", Role.SALES_ADMIN, "Sales Admin");
+  await upsertUser("admin@aroma.com", Role.MAIN_ADMIN, "Main Admin");
+  const salesAdmin = await upsertUser("sales@aroma.com", Role.SALES_ADMIN, "Sales Admin");
 
-  const repA = await upsertUser("repa@aroma.demo", Role.SALES_REP, "Rep A");
-  const repB = await upsertUser("repb@aroma.demo", Role.SALES_REP, "Rep B");
+  const repA = await upsertUser("repa@aroma.com", Role.SALES_REP, "Rep A");
+  const repB = await upsertUser("repb@aroma.com", Role.SALES_REP, "Rep B");
 
   await prisma.salesRep.upsert({
-    where: { userId: repA.id },
-    update: {},
+    where: { salesId: "REP-A-001" },
+    update: {
+      userId: repA.id,
+      teamAdminId: salesAdmin.id,
+      referralToken: "ref-a-demo-token",
+    },
     create: {
       userId: repA.id,
       salesId: "REP-A-001",
@@ -94,8 +98,12 @@ async function main() {
     },
   });
   await prisma.salesRep.upsert({
-    where: { userId: repB.id },
-    update: {},
+    where: { salesId: "REP-B-001" },
+    update: {
+      userId: repB.id,
+      teamAdminId: salesAdmin.id,
+      referralToken: "ref-b-demo-token",
+    },
     create: {
       userId: repB.id,
       salesId: "REP-B-001",
@@ -106,7 +114,7 @@ async function main() {
 
   // ── Merchant A: Demo Furniture (Pro) ─────────────────────
   await seedMerchant({
-    email: "merchant.a@aroma.demo",
+    email: "merchant.a@aroma.com",
     name: "Demo Furniture",
     plan: pro,
     creditedRepId: repA.id, // sourced by Rep A (demo: credit vs follow-up)
@@ -115,7 +123,7 @@ async function main() {
 
   // ── Merchant B: Demo Living (Starter) ────────────────────
   await seedMerchant({
-    email: "merchant.b@aroma.demo",
+    email: "merchant.b@aroma.com",
     name: "Demo Living",
     plan: starter,
     creditedRepId: null, // direct signup — no rep credit
@@ -127,7 +135,7 @@ async function main() {
     where: { name: "Demo Furniture" },
     include: { store: true },
   });
-  const staff = await upsertUser("staff.a@aroma.demo", Role.CLIENT_STAFF, "Staff A");
+  const staff = await upsertUser("staff@aroma.com", Role.CLIENT_STAFF, "Staff A");
   if (merchantA) {
     await prisma.staffMembership.upsert({
       where: { merchantId_userId: { merchantId: merchantA.id, userId: staff.id } },
@@ -144,13 +152,13 @@ async function main() {
 
   console.log("\nSeed complete. Demo accounts (all use password: %s):", DEMO_PASSWORD);
   console.table([
-    { role: "Main Admin", email: "admin@aroma.demo" },
-    { role: "Sales Admin", email: "salesadmin@aroma.demo" },
-    { role: "Sales Rep A", email: "repa@aroma.demo" },
-    { role: "Sales Rep B", email: "repb@aroma.demo" },
-    { role: "Client Admin (Furniture/Pro)", email: "merchant.a@aroma.demo" },
-    { role: "Client Staff (Furniture, no billing)", email: "staff.a@aroma.demo" },
-    { role: "Client Admin (Living/Starter)", email: "merchant.b@aroma.demo" },
+    { role: "Main Admin", email: "admin@aroma.com" },
+    { role: "Sales Admin", email: "sales@aroma.com" },
+    { role: "Sales Rep A", email: "repa@aroma.com" },
+    { role: "Sales Rep B", email: "repb@aroma.com" },
+    { role: "Client Admin (Furniture/Pro)", email: "merchant.a@aroma.com" },
+    { role: "Client Staff (Furniture, no billing)", email: "staff@aroma.com" },
+    { role: "Client Admin (Living/Starter)", email: "merchant.b@aroma.com" },
   ]);
   console.log("\nReferral demo: rep-a-demo-token credits Demo Furniture; follow-up is with Rep B, credit stays Rep A.");
 }

@@ -23,6 +23,10 @@ export function setAccessToken(token: ApiToken): void {
   accessToken = token;
 }
 
+export function getAccessToken(): ApiToken {
+  return accessToken;
+}
+
 /** Set by the active store selection in AuthContext. */
 export function setActiveMerchantId(merchantId: string | null): void {
   activeMerchantId = merchantId;

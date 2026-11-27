@@ -1,0 +1,1051 @@
+sku,name,category,subcategory,price,stock
+PROD-00001,"Lighting Item 1","Lighting","Table Lamps",22.49,2
+PROD-00002,"Decor Item 2","Decor","Rugs",24.99,3
+PROD-00003,"Bedroom Item 3","Bedroom","Mattresses",27.49,4
+PROD-00004,"Office Item 4","Office","Office Chairs",29.99,5
+PROD-00005,"Dining Item 5","Dining","Sideboards",32.49,6
+PROD-00006,"Furniture Item 6","Furniture","Tables",34.99,7
+PROD-00007,"Lighting Item 7","Lighting","Table Lamps",37.49,8
+PROD-00008,"Decor Item 8","Decor","Rugs",39.99,9
+PROD-00009,"Bedroom Item 9","Bedroom","Mattresses",42.49,10
+PROD-00010,"Office Item 10","Office","Office Chairs",44.99,11
+PROD-00011,"Dining Item 11","Dining","Sideboards",47.49,12
+PROD-00012,"Furniture Item 12","Furniture","Sofas",49.99,13
+PROD-00013,"Lighting Item 13","Lighting","Table Lamps",52.49,14
+PROD-00014,"Decor Item 14","Decor","Rugs",54.99,15
+PROD-00015,"Bedroom Item 15","Bedroom","Mattresses",57.49,16
+PROD-00016,"Office Item 16","Office","Office Chairs",59.99,17
+PROD-00017,"Dining Item 17","Dining","Sideboards",62.49,18
+PROD-00018,"Furniture Item 18","Furniture","Tables",64.99,19
+PROD-00019,"Lighting Item 19","Lighting","Table Lamps",67.49,20
+PROD-00020,"Decor Item 20","Decor","Rugs",69.99,21
+PROD-00021,"Bedroom Item 21","Bedroom","Mattresses",72.49,22
+PROD-00022,"Office Item 22","Office","Office Chairs",74.99,23
+PROD-00023,"Dining Item 23","Dining","Sideboards",77.49,24
+PROD-00024,"Furniture Item 24","Furniture","Sofas",79.99,25
+PROD-00025,"Lighting Item 25","Lighting","Table Lamps",82.49,26
+PROD-00026,"Decor Item 26","Decor","Rugs",84.99,27
+PROD-00027,"Bedroom Item 27","Bedroom","Mattresses",87.49,28
+PROD-00028,"Office Item 28","Office","Office Chairs",89.99,29
+PROD-00029,"Dining Item 29","Dining","Sideboards",92.49,30
+PROD-00030,"Furniture Item 30","Furniture","Tables",94.99,31
+PROD-00031,"Lighting Item 31","Lighting","Table Lamps",97.49,32
+PROD-00032,"Decor Item 32","Decor","Rugs",99.99,33
+PROD-00033,"Bedroom Item 33","Bedroom","Mattresses",102.49,34
+PROD-00034,"Office Item 34","Office","Office Chairs",104.99,35
+PROD-00035,"Dining Item 35","Dining","Sideboards",107.49,36
+PROD-00036,"Furniture Item 36","Furniture","Sofas",109.99,37
+PROD-00037,"Lighting Item 37","Lighting","Table Lamps",112.49,38
+PROD-00038,"Decor Item 38","Decor","Rugs",114.99,39
+PROD-00039,"Bedroom Item 39","Bedroom","Mattresses",117.49,40
+PROD-00040,"Office Item 40","Office","Office Chairs",119.99,41
+PROD-00041,"Dining Item 41","Dining","Sideboards",122.49,42
+PROD-00042,"Furniture Item 42","Furniture","Tables",124.99,43
+PROD-00043,"Lighting Item 43","Lighting","Table Lamps",127.49,44
+PROD-00044,"Decor Item 44","Decor","Rugs",129.99,45
+PROD-00045,"Bedroom Item 45","Bedroom","Mattresses",132.49,46
+PROD-00046,"Office Item 46","Office","Office Chairs",134.99,47
+PROD-00047,"Dining Item 47","Dining","Sideboards",137.49,48
+PROD-00048,"Furniture Item 48","Furniture","Sofas",139.99,49
+PROD-00049,"Lighting Item 49","Lighting","Table Lamps",142.49,50
+PROD-00050,"Decor Item 50","Decor","Rugs",144.99,1
+PROD-00051,"Bedroom Item 51","Bedroom","Mattresses",147.49,2
+PROD-00052,"Office Item 52","Office","Office Chairs",149.99,3
+PROD-00053,"Dining Item 53","Dining","Sideboards",152.49,4
+PROD-00054,"Furniture Item 54","Furniture","Tables",154.99,5
+PROD-00055,"Lighting Item 55","Lighting","Table Lamps",157.49,6
+PROD-00056,"Decor Item 56","Decor","Rugs",159.99,7
+PROD-00057,"Bedroom Item 57","Bedroom","Mattresses",162.49,8
+PROD-00058,"Office Item 58","Office","Office Chairs",164.99,9
+PROD-00059,"Dining Item 59","Dining","Sideboards",167.49,10
+PROD-00060,"Furniture Item 60","Furniture","Sofas",169.99,11
+PROD-00061,"Lighting Item 61","Lighting","Table Lamps",172.49,12
+PROD-00062,"Decor Item 62","Decor","Rugs",174.99,13
+PROD-00063,"Bedroom Item 63","Bedroom","Mattresses",177.49,14
+PROD-00064,"Office Item 64","Office","Office Chairs",179.99,15
+PROD-00065,"Dining Item 65","Dining","Sideboards",182.49,16
+PROD-00066,"Furniture Item 66","Furniture","Tables",184.99,17
+PROD-00067,"Lighting Item 67","Lighting","Table Lamps",187.49,18
+PROD-00068,"Decor Item 68","Decor","Rugs",189.99,19
+PROD-00069,"Bedroom Item 69","Bedroom","Mattresses",192.49,20
+PROD-00070,"Office Item 70","Office","Office Chairs",194.99,21
+PROD-00071,"Dining Item 71","Dining","Sideboards",197.49,22
+PROD-00072,"Furniture Item 72","Furniture","Sofas",199.99,23
+PROD-00073,"Lighting Item 73","Lighting","Table Lamps",202.49,24
+PROD-00074,"Decor Item 74","Decor","Rugs",204.99,25
+PROD-00075,"Bedroom Item 75","Bedroom","Mattresses",207.49,26
+PROD-00076,"Office Item 76","Office","Office Chairs",209.99,27
+PROD-00077,"Dining Item 77","Dining","Sideboards",212.49,28
+PROD-00078,"Furniture Item 78","Furniture","Tables",214.99,29
+PROD-00079,"Lighting Item 79","Lighting","Table Lamps",217.49,30
+PROD-00080,"Decor Item 80","Decor","Rugs",219.99,31
+PROD-00081,"Bedroom Item 81","Bedroom","Mattresses",222.49,32
+PROD-00082,"Office Item 82","Office","Office Chairs",224.99,33
+PROD-00083,"Dining Item 83","Dining","Sideboards",227.49,34
+PROD-00084,"Furniture Item 84","Furniture","Sofas",229.99,35
+PROD-00085,"Lighting Item 85","Lighting","Table Lamps",232.49,36
+PROD-00086,"Decor Item 86","Decor","Rugs",234.99,37
+PROD-00087,"Bedroom Item 87","Bedroom","Mattresses",237.49,38
+PROD-00088,"Office Item 88","Office","Office Chairs",239.99,39
+PROD-00089,"Dining Item 89","Dining","Sideboards",242.49,40
+PROD-00090,"Furniture Item 90","Furniture","Tables",244.99,41
+PROD-00091,"Lighting Item 91","Lighting","Table Lamps",247.49,42
+PROD-00092,"Decor Item 92","Decor","Rugs",249.99,43
+PROD-00093,"Bedroom Item 93","Bedroom","Mattresses",252.49,44
+PROD-00094,"Office Item 94","Office","Office Chairs",254.99,45
+PROD-00095,"Dining Item 95","Dining","Sideboards",257.49,46
+PROD-00096,"Furniture Item 96","Furniture","Sofas",259.99,47
+PROD-00097,"Lighting Item 97","Lighting","Table Lamps",262.49,48
+PROD-00098,"Decor Item 98","Decor","Rugs",264.99,49
+PROD-00099,"Bedroom Item 99","Bedroom","Mattresses",267.49,50
+PROD-00100,"Office Item 100","Office","Office Chairs",269.99,1
+PROD-00101,"Dining Item 101","Dining","Sideboards",272.49,2
+PROD-00102,"Furniture Item 102","Furniture","Tables",274.99,3
+PROD-00103,"Lighting Item 103","Lighting","Table Lamps",277.49,4
+PROD-00104,"Decor Item 104","Decor","Rugs",279.99,5
+PROD-00105,"Bedroom Item 105","Bedroom","Mattresses",282.49,6
+PROD-00106,"Office Item 106","Office","Office Chairs",284.99,7
+PROD-00107,"Dining Item 107","Dining","Sideboards",287.49,8
+PROD-00108,"Furniture Item 108","Furniture","Sofas",289.99,9
+PROD-00109,"Lighting Item 109","Lighting","Table Lamps",292.49,10
+PROD-00110,"Decor Item 110","Decor","Rugs",294.99,11
+PROD-00111,"Bedroom Item 111","Bedroom","Mattresses",297.49,12
+PROD-00112,"Office Item 112","Office","Office Chairs",299.99,13
+PROD-00113,"Dining Item 113","Dining","Sideboards",302.49,14
+PROD-00114,"Furniture Item 114","Furniture","Tables",304.99,15
+PROD-00115,"Lighting Item 115","Lighting","Table Lamps",307.49,16
+PROD-00116,"Decor Item 116","Decor","Rugs",309.99,17
+PROD-00117,"Bedroom Item 117","Bedroom","Mattresses",312.49,18
+PROD-00118,"Office Item 118","Office","Office Chairs",314.99,19
+PROD-00119,"Dining Item 119","Dining","Sideboards",317.49,20
+PROD-00120,"Furniture Item 120","Furniture","Sofas",319.99,21
+PROD-00121,"Lighting Item 121","Lighting","Table Lamps",322.49,22
+PROD-00122,"Decor Item 122","Decor","Rugs",324.99,23
+PROD-00123,"Bedroom Item 123","Bedroom","Mattresses",327.49,24
+PROD-00124,"Office Item 124","Office","Office Chairs",329.99,25
+PROD-00125,"Dining Item 125","Dining","Sideboards",332.49,26
+PROD-00126,"Furniture Item 126","Furniture","Tables",334.99,27
+PROD-00127,"Lighting Item 127","Lighting","Table Lamps",337.49,28
+PROD-00128,"Decor Item 128","Decor","Rugs",339.99,29
+PROD-00129,"Bedroom Item 129","Bedroom","Mattresses",342.49,30
+PROD-00130,"Office Item 130","Office","Office Chairs",344.99,31
+PROD-00131,"Dining Item 131","Dining","Sideboards",347.49,32
+PROD-00132,"Furniture Item 132","Furniture","Sofas",349.99,33
+PROD-00133,"Lighting Item 133","Lighting","Table Lamps",352.49,34
+PROD-00134,"Decor Item 134","Decor","Rugs",354.99,35
+PROD-00135,"Bedroom Item 135","Bedroom","Mattresses",357.49,36
+PROD-00136,"Office Item 136","Office","Office Chairs",359.99,37
+PROD-00137,"Dining Item 137","Dining","Sideboards",362.49,38
+PROD-00138,"Furniture Item 138","Furniture","Tables",364.99,39
+PROD-00139,"Lighting Item 139","Lighting","Table Lamps",367.49,40
+PROD-00140,"Decor Item 140","Decor","Rugs",369.99,41
+PROD-00141,"Bedroom Item 141","Bedroom","Mattresses",372.49,42
+PROD-00142,"Office Item 142","Office","Office Chairs",374.99,43
+PROD-00143,"Dining Item 143","Dining","Sideboards",377.49,44
+PROD-00144,"Furniture Item 144","Furniture","Sofas",379.99,45
+PROD-00145,"Lighting Item 145","Lighting","Table Lamps",382.49,46
+PROD-00146,"Decor Item 146","Decor","Rugs",384.99,47
+PROD-00147,"Bedroom Item 147","Bedroom","Mattresses",387.49,48
+PROD-00148,"Office Item 148","Office","Office Chairs",389.99,49
+PROD-00149,"Dining Item 149","Dining","Sideboards",392.49,50
+PROD-00150,"Furniture Item 150","Furniture","Tables",394.99,1
+PROD-00151,"Lighting Item 151","Lighting","Table Lamps",397.49,2
+PROD-00152,"Decor Item 152","Decor","Rugs",399.99,3
+PROD-00153,"Bedroom Item 153","Bedroom","Mattresses",402.49,4
+PROD-00154,"Office Item 154","Office","Office Chairs",404.99,5
+PROD-00155,"Dining Item 155","Dining","Sideboards",407.49,6
+PROD-00156,"Furniture Item 156","Furniture","Sofas",409.99,7
+PROD-00157,"Lighting Item 157","Lighting","Table Lamps",412.49,8
+PROD-00158,"Decor Item 158","Decor","Rugs",414.99,9
+PROD-00159,"Bedroom Item 159","Bedroom","Mattresses",417.49,10
+PROD-00160,"Office Item 160","Office","Office Chairs",419.99,11
+PROD-00161,"Dining Item 161","Dining","Sideboards",422.49,12
+PROD-00162,"Furniture Item 162","Furniture","Tables",424.99,13
+PROD-00163,"Lighting Item 163","Lighting","Table Lamps",427.49,14
+PROD-00164,"Decor Item 164","Decor","Rugs",429.99,15
+PROD-00165,"Bedroom Item 165","Bedroom","Mattresses",432.49,16
+PROD-00166,"Office Item 166","Office","Office Chairs",434.99,17
+PROD-00167,"Dining Item 167","Dining","Sideboards",437.49,18
+PROD-00168,"Furniture Item 168","Furniture","Sofas",439.99,19
+PROD-00169,"Lighting Item 169","Lighting","Table Lamps",442.49,20
+PROD-00170,"Decor Item 170","Decor","Rugs",444.99,21
+PROD-00171,"Bedroom Item 171","Bedroom","Mattresses",447.49,22
+PROD-00172,"Office Item 172","Office","Office Chairs",449.99,23
+PROD-00173,"Dining Item 173","Dining","Sideboards",452.49,24
+PROD-00174,"Furniture Item 174","Furniture","Tables",454.99,25
+PROD-00175,"Lighting Item 175","Lighting","Table Lamps",457.49,26
+PROD-00176,"Decor Item 176","Decor","Rugs",459.99,27
+PROD-00177,"Bedroom Item 177","Bedroom","Mattresses",462.49,28
+PROD-00178,"Office Item 178","Office","Office Chairs",464.99,29
+PROD-00179,"Dining Item 179","Dining","Sideboards",467.49,30
+PROD-00180,"Furniture Item 180","Furniture","Sofas",469.99,31
+PROD-00181,"Lighting Item 181","Lighting","Table Lamps",472.49,32
+PROD-00182,"Decor Item 182","Decor","Rugs",474.99,33
+PROD-00183,"Bedroom Item 183","Bedroom","Mattresses",477.49,34
+PROD-00184,"Office Item 184","Office","Office Chairs",479.99,35
+PROD-00185,"Dining Item 185","Dining","Sideboards",482.49,36
+PROD-00186,"Furniture Item 186","Furniture","Tables",484.99,37
+PROD-00187,"Lighting Item 187","Lighting","Table Lamps",487.49,38
+PROD-00188,"Decor Item 188","Decor","Rugs",489.99,39
+PROD-00189,"Bedroom Item 189","Bedroom","Mattresses",492.49,40
+PROD-00190,"Office Item 190","Office","Office Chairs",494.99,41
+PROD-00191,"Dining Item 191","Dining","Sideboards",497.49,42
+PROD-00192,"Furniture Item 192","Furniture","Sofas",499.99,43
+PROD-00193,"Lighting Item 193","Lighting","Table Lamps",502.49,44
+PROD-00194,"Decor Item 194","Decor","Rugs",504.99,45
+PROD-00195,"Bedroom Item 195","Bedroom","Mattresses",507.49,46
+PROD-00196,"Office Item 196","Office","Office Chairs",509.99,47
+PROD-00197,"Dining Item 197","Dining","Sideboards",512.49,48
+PROD-00198,"Furniture Item 198","Furniture","Tables",514.99,49
+PROD-00199,"Lighting Item 199","Lighting","Table Lamps",517.49,50
+PROD-00200,"Decor Item 200","Decor","Rugs",19.99,1
+PROD-00201,"Bedroom Item 201","Bedroom","Mattresses",22.49,2
+PROD-00202,"Office Item 202","Office","Office Chairs",24.99,3
+PROD-00203,"Dining Item 203","Dining","Sideboards",27.49,4
+PROD-00204,"Furniture Item 204","Furniture","Sofas",29.99,5
+PROD-00205,"Lighting Item 205","Lighting","Table Lamps",32.49,6
+PROD-00206,"Decor Item 206","Decor","Rugs",34.99,7
+PROD-00207,"Bedroom Item 207","Bedroom","Mattresses",37.49,8
+PROD-00208,"Office Item 208","Office","Office Chairs",39.99,9
+PROD-00209,"Dining Item 209","Dining","Sideboards",42.49,10
+PROD-00210,"Furniture Item 210","Furniture","Tables",44.99,11
+PROD-00211,"Lighting Item 211","Lighting","Table Lamps",47.49,12
+PROD-00212,"Decor Item 212","Decor","Rugs",49.99,13
+PROD-00213,"Bedroom Item 213","Bedroom","Mattresses",52.49,14
+PROD-00214,"Office Item 214","Office","Office Chairs",54.99,15
+PROD-00215,"Dining Item 215","Dining","Sideboards",57.49,16
+PROD-00216,"Furniture Item 216","Furniture","Sofas",59.99,17
+PROD-00217,"Lighting Item 217","Lighting","Table Lamps",62.49,18
+PROD-00218,"Decor Item 218","Decor","Rugs",64.99,19
+PROD-00219,"Bedroom Item 219","Bedroom","Mattresses",67.49,20
+PROD-00220,"Office Item 220","Office","Office Chairs",69.99,21
+PROD-00221,"Dining Item 221","Dining","Sideboards",72.49,22
+PROD-00222,"Furniture Item 222","Furniture","Tables",74.99,23
+PROD-00223,"Lighting Item 223","Lighting","Table Lamps",77.49,24
+PROD-00224,"Decor Item 224","Decor","Rugs",79.99,25
+PROD-00225,"Bedroom Item 225","Bedroom","Mattresses",82.49,26
+PROD-00226,"Office Item 226","Office","Office Chairs",84.99,27
+PROD-00227,"Dining Item 227","Dining","Sideboards",87.49,28
+PROD-00228,"Furniture Item 228","Furniture","Sofas",89.99,29
+PROD-00229,"Lighting Item 229","Lighting","Table Lamps",92.49,30
+PROD-00230,"Decor Item 230","Decor","Rugs",94.99,31
+PROD-00231,"Bedroom Item 231","Bedroom","Mattresses",97.49,32
+PROD-00232,"Office Item 232","Office","Office Chairs",99.99,33
+PROD-00233,"Dining Item 233","Dining","Sideboards",102.49,34
+PROD-00234,"Furniture Item 234","Furniture","Tables",104.99,35
+PROD-00235,"Lighting Item 235","Lighting","Table Lamps",107.49,36
+PROD-00236,"Decor Item 236","Decor","Rugs",109.99,37
+PROD-00237,"Bedroom Item 237","Bedroom","Mattresses",112.49,38
+PROD-00238,"Office Item 238","Office","Office Chairs",114.99,39
+PROD-00239,"Dining Item 239","Dining","Sideboards",117.49,40
+PROD-00240,"Furniture Item 240","Furniture","Sofas",119.99,41
+PROD-00241,"Lighting Item 241","Lighting","Table Lamps",122.49,42
+PROD-00242,"Decor Item 242","Decor","Rugs",124.99,43
+PROD-00243,"Bedroom Item 243","Bedroom","Mattresses",127.49,44
+PROD-00244,"Office Item 244","Office","Office Chairs",129.99,45
+PROD-00245,"Dining Item 245","Dining","Sideboards",132.49,46
+PROD-00246,"Furniture Item 246","Furniture","Tables",134.99,47
+PROD-00247,"Lighting Item 247","Lighting","Table Lamps",137.49,48
+PROD-00248,"Decor Item 248","Decor","Rugs",139.99,49
+PROD-00249,"Bedroom Item 249","Bedroom","Mattresses",142.49,50
+PROD-00250,"Office Item 250","Office","Office Chairs",144.99,1
+PROD-00251,"Dining Item 251","Dining","Sideboards",147.49,2
+PROD-00252,"Furniture Item 252","Furniture","Sofas",149.99,3
+PROD-00253,"Lighting Item 253","Lighting","Table Lamps",152.49,4
+PROD-00254,"Decor Item 254","Decor","Rugs",154.99,5
+PROD-00255,"Bedroom Item 255","Bedroom","Mattresses",157.49,6
+PROD-00256,"Office Item 256","Office","Office Chairs",159.99,7
+PROD-00257,"Dining Item 257","Dining","Sideboards",162.49,8
+PROD-00258,"Furniture Item 258","Furniture","Tables",164.99,9
+PROD-00259,"Lighting Item 259","Lighting","Table Lamps",167.49,10
+PROD-00260,"Decor Item 260","Decor","Rugs",169.99,11
+PROD-00261,"Bedroom Item 261","Bedroom","Mattresses",172.49,12
+PROD-00262,"Office Item 262","Office","Office Chairs",174.99,13
+PROD-00263,"Dining Item 263","Dining","Sideboards",177.49,14
+PROD-00264,"Furniture Item 264","Furniture","Sofas",179.99,15
+PROD-00265,"Lighting Item 265","Lighting","Table Lamps",182.49,16
+PROD-00266,"Decor Item 266","Decor","Rugs",184.99,17
+PROD-00267,"Bedroom Item 267","Bedroom","Mattresses",187.49,18
+PROD-00268,"Office Item 268","Office","Office Chairs",189.99,19
+PROD-00269,"Dining Item 269","Dining","Sideboards",192.49,20
+PROD-00270,"Furniture Item 270","Furniture","Tables",194.99,21
+PROD-00271,"Lighting Item 271","Lighting","Table Lamps",197.49,22
+PROD-00272,"Decor Item 272","Decor","Rugs",199.99,23
+PROD-00273,"Bedroom Item 273","Bedroom","Mattresses",202.49,24
+PROD-00274,"Office Item 274","Office","Office Chairs",204.99,25
+PROD-00275,"Dining Item 275","Dining","Sideboards",207.49,26
+PROD-00276,"Furniture Item 276","Furniture","Sofas",209.99,27
+PROD-00277,"Lighting Item 277","Lighting","Table Lamps",212.49,28
+PROD-00278,"Decor Item 278","Decor","Rugs",214.99,29
+PROD-00279,"Bedroom Item 279","Bedroom","Mattresses",217.49,30
+PROD-00280,"Office Item 280","Office","Office Chairs",219.99,31
+PROD-00281,"Dining Item 281","Dining","Sideboards",222.49,32
+PROD-00282,"Furniture Item 282","Furniture","Tables",224.99,33
+PROD-00283,"Lighting Item 283","Lighting","Table Lamps",227.49,34
+PROD-00284,"Decor Item 284","Decor","Rugs",229.99,35
+PROD-00285,"Bedroom Item 285","Bedroom","Mattresses",232.49,36
+PROD-00286,"Office Item 286","Office","Office Chairs",234.99,37
+PROD-00287,"Dining Item 287","Dining","Sideboards",237.49,38
+PROD-00288,"Furniture Item 288","Furniture","Sofas",239.99,39
+PROD-00289,"Lighting Item 289","Lighting","Table Lamps",242.49,40
+PROD-00290,"Decor Item 290","Decor","Rugs",244.99,41
+PROD-00291,"Bedroom Item 291","Bedroom","Mattresses",247.49,42
+PROD-00292,"Office Item 292","Office","Office Chairs",249.99,43
+PROD-00293,"Dining Item 293","Dining","Sideboards",252.49,44
+PROD-00294,"Furniture Item 294","Furniture","Tables",254.99,45
+PROD-00295,"Lighting Item 295","Lighting","Table Lamps",257.49,46
+PROD-00296,"Decor Item 296","Decor","Rugs",259.99,47
+PROD-00297,"Bedroom Item 297","Bedroom","Mattresses",262.49,48
+PROD-00298,"Office Item 298","Office","Office Chairs",264.99,49
+PROD-00299,"Dining Item 299","Dining","Sideboards",267.49,50
+PROD-00300,"Furniture Item 300","Furniture","Sofas",269.99,1
+PROD-00301,"Lighting Item 301","Lighting","Table Lamps",272.49,2
+PROD-00302,"Decor Item 302","Decor","Rugs",274.99,3
+PROD-00303,"Bedroom Item 303","Bedroom","Mattresses",277.49,4
+PROD-00304,"Office Item 304","Office","Office Chairs",279.99,5
+PROD-00305,"Dining Item 305","Dining","Sideboards",282.49,6
+PROD-00306,"Furniture Item 306","Furniture","Tables",284.99,7
+PROD-00307,"Lighting Item 307","Lighting","Table Lamps",287.49,8
+PROD-00308,"Decor Item 308","Decor","Rugs",289.99,9
+PROD-00309,"Bedroom Item 309","Bedroom","Mattresses",292.49,10
+PROD-00310,"Office Item 310","Office","Office Chairs",294.99,11
+PROD-00311,"Dining Item 311","Dining","Sideboards",297.49,12
+PROD-00312,"Furniture Item 312","Furniture","Sofas",299.99,13
+PROD-00313,"Lighting Item 313","Lighting","Table Lamps",302.49,14
+PROD-00314,"Decor Item 314","Decor","Rugs",304.99,15
+PROD-00315,"Bedroom Item 315","Bedroom","Mattresses",307.49,16
+PROD-00316,"Office Item 316","Office","Office Chairs",309.99,17
+PROD-00317,"Dining Item 317","Dining","Sideboards",312.49,18
+PROD-00318,"Furniture Item 318","Furniture","Tables",314.99,19
+PROD-00319,"Lighting Item 319","Lighting","Table Lamps",317.49,20
+PROD-00320,"Decor Item 320","Decor","Rugs",319.99,21
+PROD-00321,"Bedroom Item 321","Bedroom","Mattresses",322.49,22
+PROD-00322,"Office Item 322","Office","Office Chairs",324.99,23
+PROD-00323,"Dining Item 323","Dining","Sideboards",327.49,24
+PROD-00324,"Furniture Item 324","Furniture","Sofas",329.99,25
+PROD-00325,"Lighting Item 325","Lighting","Table Lamps",332.49,26
+PROD-00326,"Decor Item 326","Decor","Rugs",334.99,27
+PROD-00327,"Bedroom Item 327","Bedroom","Mattresses",337.49,28
+PROD-00328,"Office Item 328","Office","Office Chairs",339.99,29
+PROD-00329,"Dining Item 329","Dining","Sideboards",342.49,30
+PROD-00330,"Furniture Item 330","Furniture","Tables",344.99,31
+PROD-00331,"Lighting Item 331","Lighting","Table Lamps",347.49,32
+PROD-00332,"Decor Item 332","Decor","Rugs",349.99,33
+PROD-00333,"Bedroom Item 333","Bedroom","Mattresses",352.49,34
+PROD-00334,"Office Item 334","Office","Office Chairs",354.99,35
+PROD-00335,"Dining Item 335","Dining","Sideboards",357.49,36
+PROD-00336,"Furniture Item 336","Furniture","Sofas",359.99,37
+PROD-00337,"Lighting Item 337","Lighting","Table Lamps",362.49,38
+PROD-00338,"Decor Item 338","Decor","Rugs",364.99,39
+PROD-00339,"Bedroom Item 339","Bedroom","Mattresses",367.49,40
+PROD-00340,"Office Item 340","Office","Office Chairs",369.99,41
+PROD-00341,"Dining Item 341","Dining","Sideboards",372.49,42
+PROD-00342,"Furniture Item 342","Furniture","Tables",374.99,43
+PROD-00343,"Lighting Item 343","Lighting","Table Lamps",377.49,44
+PROD-00344,"Decor Item 344","Decor","Rugs",379.99,45
+PROD-00345,"Bedroom Item 345","Bedroom","Mattresses",382.49,46
+PROD-00346,"Office Item 346","Office","Office Chairs",384.99,47
+PROD-00347,"Dining Item 347","Dining","Sideboards",387.49,48
+PROD-00348,"Furniture Item 348","Furniture","Sofas",389.99,49
+PROD-00349,"Lighting Item 349","Lighting","Table Lamps",392.49,50
+PROD-00350,"Decor Item 350","Decor","Rugs",394.99,1
+PROD-00351,"Bedroom Item 351","Bedroom","Mattresses",397.49,2
+PROD-00352,"Office Item 352","Office","Office Chairs",399.99,3
+PROD-00353,"Dining Item 353","Dining","Sideboards",402.49,4
+PROD-00354,"Furniture Item 354","Furniture","Tables",404.99,5
+PROD-00355,"Lighting Item 355","Lighting","Table Lamps",407.49,6
+PROD-00356,"Decor Item 356","Decor","Rugs",409.99,7
+PROD-00357,"Bedroom Item 357","Bedroom","Mattresses",412.49,8
+PROD-00358,"Office Item 358","Office","Office Chairs",414.99,9
+PROD-00359,"Dining Item 359","Dining","Sideboards",417.49,10
+PROD-00360,"Furniture Item 360","Furniture","Sofas",419.99,11
+PROD-00361,"Lighting Item 361","Lighting","Table Lamps",422.49,12
+PROD-00362,"Decor Item 362","Decor","Rugs",424.99,13
+PROD-00363,"Bedroom Item 363","Bedroom","Mattresses",427.49,14
+PROD-00364,"Office Item 364","Office","Office Chairs",429.99,15
+PROD-00365,"Dining Item 365","Dining","Sideboards",432.49,16
+PROD-00366,"Furniture Item 366","Furniture","Tables",434.99,17
+PROD-00367,"Lighting Item 367","Lighting","Table Lamps",437.49,18
+PROD-00368,"Decor Item 368","Decor","Rugs",439.99,19
+PROD-00369,"Bedroom Item 369","Bedroom","Mattresses",442.49,20
+PROD-00370,"Office Item 370","Office","Office Chairs",444.99,21
+PROD-00371,"Dining Item 371","Dining","Sideboards",447.49,22
+PROD-00372,"Furniture Item 372","Furniture","Sofas",449.99,23
+PROD-00373,"Lighting Item 373","Lighting","Table Lamps",452.49,24
+PROD-00374,"Decor Item 374","Decor","Rugs",454.99,25
+PROD-00375,"Bedroom Item 375","Bedroom","Mattresses",457.49,26
+PROD-00376,"Office Item 376","Office","Office Chairs",459.99,27
+PROD-00377,"Dining Item 377","Dining","Sideboards",462.49,28
+PROD-00378,"Furniture Item 378","Furniture","Tables",464.99,29
+PROD-00379,"Lighting Item 379","Lighting","Table Lamps",467.49,30
+PROD-00380,"Decor Item 380","Decor","Rugs",469.99,31
+PROD-00381,"Bedroom Item 381","Bedroom","Mattresses",472.49,32
+PROD-00382,"Office Item 382","Office","Office Chairs",474.99,33
+PROD-00383,"Dining Item 383","Dining","Sideboards",477.49,34
+PROD-00384,"Furniture Item 384","Furniture","Sofas",479.99,35
+PROD-00385,"Lighting Item 385","Lighting","Table Lamps",482.49,36
+PROD-00386,"Decor Item 386","Decor","Rugs",484.99,37
+PROD-00387,"Bedroom Item 387","Bedroom","Mattresses",487.49,38
+PROD-00388,"Office Item 388","Office","Office Chairs",489.99,39
+PROD-00389,"Dining Item 389","Dining","Sideboards",492.49,40
+PROD-00390,"Furniture Item 390","Furniture","Tables",494.99,41
+PROD-00391,"Lighting Item 391","Lighting","Table Lamps",497.49,42
+PROD-00392,"Decor Item 392","Decor","Rugs",499.99,43
+PROD-00393,"Bedroom Item 393","Bedroom","Mattresses",502.49,44
+PROD-00394,"Office Item 394","Office","Office Chairs",504.99,45
+PROD-00395,"Dining Item 395","Dining","Sideboards",507.49,46
+PROD-00396,"Furniture Item 396","Furniture","Sofas",509.99,47
+PROD-00397,"Lighting Item 397","Lighting","Table Lamps",512.49,48
+PROD-00398,"Decor Item 398","Decor","Rugs",514.99,49
+PROD-00399,"Bedroom Item 399","Bedroom","Mattresses",517.49,50
+PROD-00400,"Office Item 400","Office","Office Chairs",19.99,1
+PROD-00401,"Dining Item 401","Dining","Sideboards",22.49,2
+PROD-00402,"Furniture Item 402","Furniture","Tables",24.99,3
+PROD-00403,"Lighting Item 403","Lighting","Table Lamps",27.49,4
+PROD-00404,"Decor Item 404","Decor","Rugs",29.99,5
+PROD-00405,"Bedroom Item 405","Bedroom","Mattresses",32.49,6
+PROD-00406,"Office Item 406","Office","Office Chairs",34.99,7
+PROD-00407,"Dining Item 407","Dining","Sideboards",37.49,8
+PROD-00408,"Furniture Item 408","Furniture","Sofas",39.99,9
+PROD-00409,"Lighting Item 409","Lighting","Table Lamps",42.49,10
+PROD-00410,"Decor Item 410","Decor","Rugs",44.99,11
+PROD-00411,"Bedroom Item 411","Bedroom","Mattresses",47.49,12
+PROD-00412,"Office Item 412","Office","Office Chairs",49.99,13
+PROD-00413,"Dining Item 413","Dining","Sideboards",52.49,14
+PROD-00414,"Furniture Item 414","Furniture","Tables",54.99,15
+PROD-00415,"Lighting Item 415","Lighting","Table Lamps",57.49,16
+PROD-00416,"Decor Item 416","Decor","Rugs",59.99,17
+PROD-00417,"Bedroom Item 417","Bedroom","Mattresses",62.49,18
+PROD-00418,"Office Item 418","Office","Office Chairs",64.99,19
+PROD-00419,"Dining Item 419","Dining","Sideboards",67.49,20
+PROD-00420,"Furniture Item 420","Furniture","Sofas",69.99,21
+PROD-00421,"Lighting Item 421","Lighting","Table Lamps",72.49,22
+PROD-00422,"Decor Item 422","Decor","Rugs",74.99,23
+PROD-00423,"Bedroom Item 423","Bedroom","Mattresses",77.49,24
+PROD-00424,"Office Item 424","Office","Office Chairs",79.99,25
+PROD-00425,"Dining Item 425","Dining","Sideboards",82.49,26
+PROD-00426,"Furniture Item 426","Furniture","Tables",84.99,27
+PROD-00427,"Lighting Item 427","Lighting","Table Lamps",87.49,28
+PROD-00428,"Decor Item 428","Decor","Rugs",89.99,29
+PROD-00429,"Bedroom Item 429","Bedroom","Mattresses",92.49,30
+PROD-00430,"Office Item 430","Office","Office Chairs",94.99,31
+PROD-00431,"Dining Item 431","Dining","Sideboards",97.49,32
+PROD-00432,"Furniture Item 432","Furniture","Sofas",99.99,33
+PROD-00433,"Lighting Item 433","Lighting","Table Lamps",102.49,34
+PROD-00434,"Decor Item 434","Decor","Rugs",104.99,35
+PROD-00435,"Bedroom Item 435","Bedroom","Mattresses",107.49,36
+PROD-00436,"Office Item 436","Office","Office Chairs",109.99,37
+PROD-00437,"Dining Item 437","Dining","Sideboards",112.49,38
+PROD-00438,"Furniture Item 438","Furniture","Tables",114.99,39
+PROD-00439,"Lighting Item 439","Lighting","Table Lamps",117.49,40
+PROD-00440,"Decor Item 440","Decor","Rugs",119.99,41
+PROD-00441,"Bedroom Item 441","Bedroom","Mattresses",122.49,42
+PROD-00442,"Office Item 442","Office","Office Chairs",124.99,43
+PROD-00443,"Dining Item 443","Dining","Sideboards",127.49,44
+PROD-00444,"Furniture Item 444","Furniture","Sofas",129.99,45
+PROD-00445,"Lighting Item 445","Lighting","Table Lamps",132.49,46
+PROD-00446,"Decor Item 446","Decor","Rugs",134.99,47
+PROD-00447,"Bedroom Item 447","Bedroom","Mattresses",137.49,48
+PROD-00448,"Office Item 448","Office","Office Chairs",139.99,49
+PROD-00449,"Dining Item 449","Dining","Sideboards",142.49,50
+PROD-00450,"Furniture Item 450","Furniture","Tables",144.99,1
+PROD-00451,"Lighting Item 451","Lighting","Table Lamps",147.49,2
+PROD-00452,"Decor Item 452","Decor","Rugs",149.99,3
+PROD-00453,"Bedroom Item 453","Bedroom","Mattresses",152.49,4
+PROD-00454,"Office Item 454","Office","Office Chairs",154.99,5
+PROD-00455,"Dining Item 455","Dining","Sideboards",157.49,6
+PROD-00456,"Furniture Item 456","Furniture","Sofas",159.99,7
+PROD-00457,"Lighting Item 457","Lighting","Table Lamps",162.49,8
+PROD-00458,"Decor Item 458","Decor","Rugs",164.99,9
+PROD-00459,"Bedroom Item 459","Bedroom","Mattresses",167.49,10
+PROD-00460,"Office Item 460","Office","Office Chairs",169.99,11
+PROD-00461,"Dining Item 461","Dining","Sideboards",172.49,12
+PROD-00462,"Furniture Item 462","Furniture","Tables",174.99,13
+PROD-00463,"Lighting Item 463","Lighting","Table Lamps",177.49,14
+PROD-00464,"Decor Item 464","Decor","Rugs",179.99,15
+PROD-00465,"Bedroom Item 465","Bedroom","Mattresses",182.49,16
+PROD-00466,"Office Item 466","Office","Office Chairs",184.99,17
+PROD-00467,"Dining Item 467","Dining","Sideboards",187.49,18
+PROD-00468,"Furniture Item 468","Furniture","Sofas",189.99,19
+PROD-00469,"Lighting Item 469","Lighting","Table Lamps",192.49,20
+PROD-00470,"Decor Item 470","Decor","Rugs",194.99,21
+PROD-00471,"Bedroom Item 471","Bedroom","Mattresses",197.49,22
+PROD-00472,"Office Item 472","Office","Office Chairs",199.99,23
+PROD-00473,"Dining Item 473","Dining","Sideboards",202.49,24
+PROD-00474,"Furniture Item 474","Furniture","Tables",204.99,25
+PROD-00475,"Lighting Item 475","Lighting","Table Lamps",207.49,26
+PROD-00476,"Decor Item 476","Decor","Rugs",209.99,27
+PROD-00477,"Bedroom Item 477","Bedroom","Mattresses",212.49,28
+PROD-00478,"Office Item 478","Office","Office Chairs",214.99,29
+PROD-00479,"Dining Item 479","Dining","Sideboards",217.49,30
+PROD-00480,"Furniture Item 480","Furniture","Sofas",219.99,31
+PROD-00481,"Lighting Item 481","Lighting","Table Lamps",222.49,32
+PROD-00482,"Decor Item 482","Decor","Rugs",224.99,33
+PROD-00483,"Bedroom Item 483","Bedroom","Mattresses",227.49,34
+PROD-00484,"Office Item 484","Office","Office Chairs",229.99,35
+PROD-00485,"Dining Item 485","Dining","Sideboards",232.49,36
+PROD-00486,"Furniture Item 486","Furniture","Tables",234.99,37
+PROD-00487,"Lighting Item 487","Lighting","Table Lamps",237.49,38
+PROD-00488,"Decor Item 488","Decor","Rugs",239.99,39
+PROD-00489,"Bedroom Item 489","Bedroom","Mattresses",242.49,40
+PROD-00490,"Office Item 490","Office","Office Chairs",244.99,41
+PROD-00491,"Dining Item 491","Dining","Sideboards",247.49,42
+PROD-00492,"Furniture Item 492","Furniture","Sofas",249.99,43
+PROD-00493,"Lighting Item 493","Lighting","Table Lamps",252.49,44
+PROD-00494,"Decor Item 494","Decor","Rugs",254.99,45
+PROD-00495,"Bedroom Item 495","Bedroom","Mattresses",257.49,46
+PROD-00496,"Office Item 496","Office","Office Chairs",259.99,47
+PROD-00497,"Dining Item 497","Dining","Sideboards",262.49,48
+PROD-00498,"Furniture Item 498","Furniture","Tables",264.99,49
+PROD-00499,"Lighting Item 499","Lighting","Table Lamps",267.49,50
+PROD-00500,"Decor Item 500","Decor","Rugs",269.99,1
+PROD-00501,"Bedroom Item 501","Bedroom","Mattresses",272.49,2
+PROD-00502,"Office Item 502","Office","Office Chairs",274.99,3
+PROD-00503,"Dining Item 503","Dining","Sideboards",277.49,4
+PROD-00504,"Furniture Item 504","Furniture","Sofas",279.99,5
+PROD-00505,"Lighting Item 505","Lighting","Table Lamps",282.49,6
+PROD-00506,"Decor Item 506","Decor","Rugs",284.99,7
+PROD-00507,"Bedroom Item 507","Bedroom","Mattresses",287.49,8
+PROD-00508,"Office Item 508","Office","Office Chairs",289.99,9
+PROD-00509,"Dining Item 509","Dining","Sideboards",292.49,10
+PROD-00510,"Furniture Item 510","Furniture","Tables",294.99,11
+PROD-00511,"Lighting Item 511","Lighting","Table Lamps",297.49,12
+PROD-00512,"Decor Item 512","Decor","Rugs",299.99,13
+PROD-00513,"Bedroom Item 513","Bedroom","Mattresses",302.49,14
+PROD-00514,"Office Item 514","Office","Office Chairs",304.99,15
+PROD-00515,"Dining Item 515","Dining","Sideboards",307.49,16
+PROD-00516,"Furniture Item 516","Furniture","Sofas",309.99,17
+PROD-00517,"Lighting Item 517","Lighting","Table Lamps",312.49,18
+PROD-00518,"Decor Item 518","Decor","Rugs",314.99,19
+PROD-00519,"Bedroom Item 519","Bedroom","Mattresses",317.49,20
+PROD-00520,"Office Item 520","Office","Office Chairs",319.99,21
+PROD-00521,"Dining Item 521","Dining","Sideboards",322.49,22
+PROD-00522,"Furniture Item 522","Furniture","Tables",324.99,23
+PROD-00523,"Lighting Item 523","Lighting","Table Lamps",327.49,24
+PROD-00524,"Decor Item 524","Decor","Rugs",329.99,25
+PROD-00525,"Bedroom Item 525","Bedroom","Mattresses",332.49,26
+PROD-00526,"Office Item 526","Office","Office Chairs",334.99,27
+PROD-00527,"Dining Item 527","Dining","Sideboards",337.49,28
+PROD-00528,"Furniture Item 528","Furniture","Sofas",339.99,29
+PROD-00529,"Lighting Item 529","Lighting","Table Lamps",342.49,30
+PROD-00530,"Decor Item 530","Decor","Rugs",344.99,31
+PROD-00531,"Bedroom Item 531","Bedroom","Mattresses",347.49,32
+PROD-00532,"Office Item 532","Office","Office Chairs",349.99,33
+PROD-00533,"Dining Item 533","Dining","Sideboards",352.49,34
+PROD-00534,"Furniture Item 534","Furniture","Tables",354.99,35
+PROD-00535,"Lighting Item 535","Lighting","Table Lamps",357.49,36
+PROD-00536,"Decor Item 536","Decor","Rugs",359.99,37
+PROD-00537,"Bedroom Item 537","Bedroom","Mattresses",362.49,38
+PROD-00538,"Office Item 538","Office","Office Chairs",364.99,39
+PROD-00539,"Dining Item 539","Dining","Sideboards",367.49,40
+PROD-00540,"Furniture Item 540","Furniture","Sofas",369.99,41
+PROD-00541,"Lighting Item 541","Lighting","Table Lamps",372.49,42
+PROD-00542,"Decor Item 542","Decor","Rugs",374.99,43
+PROD-00543,"Bedroom Item 543","Bedroom","Mattresses",377.49,44
+PROD-00544,"Office Item 544","Office","Office Chairs",379.99,45
+PROD-00545,"Dining Item 545","Dining","Sideboards",382.49,46
+PROD-00546,"Furniture Item 546","Furniture","Tables",384.99,47
+PROD-00547,"Lighting Item 547","Lighting","Table Lamps",387.49,48
+PROD-00548,"Decor Item 548","Decor","Rugs",389.99,49
+PROD-00549,"Bedroom Item 549","Bedroom","Mattresses",392.49,50
+PROD-00550,"Office Item 550","Office","Office Chairs",394.99,1
+PROD-00551,"Dining Item 551","Dining","Sideboards",397.49,2
+PROD-00552,"Furniture Item 552","Furniture","Sofas",399.99,3
+PROD-00553,"Lighting Item 553","Lighting","Table Lamps",402.49,4
+PROD-00554,"Decor Item 554","Decor","Rugs",404.99,5
+PROD-00555,"Bedroom Item 555","Bedroom","Mattresses",407.49,6
+PROD-00556,"Office Item 556","Office","Office Chairs",409.99,7
+PROD-00557,"Dining Item 557","Dining","Sideboards",412.49,8
+PROD-00558,"Furniture Item 558","Furniture","Tables",414.99,9
+PROD-00559,"Lighting Item 559","Lighting","Table Lamps",417.49,10
+PROD-00560,"Decor Item 560","Decor","Rugs",419.99,11
+PROD-00561,"Bedroom Item 561","Bedroom","Mattresses",422.49,12
+PROD-00562,"Office Item 562","Office","Office Chairs",424.99,13
+PROD-00563,"Dining Item 563","Dining","Sideboards",427.49,14
+PROD-00564,"Furniture Item 564","Furniture","Sofas",429.99,15
+PROD-00565,"Lighting Item 565","Lighting","Table Lamps",432.49,16
+PROD-00566,"Decor Item 566","Decor","Rugs",434.99,17
+PROD-00567,"Bedroom Item 567","Bedroom","Mattresses",437.49,18
+PROD-00568,"Office Item 568","Office","Office Chairs",439.99,19
+PROD-00569,"Dining Item 569","Dining","Sideboards",442.49,20
+PROD-00570,"Furniture Item 570","Furniture","Tables",444.99,21
+PROD-00571,"Lighting Item 571","Lighting","Table Lamps",447.49,22
+PROD-00572,"Decor Item 572","Decor","Rugs",449.99,23
+PROD-00573,"Bedroom Item 573","Bedroom","Mattresses",452.49,24
+PROD-00574,"Office Item 574","Office","Office Chairs",454.99,25
+PROD-00575,"Dining Item 575","Dining","Sideboards",457.49,26
+PROD-00576,"Furniture Item 576","Furniture","Sofas",459.99,27
+PROD-00577,"Lighting Item 577","Lighting","Table Lamps",462.49,28
+PROD-00578,"Decor Item 578","Decor","Rugs",464.99,29
+PROD-00579,"Bedroom Item 579","Bedroom","Mattresses",467.49,30
+PROD-00580,"Office Item 580","Office","Office Chairs",469.99,31
+PROD-00581,"Dining Item 581","Dining","Sideboards",472.49,32
+PROD-00582,"Furniture Item 582","Furniture","Tables",474.99,33
+PROD-00583,"Lighting Item 583","Lighting","Table Lamps",477.49,34
+PROD-00584,"Decor Item 584","Decor","Rugs",479.99,35
+PROD-00585,"Bedroom Item 585","Bedroom","Mattresses",482.49,36
+PROD-00586,"Office Item 586","Office","Office Chairs",484.99,37
+PROD-00587,"Dining Item 587","Dining","Sideboards",487.49,38
+PROD-00588,"Furniture Item 588","Furniture","Sofas",489.99,39
+PROD-00589,"Lighting Item 589","Lighting","Table Lamps",492.49,40
+PROD-00590,"Decor Item 590","Decor","Rugs",494.99,41
+PROD-00591,"Bedroom Item 591","Bedroom","Mattresses",497.49,42
+PROD-00592,"Office Item 592","Office","Office Chairs",499.99,43
+PROD-00593,"Dining Item 593","Dining","Sideboards",502.49,44
+PROD-00594,"Furniture Item 594","Furniture","Tables",504.99,45
+PROD-00595,"Lighting Item 595","Lighting","Table Lamps",507.49,46
+PROD-00596,"Decor Item 596","Decor","Rugs",509.99,47
+PROD-00597,"Bedroom Item 597","Bedroom","Mattresses",512.49,48
+PROD-00598,"Office Item 598","Office","Office Chairs",514.99,49
+PROD-00599,"Dining Item 599","Dining","Sideboards",517.49,50
+PROD-00600,"Furniture Item 600","Furniture","Sofas",19.99,1
+PROD-00601,"Lighting Item 601","Lighting","Table Lamps",22.49,2
+PROD-00602,"Decor Item 602","Decor","Rugs",24.99,3
+PROD-00603,"Bedroom Item 603","Bedroom","Mattresses",27.49,4
+PROD-00604,"Office Item 604","Office","Office Chairs",29.99,5
+PROD-00605,"Dining Item 605","Dining","Sideboards",32.49,6
+PROD-00606,"Furniture Item 606","Furniture","Tables",34.99,7
+PROD-00607,"Lighting Item 607","Lighting","Table Lamps",37.49,8
+PROD-00608,"Decor Item 608","Decor","Rugs",39.99,9
+PROD-00609,"Bedroom Item 609","Bedroom","Mattresses",42.49,10
+PROD-00610,"Office Item 610","Office","Office Chairs",44.99,11
+PROD-00611,"Dining Item 611","Dining","Sideboards",47.49,12
+PROD-00612,"Furniture Item 612","Furniture","Sofas",49.99,13
+PROD-00613,"Lighting Item 613","Lighting","Table Lamps",52.49,14
+PROD-00614,"Decor Item 614","Decor","Rugs",54.99,15
+PROD-00615,"Bedroom Item 615","Bedroom","Mattresses",57.49,16
+PROD-00616,"Office Item 616","Office","Office Chairs",59.99,17
+PROD-00617,"Dining Item 617","Dining","Sideboards",62.49,18
+PROD-00618,"Furniture Item 618","Furniture","Tables",64.99,19
+PROD-00619,"Lighting Item 619","Lighting","Table Lamps",67.49,20
+PROD-00620,"Decor Item 620","Decor","Rugs",69.99,21
+PROD-00621,"Bedroom Item 621","Bedroom","Mattresses",72.49,22
+PROD-00622,"Office Item 622","Office","Office Chairs",74.99,23
+PROD-00623,"Dining Item 623","Dining","Sideboards",77.49,24
+PROD-00624,"Furniture Item 624","Furniture","Sofas",79.99,25
+PROD-00625,"Lighting Item 625","Lighting","Table Lamps",82.49,26
+PROD-00626,"Decor Item 626","Decor","Rugs",84.99,27
+PROD-00627,"Bedroom Item 627","Bedroom","Mattresses",87.49,28
+PROD-00628,"Office Item 628","Office","Office Chairs",89.99,29
+PROD-00629,"Dining Item 629","Dining","Sideboards",92.49,30
+PROD-00630,"Furniture Item 630","Furniture","Tables",94.99,31
+PROD-00631,"Lighting Item 631","Lighting","Table Lamps",97.49,32
+PROD-00632,"Decor Item 632","Decor","Rugs",99.99,33
+PROD-00633,"Bedroom Item 633","Bedroom","Mattresses",102.49,34
+PROD-00634,"Office Item 634","Office","Office Chairs",104.99,35
+PROD-00635,"Dining Item 635","Dining","Sideboards",107.49,36
+PROD-00636,"Furniture Item 636","Furniture","Sofas",109.99,37
+PROD-00637,"Lighting Item 637","Lighting","Table Lamps",112.49,38
+PROD-00638,"Decor Item 638","Decor","Rugs",114.99,39
+PROD-00639,"Bedroom Item 639","Bedroom","Mattresses",117.49,40
+PROD-00640,"Office Item 640","Office","Office Chairs",119.99,41
+PROD-00641,"Dining Item 641","Dining","Sideboards",122.49,42
+PROD-00642,"Furniture Item 642","Furniture","Tables",124.99,43
+PROD-00643,"Lighting Item 643","Lighting","Table Lamps",127.49,44
+PROD-00644,"Decor Item 644","Decor","Rugs",129.99,45
+PROD-00645,"Bedroom Item 645","Bedroom","Mattresses",132.49,46
+PROD-00646,"Office Item 646","Office","Office Chairs",134.99,47
+PROD-00647,"Dining Item 647","Dining","Sideboards",137.49,48
+PROD-00648,"Furniture Item 648","Furniture","Sofas",139.99,49
+PROD-00649,"Lighting Item 649","Lighting","Table Lamps",142.49,50
+PROD-00650,"Decor Item 650","Decor","Rugs",144.99,1
+PROD-00651,"Bedroom Item 651","Bedroom","Mattresses",147.49,2
+PROD-00652,"Office Item 652","Office","Office Chairs",149.99,3
+PROD-00653,"Dining Item 653","Dining","Sideboards",152.49,4
+PROD-00654,"Furniture Item 654","Furniture","Tables",154.99,5
+PROD-00655,"Lighting Item 655","Lighting","Table Lamps",157.49,6
+PROD-00656,"Decor Item 656","Decor","Rugs",159.99,7
+PROD-00657,"Bedroom Item 657","Bedroom","Mattresses",162.49,8
+PROD-00658,"Office Item 658","Office","Office Chairs",164.99,9
+PROD-00659,"Dining Item 659","Dining","Sideboards",167.49,10
+PROD-00660,"Furniture Item 660","Furniture","Sofas",169.99,11
+PROD-00661,"Lighting Item 661","Lighting","Table Lamps",172.49,12
+PROD-00662,"Decor Item 662","Decor","Rugs",174.99,13
+PROD-00663,"Bedroom Item 663","Bedroom","Mattresses",177.49,14
+PROD-00664,"Office Item 664","Office","Office Chairs",179.99,15
+PROD-00665,"Dining Item 665","Dining","Sideboards",182.49,16
+PROD-00666,"Furniture Item 666","Furniture","Tables",184.99,17
+PROD-00667,"Lighting Item 667","Lighting","Table Lamps",187.49,18
+PROD-00668,"Decor Item 668","Decor","Rugs",189.99,19
+PROD-00669,"Bedroom Item 669","Bedroom","Mattresses",192.49,20
+PROD-00670,"Office Item 670","Office","Office Chairs",194.99,21
+PROD-00671,"Dining Item 671","Dining","Sideboards",197.49,22
+PROD-00672,"Furniture Item 672","Furniture","Sofas",199.99,23
+PROD-00673,"Lighting Item 673","Lighting","Table Lamps",202.49,24
+PROD-00674,"Decor Item 674","Decor","Rugs",204.99,25
+PROD-00675,"Bedroom Item 675","Bedroom","Mattresses",207.49,26
+PROD-00676,"Office Item 676","Office","Office Chairs",209.99,27
+PROD-00677,"Dining Item 677","Dining","Sideboards",212.49,28
+PROD-00678,"Furniture Item 678","Furniture","Tables",214.99,29
+PROD-00679,"Lighting Item 679","Lighting","Table Lamps",217.49,30
+PROD-00680,"Decor Item 680","Decor","Rugs",219.99,31
+PROD-00681,"Bedroom Item 681","Bedroom","Mattresses",222.49,32
+PROD-00682,"Office Item 682","Office","Office Chairs",224.99,33
+PROD-00683,"Dining Item 683","Dining","Sideboards",227.49,34
+PROD-00684,"Furniture Item 684","Furniture","Sofas",229.99,35
+PROD-00685,"Lighting Item 685","Lighting","Table Lamps",232.49,36
+PROD-00686,"Decor Item 686","Decor","Rugs",234.99,37
+PROD-00687,"Bedroom Item 687","Bedroom","Mattresses",237.49,38
+PROD-00688,"Office Item 688","Office","Office Chairs",239.99,39
+PROD-00689,"Dining Item 689","Dining","Sideboards",242.49,40
+PROD-00690,"Furniture Item 690","Furniture","Tables",244.99,41
+PROD-00691,"Lighting Item 691","Lighting","Table Lamps",247.49,42
+PROD-00692,"Decor Item 692","Decor","Rugs",249.99,43
+PROD-00693,"Bedroom Item 693","Bedroom","Mattresses",252.49,44
+PROD-00694,"Office Item 694","Office","Office Chairs",254.99,45
+PROD-00695,"Dining Item 695","Dining","Sideboards",257.49,46
+PROD-00696,"Furniture Item 696","Furniture","Sofas",259.99,47
+PROD-00697,"Lighting Item 697","Lighting","Table Lamps",262.49,48
+PROD-00698,"Decor Item 698","Decor","Rugs",264.99,49
+PROD-00699,"Bedroom Item 699","Bedroom","Mattresses",267.49,50
+PROD-00700,"Office Item 700","Office","Office Chairs",269.99,1
+PROD-00701,"Dining Item 701","Dining","Sideboards",272.49,2
+PROD-00702,"Furniture Item 702","Furniture","Tables",274.99,3
+PROD-00703,"Lighting Item 703","Lighting","Table Lamps",277.49,4
+PROD-00704,"Decor Item 704","Decor","Rugs",279.99,5
+PROD-00705,"Bedroom Item 705","Bedroom","Mattresses",282.49,6
+PROD-00706,"Office Item 706","Office","Office Chairs",284.99,7
+PROD-00707,"Dining Item 707","Dining","Sideboards",287.49,8
+PROD-00708,"Furniture Item 708","Furniture","Sofas",289.99,9
+PROD-00709,"Lighting Item 709","Lighting","Table Lamps",292.49,10
+PROD-00710,"Decor Item 710","Decor","Rugs",294.99,11
+PROD-00711,"Bedroom Item 711","Bedroom","Mattresses",297.49,12
+PROD-00712,"Office Item 712","Office","Office Chairs",299.99,13
+PROD-00713,"Dining Item 713","Dining","Sideboards",302.49,14
+PROD-00714,"Furniture Item 714","Furniture","Tables",304.99,15
+PROD-00715,"Lighting Item 715","Lighting","Table Lamps",307.49,16
+PROD-00716,"Decor Item 716","Decor","Rugs",309.99,17
+PROD-00717,"Bedroom Item 717","Bedroom","Mattresses",312.49,18
+PROD-00718,"Office Item 718","Office","Office Chairs",314.99,19
+PROD-00719,"Dining Item 719","Dining","Sideboards",317.49,20
+PROD-00720,"Furniture Item 720","Furniture","Sofas",319.99,21
+PROD-00721,"Lighting Item 721","Lighting","Table Lamps",322.49,22
+PROD-00722,"Decor Item 722","Decor","Rugs",324.99,23
+PROD-00723,"Bedroom Item 723","Bedroom","Mattresses",327.49,24
+PROD-00724,"Office Item 724","Office","Office Chairs",329.99,25
+PROD-00725,"Dining Item 725","Dining","Sideboards",332.49,26
+PROD-00726,"Furniture Item 726","Furniture","Tables",334.99,27
+PROD-00727,"Lighting Item 727","Lighting","Table Lamps",337.49,28
+PROD-00728,"Decor Item 728","Decor","Rugs",339.99,29
+PROD-00729,"Bedroom Item 729","Bedroom","Mattresses",342.49,30
+PROD-00730,"Office Item 730","Office","Office Chairs",344.99,31
+PROD-00731,"Dining Item 731","Dining","Sideboards",347.49,32
+PROD-00732,"Furniture Item 732","Furniture","Sofas",349.99,33
+PROD-00733,"Lighting Item 733","Lighting","Table Lamps",352.49,34
+PROD-00734,"Decor Item 734","Decor","Rugs",354.99,35
+PROD-00735,"Bedroom Item 735","Bedroom","Mattresses",357.49,36
+PROD-00736,"Office Item 736","Office","Office Chairs",359.99,37
+PROD-00737,"Dining Item 737","Dining","Sideboards",362.49,38
+PROD-00738,"Furniture Item 738","Furniture","Tables",364.99,39
+PROD-00739,"Lighting Item 739","Lighting","Table Lamps",367.49,40
+PROD-00740,"Decor Item 740","Decor","Rugs",369.99,41
+PROD-00741,"Bedroom Item 741","Bedroom","Mattresses",372.49,42
+PROD-00742,"Office Item 742","Office","Office Chairs",374.99,43
+PROD-00743,"Dining Item 743","Dining","Sideboards",377.49,44
+PROD-00744,"Furniture Item 744","Furniture","Sofas",379.99,45
+PROD-00745,"Lighting Item 745","Lighting","Table Lamps",382.49,46
+PROD-00746,"Decor Item 746","Decor","Rugs",384.99,47
+PROD-00747,"Bedroom Item 747","Bedroom","Mattresses",387.49,48
+PROD-00748,"Office Item 748","Office","Office Chairs",389.99,49
+PROD-00749,"Dining Item 749","Dining","Sideboards",392.49,50
+PROD-00750,"Furniture Item 750","Furniture","Tables",394.99,1
+PROD-00751,"Lighting Item 751","Lighting","Table Lamps",397.49,2
+PROD-00752,"Decor Item 752","Decor","Rugs",399.99,3
+PROD-00753,"Bedroom Item 753","Bedroom","Mattresses",402.49,4
+PROD-00754,"Office Item 754","Office","Office Chairs",404.99,5
+PROD-00755,"Dining Item 755","Dining","Sideboards",407.49,6
+PROD-00756,"Furniture Item 756","Furniture","Sofas",409.99,7
+PROD-00757,"Lighting Item 757","Lighting","Table Lamps",412.49,8
+PROD-00758,"Decor Item 758","Decor","Rugs",414.99,9
+PROD-00759,"Bedroom Item 759","Bedroom","Mattresses",417.49,10
+PROD-00760,"Office Item 760","Office","Office Chairs",419.99,11
+PROD-00761,"Dining Item 761","Dining","Sideboards",422.49,12
+PROD-00762,"Furniture Item 762","Furniture","Tables",424.99,13
+PROD-00763,"Lighting Item 763","Lighting","Table Lamps",427.49,14
+PROD-00764,"Decor Item 764","Decor","Rugs",429.99,15
+PROD-00765,"Bedroom Item 765","Bedroom","Mattresses",432.49,16
+PROD-00766,"Office Item 766","Office","Office Chairs",434.99,17
+PROD-00767,"Dining Item 767","Dining","Sideboards",437.49,18
+PROD-00768,"Furniture Item 768","Furniture","Sofas",439.99,19
+PROD-00769,"Lighting Item 769","Lighting","Table Lamps",442.49,20
+PROD-00770,"Decor Item 770","Decor","Rugs",444.99,21
+PROD-00771,"Bedroom Item 771","Bedroom","Mattresses",447.49,22
+PROD-00772,"Office Item 772","Office","Office Chairs",449.99,23
+PROD-00773,"Dining Item 773","Dining","Sideboards",452.49,24
+PROD-00774,"Furniture Item 774","Furniture","Tables",454.99,25
+PROD-00775,"Lighting Item 775","Lighting","Table Lamps",457.49,26
+PROD-00776,"Decor Item 776","Decor","Rugs",459.99,27
+PROD-00777,"Bedroom Item 777","Bedroom","Mattresses",462.49,28
+PROD-00778,"Office Item 778","Office","Office Chairs",464.99,29
+PROD-00779,"Dining Item 779","Dining","Sideboards",467.49,30
+PROD-00780,"Furniture Item 780","Furniture","Sofas",469.99,31
+PROD-00781,"Lighting Item 781","Lighting","Table Lamps",472.49,32
+PROD-00782,"Decor Item 782","Decor","Rugs",474.99,33
+PROD-00783,"Bedroom Item 783","Bedroom","Mattresses",477.49,34
+PROD-00784,"Office Item 784","Office","Office Chairs",479.99,35
+PROD-00785,"Dining Item 785","Dining","Sideboards",482.49,36
+PROD-00786,"Furniture Item 786","Furniture","Tables",484.99,37
+PROD-00787,"Lighting Item 787","Lighting","Table Lamps",487.49,38
+PROD-00788,"Decor Item 788","Decor","Rugs",489.99,39
+PROD-00789,"Bedroom Item 789","Bedroom","Mattresses",492.49,40
+PROD-00790,"Office Item 790","Office","Office Chairs",494.99,41
+PROD-00791,"Dining Item 791","Dining","Sideboards",497.49,42
+PROD-00792,"Furniture Item 792","Furniture","Sofas",499.99,43
+PROD-00793,"Lighting Item 793","Lighting","Table Lamps",502.49,44
+PROD-00794,"Decor Item 794","Decor","Rugs",504.99,45
+PROD-00795,"Bedroom Item 795","Bedroom","Mattresses",507.49,46
+PROD-00796,"Office Item 796","Office","Office Chairs",509.99,47
+PROD-00797,"Dining Item 797","Dining","Sideboards",512.49,48
+PROD-00798,"Furniture Item 798","Furniture","Tables",514.99,49
+PROD-00799,"Lighting Item 799","Lighting","Table Lamps",517.49,50
+PROD-00800,"Decor Item 800","Decor","Rugs",19.99,1
+PROD-00801,"Bedroom Item 801","Bedroom","Mattresses",22.49,2
+PROD-00802,"Office Item 802","Office","Office Chairs",24.99,3
+PROD-00803,"Dining Item 803","Dining","Sideboards",27.49,4
+PROD-00804,"Furniture Item 804","Furniture","Sofas",29.99,5
+PROD-00805,"Lighting Item 805","Lighting","Table Lamps",32.49,6
+PROD-00806,"Decor Item 806","Decor","Rugs",34.99,7
+PROD-00807,"Bedroom Item 807","Bedroom","Mattresses",37.49,8
+PROD-00808,"Office Item 808","Office","Office Chairs",39.99,9
+PROD-00809,"Dining Item 809","Dining","Sideboards",42.49,10
+PROD-00810,"Furniture Item 810","Furniture","Tables",44.99,11
+PROD-00811,"Lighting Item 811","Lighting","Table Lamps",47.49,12
+PROD-00812,"Decor Item 812","Decor","Rugs",49.99,13
+PROD-00813,"Bedroom Item 813","Bedroom","Mattresses",52.49,14
+PROD-00814,"Office Item 814","Office","Office Chairs",54.99,15
+PROD-00815,"Dining Item 815","Dining","Sideboards",57.49,16
+PROD-00816,"Furniture Item 816","Furniture","Sofas",59.99,17
+PROD-00817,"Lighting Item 817","Lighting","Table Lamps",62.49,18
+PROD-00818,"Decor Item 818","Decor","Rugs",64.99,19
+PROD-00819,"Bedroom Item 819","Bedroom","Mattresses",67.49,20
+PROD-00820,"Office Item 820","Office","Office Chairs",69.99,21
+PROD-00821,"Dining Item 821","Dining","Sideboards",72.49,22
+PROD-00822,"Furniture Item 822","Furniture","Tables",74.99,23
+PROD-00823,"Lighting Item 823","Lighting","Table Lamps",77.49,24
+PROD-00824,"Decor Item 824","Decor","Rugs",79.99,25
+PROD-00825,"Bedroom Item 825","Bedroom","Mattresses",82.49,26
+PROD-00826,"Office Item 826","Office","Office Chairs",84.99,27
+PROD-00827,"Dining Item 827","Dining","Sideboards",87.49,28
+PROD-00828,"Furniture Item 828","Furniture","Sofas",89.99,29
+PROD-00829,"Lighting Item 829","Lighting","Table Lamps",92.49,30
+PROD-00830,"Decor Item 830","Decor","Rugs",94.99,31
+PROD-00831,"Bedroom Item 831","Bedroom","Mattresses",97.49,32
+PROD-00832,"Office Item 832","Office","Office Chairs",99.99,33
+PROD-00833,"Dining Item 833","Dining","Sideboards",102.49,34
+PROD-00834,"Furniture Item 834","Furniture","Tables",104.99,35
+PROD-00835,"Lighting Item 835","Lighting","Table Lamps",107.49,36
+PROD-00836,"Decor Item 836","Decor","Rugs",109.99,37
+PROD-00837,"Bedroom Item 837","Bedroom","Mattresses",112.49,38
+PROD-00838,"Office Item 838","Office","Office Chairs",114.99,39
+PROD-00839,"Dining Item 839","Dining","Sideboards",117.49,40
+PROD-00840,"Furniture Item 840","Furniture","Sofas",119.99,41
+PROD-00841,"Lighting Item 841","Lighting","Table Lamps",122.49,42
+PROD-00842,"Decor Item 842","Decor","Rugs",124.99,43
+PROD-00843,"Bedroom Item 843","Bedroom","Mattresses",127.49,44
+PROD-00844,"Office Item 844","Office","Office Chairs",129.99,45
+PROD-00845,"Dining Item 845","Dining","Sideboards",132.49,46
+PROD-00846,"Furniture Item 846","Furniture","Tables",134.99,47
+PROD-00847,"Lighting Item 847","Lighting","Table Lamps",137.49,48
+PROD-00848,"Decor Item 848","Decor","Rugs",139.99,49
+PROD-00849,"Bedroom Item 849","Bedroom","Mattresses",142.49,50
+PROD-00850,"Office Item 850","Office","Office Chairs",144.99,1
+PROD-00851,"Dining Item 851","Dining","Sideboards",147.49,2
+PROD-00852,"Furniture Item 852","Furniture","Sofas",149.99,3
+PROD-00853,"Lighting Item 853","Lighting","Table Lamps",152.49,4
+PROD-00854,"Decor Item 854","Decor","Rugs",154.99,5
+PROD-00855,"Bedroom Item 855","Bedroom","Mattresses",157.49,6
+PROD-00856,"Office Item 856","Office","Office Chairs",159.99,7
+PROD-00857,"Dining Item 857","Dining","Sideboards",162.49,8
+PROD-00858,"Furniture Item 858","Furniture","Tables",164.99,9
+PROD-00859,"Lighting Item 859","Lighting","Table Lamps",167.49,10
+PROD-00860,"Decor Item 860","Decor","Rugs",169.99,11
+PROD-00861,"Bedroom Item 861","Bedroom","Mattresses",172.49,12
+PROD-00862,"Office Item 862","Office","Office Chairs",174.99,13
+PROD-00863,"Dining Item 863","Dining","Sideboards",177.49,14
+PROD-00864,"Furniture Item 864","Furniture","Sofas",179.99,15
+PROD-00865,"Lighting Item 865","Lighting","Table Lamps",182.49,16
+PROD-00866,"Decor Item 866","Decor","Rugs",184.99,17
+PROD-00867,"Bedroom Item 867","Bedroom","Mattresses",187.49,18
+PROD-00868,"Office Item 868","Office","Office Chairs",189.99,19
+PROD-00869,"Dining Item 869","Dining","Sideboards",192.49,20
+PROD-00870,"Furniture Item 870","Furniture","Tables",194.99,21
+PROD-00871,"Lighting Item 871","Lighting","Table Lamps",197.49,22
+PROD-00872,"Decor Item 872","Decor","Rugs",199.99,23
+PROD-00873,"Bedroom Item 873","Bedroom","Mattresses",202.49,24
+PROD-00874,"Office Item 874","Office","Office Chairs",204.99,25
+PROD-00875,"Dining Item 875","Dining","Sideboards",207.49,26
+PROD-00876,"Furniture Item 876","Furniture","Sofas",209.99,27
+PROD-00877,"Lighting Item 877","Lighting","Table Lamps",212.49,28
+PROD-00878,"Decor Item 878","Decor","Rugs",214.99,29
+PROD-00879,"Bedroom Item 879","Bedroom","Mattresses",217.49,30
+PROD-00880,"Office Item 880","Office","Office Chairs",219.99,31
+PROD-00881,"Dining Item 881","Dining","Sideboards",222.49,32
+PROD-00882,"Furniture Item 882","Furniture","Tables",224.99,33
+PROD-00883,"Lighting Item 883","Lighting","Table Lamps",227.49,34
+PROD-00884,"Decor Item 884","Decor","Rugs",229.99,35
+PROD-00885,"Bedroom Item 885","Bedroom","Mattresses",232.49,36
+PROD-00886,"Office Item 886","Office","Office Chairs",234.99,37
+PROD-00887,"Dining Item 887","Dining","Sideboards",237.49,38
+PROD-00888,"Furniture Item 888","Furniture","Sofas",239.99,39
+PROD-00889,"Lighting Item 889","Lighting","Table Lamps",242.49,40
+PROD-00890,"Decor Item 890","Decor","Rugs",244.99,41
+PROD-00891,"Bedroom Item 891","Bedroom","Mattresses",247.49,42
+PROD-00892,"Office Item 892","Office","Office Chairs",249.99,43
+PROD-00893,"Dining Item 893","Dining","Sideboards",252.49,44
+PROD-00894,"Furniture Item 894","Furniture","Tables",254.99,45
+PROD-00895,"Lighting Item 895","Lighting","Table Lamps",257.49,46
+PROD-00896,"Decor Item 896","Decor","Rugs",259.99,47
+PROD-00897,"Bedroom Item 897","Bedroom","Mattresses",262.49,48
+PROD-00898,"Office Item 898","Office","Office Chairs",264.99,49
+PROD-00899,"Dining Item 899","Dining","Sideboards",267.49,50
+PROD-00900,"Furniture Item 900","Furniture","Sofas",269.99,1
+PROD-00901,"Lighting Item 901","Lighting","Table Lamps",272.49,2
+PROD-00902,"Decor Item 902","Decor","Rugs",274.99,3
+PROD-00903,"Bedroom Item 903","Bedroom","Mattresses",277.49,4
+PROD-00904,"Office Item 904","Office","Office Chairs",279.99,5
+PROD-00905,"Dining Item 905","Dining","Sideboards",282.49,6
+PROD-00906,"Furniture Item 906","Furniture","Tables",284.99,7
+PROD-00907,"Lighting Item 907","Lighting","Table Lamps",287.49,8
+PROD-00908,"Decor Item 908","Decor","Rugs",289.99,9
+PROD-00909,"Bedroom Item 909","Bedroom","Mattresses",292.49,10
+PROD-00910,"Office Item 910","Office","Office Chairs",294.99,11
+PROD-00911,"Dining Item 911","Dining","Sideboards",297.49,12
+PROD-00912,"Furniture Item 912","Furniture","Sofas",299.99,13
+PROD-00913,"Lighting Item 913","Lighting","Table Lamps",302.49,14
+PROD-00914,"Decor Item 914","Decor","Rugs",304.99,15
+PROD-00915,"Bedroom Item 915","Bedroom","Mattresses",307.49,16
+PROD-00916,"Office Item 916","Office","Office Chairs",309.99,17
+PROD-00917,"Dining Item 917","Dining","Sideboards",312.49,18
+PROD-00918,"Furniture Item 918","Furniture","Tables",314.99,19
+PROD-00919,"Lighting Item 919","Lighting","Table Lamps",317.49,20
+PROD-00920,"Decor Item 920","Decor","Rugs",319.99,21
+PROD-00921,"Bedroom Item 921","Bedroom","Mattresses",322.49,22
+PROD-00922,"Office Item 922","Office","Office Chairs",324.99,23
+PROD-00923,"Dining Item 923","Dining","Sideboards",327.49,24
+PROD-00924,"Furniture Item 924","Furniture","Sofas",329.99,25
+PROD-00925,"Lighting Item 925","Lighting","Table Lamps",332.49,26
+PROD-00926,"Decor Item 926","Decor","Rugs",334.99,27
+PROD-00927,"Bedroom Item 927","Bedroom","Mattresses",337.49,28
+PROD-00928,"Office Item 928","Office","Office Chairs",339.99,29
+PROD-00929,"Dining Item 929","Dining","Sideboards",342.49,30
+PROD-00930,"Furniture Item 930","Furniture","Tables",344.99,31
+PROD-00931,"Lighting Item 931","Lighting","Table Lamps",347.49,32
+PROD-00932,"Decor Item 932","Decor","Rugs",349.99,33
+PROD-00933,"Bedroom Item 933","Bedroom","Mattresses",352.49,34
+PROD-00934,"Office Item 934","Office","Office Chairs",354.99,35
+PROD-00935,"Dining Item 935","Dining","Sideboards",357.49,36
+PROD-00936,"Furniture Item 936","Furniture","Sofas",359.99,37
+PROD-00937,"Lighting Item 937","Lighting","Table Lamps",362.49,38
+PROD-00938,"Decor Item 938","Decor","Rugs",364.99,39
+PROD-00939,"Bedroom Item 939","Bedroom","Mattresses",367.49,40
+PROD-00940,"Office Item 940","Office","Office Chairs",369.99,41
+PROD-00941,"Dining Item 941","Dining","Sideboards",372.49,42
+PROD-00942,"Furniture Item 942","Furniture","Tables",374.99,43
+PROD-00943,"Lighting Item 943","Lighting","Table Lamps",377.49,44
+PROD-00944,"Decor Item 944","Decor","Rugs",379.99,45
+PROD-00945,"Bedroom Item 945","Bedroom","Mattresses",382.49,46
+PROD-00946,"Office Item 946","Office","Office Chairs",384.99,47
+PROD-00947,"Dining Item 947","Dining","Sideboards",387.49,48
+PROD-00948,"Furniture Item 948","Furniture","Sofas",389.99,49
+PROD-00949,"Lighting Item 949","Lighting","Table Lamps",392.49,50
+PROD-00950,"Decor Item 950","Decor","Rugs",394.99,1
+PROD-00951,"Bedroom Item 951","Bedroom","Mattresses",397.49,2
+PROD-00952,"Office Item 952","Office","Office Chairs",399.99,3
+PROD-00953,"Dining Item 953","Dining","Sideboards",402.49,4
+PROD-00954,"Furniture Item 954","Furniture","Tables",404.99,5
+PROD-00955,"Lighting Item 955","Lighting","Table Lamps",407.49,6
+PROD-00956,"Decor Item 956","Decor","Rugs",409.99,7
+PROD-00957,"Bedroom Item 957","Bedroom","Mattresses",412.49,8
+PROD-00958,"Office Item 958","Office","Office Chairs",414.99,9
+PROD-00959,"Dining Item 959","Dining","Sideboards",417.49,10
+PROD-00960,"Furniture Item 960","Furniture","Sofas",419.99,11
+PROD-00961,"Lighting Item 961","Lighting","Table Lamps",422.49,12
+PROD-00962,"Decor Item 962","Decor","Rugs",424.99,13
+PROD-00963,"Bedroom Item 963","Bedroom","Mattresses",427.49,14
+PROD-00964,"Office Item 964","Office","Office Chairs",429.99,15
+PROD-00965,"Dining Item 965","Dining","Sideboards",432.49,16
+PROD-00966,"Furniture Item 966","Furniture","Tables",434.99,17
+PROD-00967,"Lighting Item 967","Lighting","Table Lamps",437.49,18
+PROD-00968,"Decor Item 968","Decor","Rugs",439.99,19
+PROD-00969,"Bedroom Item 969","Bedroom","Mattresses",442.49,20
+PROD-00970,"Office Item 970","Office","Office Chairs",444.99,21
+PROD-00971,"Dining Item 971","Dining","Sideboards",447.49,22
+PROD-00972,"Furniture Item 972","Furniture","Sofas",449.99,23
+PROD-00973,"Lighting Item 973","Lighting","Table Lamps",452.49,24
+PROD-00974,"Decor Item 974","Decor","Rugs",454.99,25
+PROD-00975,"Bedroom Item 975","Bedroom","Mattresses",457.49,26
+PROD-00976,"Office Item 976","Office","Office Chairs",459.99,27
+PROD-00977,"Dining Item 977","Dining","Sideboards",462.49,28
+PROD-00978,"Furniture Item 978","Furniture","Tables",464.99,29
+PROD-00979,"Lighting Item 979","Lighting","Table Lamps",467.49,30
+PROD-00980,"Decor Item 980","Decor","Rugs",469.99,31
+PROD-00981,"Bedroom Item 981","Bedroom","Mattresses",472.49,32
+PROD-00982,"Office Item 982","Office","Office Chairs",474.99,33
+PROD-00983,"Dining Item 983","Dining","Sideboards",477.49,34
+PROD-00984,"Furniture Item 984","Furniture","Sofas",479.99,35
+PROD-00985,"Lighting Item 985","Lighting","Table Lamps",482.49,36
+PROD-00986,"Decor Item 986","Decor","Rugs",484.99,37
+PROD-00987,"Bedroom Item 987","Bedroom","Mattresses",487.49,38
+PROD-00988,"Office Item 988","Office","Office Chairs",489.99,39
+PROD-00989,"Dining Item 989","Dining","Sideboards",492.49,40
+PROD-00990,"Furniture Item 990","Furniture","Tables",494.99,41
+PROD-00991,"Lighting Item 991","Lighting","Table Lamps",497.49,42
+PROD-00992,"Decor Item 992","Decor","Rugs",499.99,43
+PROD-00993,"Bedroom Item 993","Bedroom","Mattresses",502.49,44
+PROD-00994,"Office Item 994","Office","Office Chairs",504.99,45
+PROD-00995,"Dining Item 995","Dining","Sideboards",507.49,46
+PROD-00996,"Furniture Item 996","Furniture","Sofas",509.99,47
+PROD-00997,"Lighting Item 997","Lighting","Table Lamps",512.49,48
+PROD-00998,"Decor Item 998","Decor","Rugs",514.99,49
+PROD-00999,"Bedroom Item 999","Bedroom","Mattresses",517.49,50
+PROD-01000,"Office Item 1000","Office","Office Chairs",19.99,1
+PROD-01001,"Dining Item 1001","Dining","Sideboards",22.49,2
+PROD-01002,"Furniture Item 1002","Furniture","Tables",24.99,3
+PROD-01003,"Lighting Item 1003","Lighting","Table Lamps",27.49,4
+PROD-01004,"Decor Item 1004","Decor","Rugs",29.99,5
+PROD-01005,"Bedroom Item 1005","Bedroom","Mattresses",32.49,6
+PROD-01006,"Office Item 1006","Office","Office Chairs",34.99,7
+PROD-01007,"Dining Item 1007","Dining","Sideboards",37.49,8
+PROD-01008,"Furniture Item 1008","Furniture","Sofas",39.99,9
+PROD-01009,"Lighting Item 1009","Lighting","Table Lamps",42.49,10
+PROD-01010,"Decor Item 1010","Decor","Rugs",44.99,11
+PROD-01011,"Bedroom Item 1011","Bedroom","Mattresses",47.49,12
+PROD-01012,"Office Item 1012","Office","Office Chairs",49.99,13
+PROD-01013,"Dining Item 1013","Dining","Sideboards",52.49,14
+PROD-01014,"Furniture Item 1014","Furniture","Tables",54.99,15
+PROD-01015,"Lighting Item 1015","Lighting","Table Lamps",57.49,16
+PROD-01016,"Decor Item 1016","Decor","Rugs",59.99,17
+PROD-01017,"Bedroom Item 1017","Bedroom","Mattresses",62.49,18
+PROD-01018,"Office Item 1018","Office","Office Chairs",64.99,19
+PROD-01019,"Dining Item 1019","Dining","Sideboards",67.49,20
+PROD-01020,"Furniture Item 1020","Furniture","Sofas",69.99,21
+PROD-01021,"Lighting Item 1021","Lighting","Table Lamps",72.49,22
+PROD-01022,"Decor Item 1022","Decor","Rugs",74.99,23
+PROD-01023,"Bedroom Item 1023","Bedroom","Mattresses",77.49,24
+PROD-01024,"Office Item 1024","Office","Office Chairs",79.99,25
+PROD-01025,"Dining Item 1025","Dining","Sideboards",82.49,26
+PROD-01026,"Furniture Item 1026","Furniture","Tables",84.99,27
+PROD-01027,"Lighting Item 1027","Lighting","Table Lamps",87.49,28
+PROD-01028,"Decor Item 1028","Decor","Rugs",89.99,29
+PROD-01029,"Bedroom Item 1029","Bedroom","Mattresses",92.49,30
+PROD-01030,"Office Item 1030","Office","Office Chairs",94.99,31
+PROD-01031,"Dining Item 1031","Dining","Sideboards",97.49,32
+PROD-01032,"Furniture Item 1032","Furniture","Sofas",99.99,33
+PROD-01033,"Lighting Item 1033","Lighting","Table Lamps",102.49,34
+PROD-01034,"Decor Item 1034","Decor","Rugs",104.99,35
+PROD-01035,"Bedroom Item 1035","Bedroom","Mattresses",107.49,36
+PROD-01036,"Office Item 1036","Office","Office Chairs",109.99,37
+PROD-01037,"Dining Item 1037","Dining","Sideboards",112.49,38
+PROD-01038,"Furniture Item 1038","Furniture","Tables",114.99,39
+PROD-01039,"Lighting Item 1039","Lighting","Table Lamps",117.49,40
+PROD-01040,"Decor Item 1040","Decor","Rugs",119.99,41
+PROD-01041,"Bedroom Item 1041","Bedroom","Mattresses",122.49,42
+PROD-01042,"Office Item 1042","Office","Office Chairs",124.99,43
+PROD-01043,"Dining Item 1043","Dining","Sideboards",127.49,44
+PROD-01044,"Furniture Item 1044","Furniture","Sofas",129.99,45
+PROD-00001,"Duplicate Sofa 1","Furniture","Sofas",499.00,10
+PROD-00002,"Duplicate Chair 2","Furniture","Chairs",149.00,5
+PROD-BAD-01,"Invalid Negative Price","Decor","Vases",-25.00,10
+PROD-BAD-02,"Invalid Fractional Stock","Lighting","Pendant",89.00,4.5
+,"Missing SKU Item","Office","Desks",199.00,5
+PROD-BAD-04,"","Dining","Dining Chairs",75.00,8
