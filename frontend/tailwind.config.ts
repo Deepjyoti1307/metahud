@@ -42,6 +42,7 @@ const config: Config = {
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
+          surface: "hsl(var(--secondary-surface))",
           foreground: "hsl(var(--secondary-foreground))",
         },
       },

@@ -3,44 +3,55 @@
 @tailwind utilities;
 
 /*
- * Steep dark-first design tokens (design doc §14).
- * Values are given in HSL triplets so Tailwind's `hsl(var(--x))` resolves.
- * Canvas #121212, panel #1A1A1A, panel-2 #222, hairline #252525,
- * text #E7E7E7 / secondary #A0A0A0 / muted #898989, accent violet #4D2F87.
- * Primary action = white capsule with black text.
+ * Steep dark-first design tokens with warm champagne/ivory typography.
+ * Background: deep charcoal canvas #121212, panels #1A1A1A / #222222.
+ * Typography: Warm champagne-ivory (never sterile white), warm sand secondary,
+ * and high-contrast taupe muted text for optimal legibility against dark canvas.
  */
 :root {
   --canvas: 0 0% 7%;            /* #121212 */
   --panel: 0 0% 10%;           /* #1A1A1A */
-  --panel-2: 0 0% 13%;         /* #222222 */
-  --border: 0 0% 15%;          /* #252525 */
-  --text: 0 0% 91%;            /* #E7E7E7 */
-  --secondary: 0 0% 63%;      /* #A0A0A0 */
-  --muted: 0 0% 54%;          /* #898989 */
-  --accent-violet: 288 42% 35%; /* #4D2F87 */
-  --accent-violet-bright: 258 76% 74%; /* lightened accent for text on dark canvas */
+  --panel-2: 0 0% 14%;         /* #242424 */
+  --border: 40 10% 22%;        /* #393630 - crisp warm hairline */
+
+  /* Warm typography palette (NOT white — warm champagne ivory & golden sand) */
+  --text-primary: 40 35% 88%;       /* #EDE5D8 - luminous warm champagne ivory */
+  --text-display: 40 45% 91%;       /* #F4EEDB - warm golden display text */
+  --text-secondary: 40 25% 72%;     /* #C8BEAF - warm sand, crystal clear contrast */
+  --text-muted: 40 18% 62%;         /* #A69D90 - soft taupe, fully legible (never black) */
+
+  --accent-violet: 288 42% 45%;     /* #69348B - brand violet */
+  --accent-violet-bright: 265 85% 78%; /* #C399FF - luminous accent highlight */
 
   /* shadcn-compatible variables consumed by tailwind.config.ts */
   --background: var(--canvas);
-  --foreground: var(--text);
+  --foreground: var(--text-primary);
   --card: var(--panel);
-  --card-foreground: var(--text);
+  --card-foreground: var(--text-primary);
   --popover: var(--panel);
-  --popover-foreground: var(--text);
-  --primary: 0 0% 100%;        /* white capsule */
-  --primary-foreground: 0 0% 0%;
-  --secondary: var(--panel-2);
-  --secondary-foreground: var(--text);
-  --muted: 0 0% 15%;
-  --muted-foreground: var(--secondary);
+  --popover-foreground: var(--text-primary);
+
+  /* Primary button: warm champagne capsule with dark text */
+  --primary: 40 45% 88%;
+  --primary-foreground: 0 0% 10%;
+
+  /* Secondary button & text */
+  --secondary: var(--text-secondary);
+  --secondary-surface: var(--panel-2);
+  --secondary-foreground: var(--text-primary);
+
+  /* Muted backgrounds and text */
+  --muted: 0 0% 16%;
+  --muted-foreground: var(--text-secondary);
+
   --accent: var(--accent-violet);
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 62% 55%;
+  --accent-foreground: var(--text-primary);
+  --destructive: 0 65% 55%;
   --destructive-foreground: 0 0% 100%;
-  --success: 142 60% 45%;
-  --warning: 38 80% 55%;
-  --input: 0 0% 18%;
-  --ring: var(--accent-violet);
+  --success: 142 60% 50%;
+  --warning: 38 85% 58%;
+  --input: 0 0% 16%;
+  --ring: var(--accent-violet-bright);
   --radius: 0.5rem;
 }
 
@@ -55,8 +66,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display {
-  font-family: var(--font-display), Georgia, serif;
+h1, h2, h3, h4, h5, h6, .font-display {
+  color: hsl(var(--text-display));
 }
 
 /* Hairline divider used across operational surfaces. */

@@ -6,4 +6,5 @@ export * from "./schemas/auth";
 export * from "./schemas/category";
 export * from "./schemas/product";
 export * from "./schemas/staff";
+export * from "./schemas/theme";
 export * from "./types/dto";

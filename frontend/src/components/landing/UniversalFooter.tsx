@@ -17,8 +17,8 @@ export function UniversalFooter() {
         leftImage="/animated-footer/hand-left.jpg"
         rightImage="/animated-footer/hand-right.jpg"
         background="#0B0B0C"
-        textColor="#E7E7E7"
-        charColor="#5a5a5a"
+        textColor="#EDE5D8"
+        charColor="#6e685f"
         hoverColor="#4D2F87"
         hoverCharColor="#0B0B0C"
         columns={64}

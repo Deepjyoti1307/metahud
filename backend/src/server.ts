@@ -8,6 +8,8 @@ import { staffRouter } from "./modules/staff/staff.routes";
 import { catalogueRouter } from "./modules/catalogue/catalogue.routes";
 import { storefrontRouter } from "./modules/storefront/storefront.routes";
 import { importsRouter } from "./modules/imports/imports.routes";
+import { salesRouter, platformRouter } from "./modules/sales/sales.routes";
+import { themeRouter } from "./modules/theme/theme.routes";
 import { notFoundHandler, errorHandler } from "./middleware/errorHandler";
 import { prisma } from "./lib/prisma";
 
@@ -52,6 +54,9 @@ function createApp() {
   app.use("/api", catalogueRouter());
   app.use("/api", storefrontRouter());
   app.use("/api/imports", importsRouter);
+  app.use("/api", salesRouter());
+  app.use("/api", platformRouter());
+  app.use("/api", themeRouter());
 
   // ── Later-day domain modules mount here ────────────────────
   // app.use("/api/catalog", catalogRouter());

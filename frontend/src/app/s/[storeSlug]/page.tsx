@@ -10,6 +10,7 @@ import type {
   PublicStoreDTO,
   PublicCategoryDTO,
   PublicProductDTO,
+  ThemeConfigDTO,
   Paginated,
 } from "@aroma/shared";
 
@@ -71,8 +72,16 @@ function StoreContent() {
       .finally(() => setLoading(false));
   }, [storeSlug, categorySlug, search, page]);
 
+  const publishedTheme = (store?.theme as ThemeConfigDTO | null) ?? null;
+  const fontClass =
+    publishedTheme?.fontFamily === "serif"
+      ? "font-serif"
+      : publishedTheme?.fontFamily === "mono"
+      ? "font-mono"
+      : "font-sans";
+
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
+    <div className={`min-h-screen bg-background text-foreground flex flex-col ${fontClass}`}>
       <StoreHeader
         storeSlug={storeSlug}
         storeName={store?.name ?? storeSlug}
@@ -83,7 +92,26 @@ function StoreContent() {
           setSearch(val);
           setPage(1);
         }}
+        announcement={publishedTheme?.announcement}
+        primaryColor={publishedTheme?.primaryColor}
       />
+
+      {publishedTheme?.bannerText && (
+        <div
+          className="border-b border-border py-8 px-4 text-center space-y-2"
+          style={{
+            background: publishedTheme.primaryColor
+              ? `linear-gradient(180deg, ${publishedTheme.primaryColor}18 0%, transparent 100%)`
+              : undefined,
+          }}
+        >
+          <div className="max-w-4xl mx-auto">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+              {publishedTheme.bannerText}
+            </h1>
+          </div>
+        </div>
+      )}
 
       <main className="flex-1 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 w-full">
         {loading ? (

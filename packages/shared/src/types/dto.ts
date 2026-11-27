@@ -234,6 +234,86 @@ export interface ImportJobDTO {
   updatedAt: string;
 }
 
+export interface SalesRepStatsDTO {
+  repId: string;
+  userId: string;
+  salesId: string;
+  email: string;
+  referralToken: string;
+  creditedMerchants: number;
+  paidConversions: number;
+  followUpCount: number;
+}
+
+export interface SalesDashboardDTO {
+  team: SalesRepStatsDTO[];
+  totalMerchants: number;
+  totalPaid: number;
+}
+
+export interface CreditedMerchantDTO {
+  id: string;
+  name: string;
+  slug: string;
+  status: string;
+  conversion: "NOT_PAID" | "PAID";
+  createdAt: string;
+}
+
+export interface RepReferralsDTO {
+  repId: string;
+  salesId: string;
+  referralToken: string;
+  referralLink: string;
+  credited: CreditedMerchantDTO[];
+}
+
+export interface LeadDTO {
+  id: string;
+  name: string;
+  slug: string;
+  status: string;
+  conversion: "NOT_PAID" | "PAID";
+  creditedRepId: string | null;
+  followUpOwnerId: string | null;
+  createdAt: string;
+}
+
+export interface PlatformMerchantDTO {
+  id: string;
+  name: string;
+  slug: string;
+  status: "PENDING" | "ACTIVE" | "SUSPENDED";
+  conversion: "NOT_PAID" | "PAID";
+  creditedRepId: string | null;
+  followUpOwnerId: string | null;
+  store: { id: string; slug: string; name: string; publishedAt: string | null } | null;
+  plan: string | null;
+  subscriptionStatus: string | null;
+  createdAt: string;
+}
+
+export interface ThemeConfigDTO {
+  primaryColor: string;
+  accentColor: string;
+  fontFamily: "sans" | "serif" | "mono";
+  bannerText?: string;
+  announcement?: string;
+  gridColumns: 2 | 3 | 4;
+  density: "compact" | "comfortable";
+}
+
+export interface ThemeDTO {
+  id: string;
+  storeId: string;
+  merchantId: string;
+  draft: ThemeConfigDTO;
+  published: ThemeConfigDTO | null;
+  publishedAt: string | null;
+  version: number;
+  updatedAt: string;
+}
+
 /**
  * Typed API error envelope. `code` is a stable machine-readable tag; `message`
  * is safe to show end users. Internal details (SQL, stack, payment payloads)

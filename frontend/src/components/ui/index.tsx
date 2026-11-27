@@ -12,7 +12,7 @@ export function Button({
 }) {
   const variants: Record<string, string> = {
     primary: "bg-primary text-primary-foreground hover:opacity-90",
-    secondary: "bg-secondary text-secondary-foreground hover:bg-panel-2",
+    secondary: "bg-panel-2 text-foreground hover:bg-panel-2/80 border border-border",
     ghost: "bg-transparent text-foreground hover:bg-panel-2",
     destructive: "bg-destructive text-destructive-foreground hover:opacity-90",
   };

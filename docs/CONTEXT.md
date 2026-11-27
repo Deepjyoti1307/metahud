@@ -36,25 +36,36 @@ not a client request body/query field.
 - Prisma schema and the initial migration cover identity, merchants/stores,
   catalogue, sales/referrals, themes, feedback, plans/subscriptions, imports,
   and audit logs.
-- Day 1 migration and seed have been applied; the preceding commit records
-  verification of all seven demo logins.
-- Backend auth is implemented: signup, login, logout, token refresh,
-  authentication/authorization/validation/error middleware, and `/api/health`.
-- Shared role/permission definitions, auth/product schemas, SKU normalization,
-  and entitlement tests exist.
-- Frontend has auth context, API client, role landing routes, shared shell,
-  sidebar, and top bar.
-- Marketing/auth UI was revised with the wave-grid hero, spotlight navigation,
-  animated footer, and a matching auth layout. This UI revision is currently
-  **uncommitted**; preserve it rather than overwriting it.
+- Day 1 migration and seed have been applied; 7 demo logins verified.
+- Day 2 Phases 1–5: Staff Invites & RBAC, Catalogue CRUD & SKU normalization,
+  Public Storefront published boundary, Merchant & Storefront UI, and cross-tenant
+  integration tests (32/32 tests passing).
+- Day 3 Phase 6: Bulk Imports Engine & Deterministic Fixtures (1,044 created/6 rejected,
+  0/0/1,044/6 re-import, 1 updated/1 created XLSX, rejection CSV, import UI).
+- Day 3 Phase 7: Sales, Referrals & Platform Admin:
+  - Backend sales & platform services + routes (/api/sales/* and /api/platform/*).
+  - Invariants strictly preserved: `creditedRepId` is immutable referral credit;
+    `followUpOwnerId` is reassignable by Sales Admin.
+  - Main Admin attribution correction writes immutable `AuditLog` entry.
+  - Frontend Sales workspace: Dashboard, Referrals (copy link + credited merchants),
+    Leads (follow-up reassignment modal), Team performance breakdown.
+  - Frontend Platform workspace: Dashboard, Merchant governance (suspend/activate +
+    attribution correction modal), Governance audit trail timeline.
+  - Integration tests verified: 40/40 tests passing across all 5 test suites.
+- Day 4 Pillar 1: Theme Engine (Draft vs. Published Boundary):
+  - Backend endpoints: `GET /api/theme/draft`, `PUT /api/theme/draft` (draftJson ONLY),
+    `POST /api/theme/publish` (promotes draft -> publishedJson, increments version, timestamps).
+  - Strict boundary: Editing draft leaves live public storefront completely untouched.
+  - Frontend: `/app/theme` 2-column live Theme Editor with color pickers, font selector,
+    announcement/banner text, grid density, real-time live preview, and publish modal.
+  - Public storefront (`/s/[storeSlug]`): Immediately renders published theme (colors,
+    announcement bar, hero banner, font pairs, grid columns).
+  - Integration tests: 48/48 tests passing across all 6 test suites.
 
 ### Planned in the schema, but not implemented as domain modules
 
-Only the auth router is mounted in `backend/src/server.ts`. Catalogue,
-public-storefront, imports, sales, theme, media, feedback, billing, and audit
-routers/services still need implementation. Existing `/app`, `/sales`,
-`/platform`, and `/s/[storeSlug]` pages are shells/placeholders, not completed
-feature UIs.
+Media & Supabase Storage (Day 4), Feedback (Day 4), and
+Subscriptions / Payment idempotency state machine (Day 4).
 
 ## Repository landmarks
 
