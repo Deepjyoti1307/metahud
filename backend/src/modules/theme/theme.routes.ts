@@ -11,7 +11,7 @@ export function themeRouter(): Router {
   const router = Router();
 
   // All theme management endpoints require authentication and merchant scope
-  router.use(authenticate);
+  router.use("/theme", authenticate);
 
   // 1. Get current draft
   router.get(

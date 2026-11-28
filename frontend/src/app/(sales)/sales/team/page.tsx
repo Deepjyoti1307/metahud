@@ -14,7 +14,7 @@ export default function TeamPage() {
   useEffect(() => {
     async function load() {
       try {
-        const res = await api<SalesDashboardDTO>("/sales/dashboard");
+        const res = await api<SalesDashboardDTO>("/api/sales/dashboard");
         setData(res);
       } catch (e) {
         console.error("Failed to load team data", e);

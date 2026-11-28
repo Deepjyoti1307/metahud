@@ -15,7 +15,7 @@ export default function ReferralsPage() {
   useEffect(() => {
     async function load() {
       try {
-        const res = await api<RepReferralsDTO>("/sales/referrals");
+        const res = await api<RepReferralsDTO>("/api/sales/referrals");
         setData(res);
       } catch (e) {
         console.error("Failed to load referrals", e);

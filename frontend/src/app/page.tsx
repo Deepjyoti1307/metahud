@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { WaveGridBackground } from "@/components/ui/wave-grid-background";
-import { Button } from "@/components/ui";
+import { Button, LiquidMetalButton } from "@/components/ui";
 import { LandingHeader } from "@/components/landing/LandingHeader";
 import { UniversalFooter } from "@/components/landing/UniversalFooter";
 
@@ -66,7 +67,15 @@ export default function HomePage() {
 
               <div className="mt-10 flex flex-wrap items-center gap-5">
                 <Link href="/signup">
-                  <Button className="h-12 px-8 text-[15px]">Create a store</Button>
+                  <LiquidMetalButton
+                    icon={<ArrowRight className="w-4 h-4 text-accent-violet-bright" />}
+                    metalConfig={{
+                      colorBack: "#3b82f6",
+                      colorTint: "#93c5fd",
+                    }}
+                  >
+                    Create a store
+                  </LiquidMetalButton>
                 </Link>
                 <Link
                   href="/login"

@@ -25,8 +25,8 @@ export default function LeadsPage() {
     setLoading(true);
     try {
       const [leadsRes, dashRes] = await Promise.all([
-        api<LeadDTO[]>("/sales/leads"),
-        isSalesAdmin ? api<SalesDashboardDTO>("/sales/dashboard").catch(() => null) : Promise.resolve(null),
+        api<LeadDTO[]>("/api/sales/leads"),
+        isSalesAdmin ? api<SalesDashboardDTO>("/api/sales/dashboard").catch(() => null) : Promise.resolve(null),
       ]);
       setLeads(leadsRes);
       if (dashRes) {
@@ -47,7 +47,7 @@ export default function LeadsPage() {
     if (!selectedLead || !newOwnerUserId) return;
     setSaving(true);
     try {
-      await api(`/sales/leads/${selectedLead.id}/assignment`, {
+      await api(`/api/sales/leads/${selectedLead.id}/assignment`, {
         method: "PATCH",
         body: JSON.stringify({ newOwnerUserId }),
       });

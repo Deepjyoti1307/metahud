@@ -82,7 +82,13 @@ export async function api<T = unknown>(
     headers["x-merchant-id"] = targetMerchantId;
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
+  // Ensure path starts with /api unless it's already an /api route
+  const normalizedPath =
+    path.startsWith("/api/") || path === "/api"
+      ? path
+      : `/api${path.startsWith("/") ? "" : "/"}${path}`;
+
+  const res = await fetch(`${API_BASE}${normalizedPath}`, {
     method: opts.method ?? "GET",
     headers,
     credentials: "include",

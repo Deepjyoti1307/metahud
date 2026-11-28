@@ -22,8 +22,8 @@ export default function PlatformMerchantsPage() {
     setLoading(true);
     try {
       const [mRes, sRes] = await Promise.all([
-        api<PlatformMerchantDTO[]>("/platform/merchants"),
-        api<SalesDashboardDTO>("/sales/dashboard").catch(() => null),
+        api<PlatformMerchantDTO[]>("/api/platform/merchants"),
+        api<SalesDashboardDTO>("/api/sales/dashboard").catch(() => null),
       ]);
       setMerchants(mRes);
       if (sRes) {
@@ -43,7 +43,7 @@ export default function PlatformMerchantsPage() {
   async function toggleStatus(merchant: PlatformMerchantDTO) {
     const nextStatus = merchant.status === "ACTIVE" ? "SUSPENDED" : "ACTIVE";
     try {
-      await api(`/platform/merchants/${merchant.id}/status`, {
+      await api(`/api/platform/merchants/${merchant.id}/status`, {
         method: "PATCH",
         body: JSON.stringify({ status: nextStatus }),
       });
@@ -58,7 +58,7 @@ export default function PlatformMerchantsPage() {
     if (!correctingMerchant || !newRepUserId || !reason.trim()) return;
     setSaving(true);
     try {
-      await api(`/platform/referrals/${correctingMerchant.id}/correction`, {
+      await api(`/api/platform/referrals/${correctingMerchant.id}/correction`, {
         method: "POST",
         body: JSON.stringify({
           newCreditedRepUserId: newRepUserId,

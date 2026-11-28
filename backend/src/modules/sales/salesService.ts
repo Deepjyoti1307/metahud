@@ -312,14 +312,26 @@ export async function getAuditLog(opts: { merchantId?: string; limit?: number })
 
   const logs = await prisma.auditLog.findMany({
     where,
+    include: {
+      merchant: { select: { id: true, name: true } },
+    },
     orderBy: { createdAt: "desc" },
     take: opts.limit ?? 100,
   });
 
+  const actorIds = Array.from(new Set(logs.map((l) => l.actorUserId)));
+  const actors = await prisma.user.findMany({
+    where: { id: { in: actorIds } },
+    select: { id: true, email: true },
+  });
+  const actorMap = new Map(actors.map((a) => [a.id, a.email]));
+
   return logs.map((l) => ({
     id: l.id,
     actorId: l.actorUserId,
+    actorEmail: actorMap.get(l.actorUserId) ?? null,
     merchantId: l.merchantId,
+    merchantName: l.merchant?.name ?? null,
     action: l.action,
     entityType: l.entityType,
     entityId: l.entityId,

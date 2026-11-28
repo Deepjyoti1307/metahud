@@ -48,7 +48,7 @@ export function salesRouter() {
   const router = Router();
 
   // All sales routes require authentication
-  router.use(authenticate);
+  router.use("/sales", authenticate);
 
   // ── Sales Admin: Team Dashboard ──────────────────────────
 
@@ -120,7 +120,7 @@ export function salesRouter() {
 export function platformRouter() {
   const router = Router();
 
-  router.use(authenticate);
+  router.use("/platform", authenticate);
 
   // ── List All Merchants ───────────────────────────────────
 

@@ -27,20 +27,7 @@ export function LandingHeader() {
           className="pt-0"
         />
 
-        <div className="flex items-center justify-end gap-3">
-          <Link
-            href="/login"
-            className="hidden rounded-capsule px-4 py-2 text-sm font-medium text-foreground transition-colors hover:text-muted-foreground sm:inline-block"
-          >
-            Sign in
-          </Link>
-          <Link
-            href="/signup"
-            className="rounded-capsule bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium transition-all hover:opacity-90 active:scale-95"
-          >
-            Get started
-          </Link>
-        </div>
+        <div className="flex items-center justify-end" />
       </div>
     </header>
   );

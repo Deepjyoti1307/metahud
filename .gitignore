@@ -14,8 +14,9 @@ out/
 .env.*.local
 
 # Media / uploads
-uploads/
-media/
+/uploads/
+/media/
+backend/uploads/
 
 # Logs
 *.log

@@ -17,8 +17,8 @@ export default function PlatformDashboardPage() {
     async function load() {
       try {
         const [mRes, aRes] = await Promise.all([
-          api<PlatformMerchantDTO[]>("/platform/merchants"),
-          api<AuditLogDTO[]>("/platform/audit"),
+          api<PlatformMerchantDTO[]>("/api/platform/merchants"),
+          api<AuditLogDTO[]>("/api/platform/audit"),
         ]);
         setMerchants(mRes);
         setAuditCount(aRes.length);

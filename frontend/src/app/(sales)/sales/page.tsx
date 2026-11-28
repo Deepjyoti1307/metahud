@@ -21,10 +21,10 @@ export default function SalesDashboardPage() {
     async function load() {
       try {
         if (isSalesAdmin) {
-          const data = await api<SalesDashboardDTO>("/sales/dashboard");
+          const data = await api<SalesDashboardDTO>("/api/sales/dashboard");
           setDashboard(data);
         } else {
-          const data = await api<RepReferralsDTO>("/sales/referrals");
+          const data = await api<RepReferralsDTO>("/api/sales/referrals");
           setRepReferrals(data);
         }
       } catch (e) {

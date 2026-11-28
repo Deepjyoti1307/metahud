@@ -170,7 +170,9 @@ export interface SubscriptionDTO {
 export interface AuditLogDTO {
   id: string;
   actorId: string;
+  actorEmail?: string | null;
   merchantId: string | null;
+  merchantName?: string | null;
   action: string;
   entityType: string;
   entityId: string | null;
@@ -312,6 +314,64 @@ export interface ThemeDTO {
   publishedAt: string | null;
   version: number;
   updatedAt: string;
+}
+
+export interface ProductMediaDTO {
+  id: string;
+  productId: string;
+  merchantId: string;
+  type: "IMAGE" | "VIDEO" | "MODEL";
+  storageKey: string;
+  url: string;
+  mimeType: string;
+  size: number | null;
+  altText: string | null;
+  sortOrder: number;
+  createdAt: string;
+}
+
+export interface FeedbackDTO {
+  id: string;
+  storeId: string;
+  merchantId: string;
+  productId: string | null;
+  productName?: string | null;
+  name: string | null;
+  phone: string | null;
+  message: string;
+  createdAt: string;
+}
+
+export interface PaymentRecordDTO {
+  id: string;
+  amount: string;
+  type: string;
+  status: "PENDING" | "SUCCEEDED" | "FAILED";
+  eventId: string | null;
+  processedAt: string | null;
+  createdAt: string;
+}
+
+export interface BillingDetailsDTO {
+  subscription: {
+    id: string;
+    status: SubscriptionStatus;
+    planId: string;
+    planName: string;
+    price: string;
+    billingInterval: string;
+    currentPeriodStart: string | null;
+    currentPeriodEnd: string | null;
+    cancelAtPeriodEnd: boolean;
+    effectiveChangeAt: string | null;
+    nextPlanId: string | null;
+  };
+  entitlements: string[];
+  limits: {
+    products?: number;
+    photosPerProduct?: number;
+  };
+  payments: PaymentRecordDTO[];
 }
 
 /**

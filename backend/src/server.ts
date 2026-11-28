@@ -10,6 +10,9 @@ import { storefrontRouter } from "./modules/storefront/storefront.routes";
 import { importsRouter } from "./modules/imports/imports.routes";
 import { salesRouter, platformRouter } from "./modules/sales/sales.routes";
 import { themeRouter } from "./modules/theme/theme.routes";
+import { mediaRouter } from "./modules/media/media.routes";
+import { feedbackRouter } from "./modules/feedback/feedback.routes";
+import { billingRouter } from "./modules/billing/billing.routes";
 import { notFoundHandler, errorHandler } from "./middleware/errorHandler";
 import { prisma } from "./lib/prisma";
 
@@ -57,6 +60,9 @@ function createApp() {
   app.use("/api", salesRouter());
   app.use("/api", platformRouter());
   app.use("/api", themeRouter());
+  app.use("/api", mediaRouter());
+  app.use("/api", feedbackRouter());
+  app.use("/api", billingRouter());
 
   // ── Later-day domain modules mount here ────────────────────
   // app.use("/api/catalog", catalogRouter());

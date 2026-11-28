@@ -60,12 +60,30 @@ not a client request body/query field.
     announcement/banner text, grid density, real-time live preview, and publish modal.
   - Public storefront (`/s/[storeSlug]`): Immediately renders published theme (colors,
     announcement bar, hero banner, font pairs, grid columns).
-  - Integration tests: 48/48 tests passing across all 6 test suites.
+  - Integration tests: 8/8 tests passing.
+- Day 4 Pillar 2: Media Management & Storage:
+  - Local disk storage with streaming endpoint `GET /api/media/:storageKey`.
+  - Database stores metadata only (`storageKey`, `mimeType`, `size`, `sortOrder`, `altText`).
+  - Entitlement enforcement: Starter plan is capped at 2 photos per product (returns 403 when exceeded);
+    Pro plan allows up to 10 photos.
+  - Frontend: `/app/media` product media manager with upload, thumbnail preview, and delete.
+- Day 4 Pillar 3: Customer Feedback & Inquiries:
+  - Public customer inquiry form on `/s/[storeSlug]` with name, phone, message, optional product reference.
+  - Private merchant inbox at `GET /api/feedback` and frontend `/app/feedback` with search/filter.
+  - Strict tenant isolation verified.
+- Day 4 Pillar 4: Subscriptions & Idempotent Payment State Machine:
+  - Full 7 payment event scenarios: `FIRST_PAYMENT_SUCCEEDED`, `FIRST_PAYMENT_FAILED`,
+    `RENEWAL_SUCCEEDED`, `RENEWAL_FAILED`, `RETRY_SUCCEEDED`, `CANCEL_REQUESTED`, `PLAN_CHANGE_SCHEDULED`.
+  - Strict Idempotency Guard: `PaymentEvent.eventId` ensures duplicate events return original
+    cached result and NEVER extend billing periods twice.
+  - Server-side entitlement resolver enforces capability gating (e.g. Pro vs. Starter).
+  - Frontend: `/app/billing` subscription overview, entitlement checklist, payment history,
+    and embedded payment event simulator for interactive demo testing.
+  - Full test suite verified: **55 / 55 tests passing across all 7 test suites**.
 
-### Planned in the schema, but not implemented as domain modules
+### Day 5 Scope
 
-Media & Supabase Storage (Day 4), Feedback (Day 4), and
-Subscriptions / Payment idempotency state machine (Day 4).
+Scale testing (4,500 products), performance benchmarks, responsive polish, and final submission.
 
 ## Repository landmarks
 

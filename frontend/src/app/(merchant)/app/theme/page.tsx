@@ -53,7 +53,7 @@ export default function ThemeEditorPage() {
   React.useEffect(() => {
     async function loadTheme() {
       try {
-        const res = await api<{ ok: boolean; data: ThemeDTO }>("/theme/draft");
+        const res = await api<{ ok: boolean; data: ThemeDTO }>("/api/theme/draft");
         if (res.data) {
           setTheme(res.data);
           setDraft(res.data.draft);
@@ -78,7 +78,7 @@ export default function ThemeEditorPage() {
     setSaving(true);
     setSavedNotice(null);
     try {
-      const res = await api<{ ok: boolean; data: ThemeDTO }>("/theme/draft", {
+      const res = await api<{ ok: boolean; data: ThemeDTO }>("/api/theme/draft", {
         method: "PUT",
         body: JSON.stringify(draft),
       });
@@ -97,13 +97,13 @@ export default function ThemeEditorPage() {
     setPublishing(true);
     try {
       // First save current draft to ensure it's up to date
-      await api("/theme/draft", {
+      await api("/api/theme/draft", {
         method: "PUT",
         body: JSON.stringify(draft),
       });
 
       // Promote to published
-      const res = await api<{ ok: boolean; data: ThemeDTO }>("/theme/publish", {
+      const res = await api<{ ok: boolean; data: ThemeDTO }>("/api/theme/publish", {
         method: "POST",
       });
       setTheme(res.data);

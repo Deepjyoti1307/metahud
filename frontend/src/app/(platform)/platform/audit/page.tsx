@@ -7,6 +7,36 @@ import { Card, Badge, EmptyState } from "@/components/ui";
 import { api } from "@/lib/api-client";
 import type { AuditLogDTO } from "@aroma/shared";
 
+function renderStateValue(val: unknown) {
+  if (!val) return <span className="text-muted-foreground">—</span>;
+  if (typeof val === "object" && val !== null) {
+    const obj = val as Record<string, any>;
+    if ("status" in obj) {
+      const isAct = obj.status === "ACTIVE";
+      return (
+        <Badge
+          className={
+            isAct
+              ? "border-emerald-500/30 text-emerald-400 bg-emerald-500/10"
+              : "border-red-500/30 text-red-400 bg-red-500/10"
+          }
+        >
+          {obj.status}
+        </Badge>
+      );
+    }
+    if ("creditedRepId" in obj) {
+      return (
+        <span className="font-mono text-xs text-secondary">
+          Rep: {obj.creditedRepId ? obj.creditedRepId.slice(0, 8) + "..." : "Direct"}
+        </span>
+      );
+    }
+    return <span className="font-mono text-xs text-muted-foreground">{JSON.stringify(obj)}</span>;
+  }
+  return <span className="font-mono text-xs">{String(val)}</span>;
+}
+
 export default function AuditPage() {
   const [logs, setLogs] = useState<AuditLogDTO[]>([]);
   const [loading, setLoading] = useState(true);
@@ -14,7 +44,7 @@ export default function AuditPage() {
   useEffect(() => {
     async function load() {
       try {
-        const res = await api<AuditLogDTO[]>("/platform/audit");
+        const res = await api<AuditLogDTO[]>("/api/platform/audit");
         setLogs(res);
       } catch (e) {
         console.error("Failed to load audit logs", e);
@@ -44,8 +74,8 @@ export default function AuditPage() {
                   <tr>
                     <th className="px-4 py-3">Timestamp</th>
                     <th className="px-4 py-3">Action</th>
-                    <th className="px-4 py-3">Actor ID</th>
-                    <th className="px-4 py-3">Merchant ID</th>
+                    <th className="px-4 py-3">Actor</th>
+                    <th className="px-4 py-3">Merchant</th>
                     <th className="px-4 py-3">Before State</th>
                     <th className="px-4 py-3">After State</th>
                   </tr>
@@ -67,17 +97,17 @@ export default function AuditPage() {
                           {log.action}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
-                        {log.actorId ? log.actorId.slice(0, 8) + "..." : "—"}
+                      <td className="px-4 py-3 text-xs font-medium text-foreground">
+                        {log.actorEmail ?? (log.actorId ? log.actorId.slice(0, 8) + "..." : "—")}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
-                        {log.merchantId ? log.merchantId.slice(0, 8) + "..." : "—"}
+                      <td className="px-4 py-3 text-xs font-medium text-foreground">
+                        {log.merchantName ?? (log.merchantId ? log.merchantId.slice(0, 8) + "..." : "Global")}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-muted-foreground max-w-xs truncate">
-                        {log.before ? JSON.stringify(log.before) : "—"}
+                      <td className="px-4 py-3 max-w-xs">
+                        {renderStateValue(log.before)}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-foreground max-w-xs truncate">
-                        {log.after ? JSON.stringify(log.after) : "—"}
+                      <td className="px-4 py-3 max-w-xs">
+                        {renderStateValue(log.after)}
                       </td>
                     </tr>
                   ))}

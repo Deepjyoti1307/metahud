@@ -1,5 +1,8 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { LiquidMetalButton, LiquidMetal, type LiquidMetalButtonProps } from "./liquid-metal";
+
+export { LiquidMetalButton, LiquidMetal, type LiquidMetalButtonProps };
 
 /* Minimal shadcn-style primitives — extended on later days as needed. */
 

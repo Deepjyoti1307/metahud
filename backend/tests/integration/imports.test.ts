@@ -51,6 +51,8 @@ describe("Phase 6: Bulk Imports Engine & Deterministic Fixtures", () => {
 
     // Clean up any previous test imports/products for Merchant A to ensure fresh run
     const { prisma } = await import("../../src/lib/prisma");
+    await prisma.productMedia.deleteMany({ where: { merchantId: merchantAId } });
+    await prisma.feedback.deleteMany({ where: { merchantId: merchantAId } });
     await prisma.importJob.deleteMany({ where: { merchantId: merchantAId } });
     await prisma.product.deleteMany({ where: { merchantId: merchantAId } });
   }, 60000);
