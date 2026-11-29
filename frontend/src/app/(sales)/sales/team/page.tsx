@@ -4,14 +4,17 @@ import { useEffect, useState } from "react";
 import { Shell } from "@/components/shell/Shell";
 import { RequireAuth } from "@/components/shell/RequireAuth";
 import { Card, Badge, EmptyState } from "@/components/ui";
+import { useAuth } from "@/lib/auth-context";
 import { api } from "@/lib/api-client";
 import type { SalesDashboardDTO } from "@aroma/shared";
 
 export default function TeamPage() {
+  const { user, loading: authLoading } = useAuth();
   const [data, setData] = useState<SalesDashboardDTO | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (authLoading || !user) return;
     async function load() {
       try {
         const res = await api<SalesDashboardDTO>("/api/sales/dashboard");
@@ -23,7 +26,7 @@ export default function TeamPage() {
       }
     }
     load();
-  }, []);
+  }, [authLoading, user]);
 
   return (
     <RequireAuth>

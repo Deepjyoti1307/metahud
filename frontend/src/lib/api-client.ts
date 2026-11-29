@@ -15,15 +15,28 @@ const API_BASE =
 
 export type ApiToken = string | null;
 
-let accessToken: ApiToken = null;
+const TOKEN_STORAGE_KEY = "aroma_access_token";
+
+let accessToken: ApiToken =
+  typeof window !== "undefined" ? localStorage.getItem(TOKEN_STORAGE_KEY) : null;
 let activeMerchantId: string | null = null;
 
 /** Set by the login/signup response and by successful refreshes. */
 export function setAccessToken(token: ApiToken): void {
   accessToken = token;
+  if (typeof window !== "undefined") {
+    if (token) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    } else {
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  }
 }
 
 export function getAccessToken(): ApiToken {
+  if (!accessToken && typeof window !== "undefined") {
+    accessToken = localStorage.getItem(TOKEN_STORAGE_KEY);
+  }
   return accessToken;
 }
 
@@ -75,7 +88,8 @@ export async function api<T = unknown>(
 ): Promise<T> {
   const headers: Record<string, string> = { ...(opts.headers ?? {}) };
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
-  if (opts.auth !== false && accessToken) headers.Authorization = `Bearer ${accessToken}`;
+  const currentToken = getAccessToken();
+  if (opts.auth !== false && currentToken) headers.Authorization = `Bearer ${currentToken}`;
 
   const targetMerchantId = opts.merchantId || activeMerchantId;
   if (targetMerchantId && !headers["x-merchant-id"]) {

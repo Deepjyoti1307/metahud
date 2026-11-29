@@ -5,6 +5,7 @@ import { Shell } from "@/components/shell/Shell";
 import { RequireAuth } from "@/components/shell/RequireAuth";
 import { Card, Badge, EmptyState } from "@/components/ui";
 import { api } from "@/lib/api-client";
+import { useAuth } from "@/lib/auth-context";
 import type { AuditLogDTO } from "@aroma/shared";
 
 function renderStateValue(val: unknown) {
@@ -38,10 +39,12 @@ function renderStateValue(val: unknown) {
 }
 
 export default function AuditPage() {
+  const { user, loading: authLoading } = useAuth();
   const [logs, setLogs] = useState<AuditLogDTO[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (authLoading || !user) return;
     async function load() {
       try {
         const res = await api<AuditLogDTO[]>("/api/platform/audit");
@@ -53,7 +56,7 @@ export default function AuditPage() {
       }
     }
     load();
-  }, []);
+  }, [authLoading, user]);
 
   return (
     <RequireAuth>

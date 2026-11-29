@@ -5,9 +5,11 @@ import { Shell } from "@/components/shell/Shell";
 import { RequireAuth } from "@/components/shell/RequireAuth";
 import { Card, Button, Badge, EmptyState, Dialog, Input, Label, Textarea, Select } from "@/components/ui";
 import { api } from "@/lib/api-client";
+import { useAuth } from "@/lib/auth-context";
 import type { PlatformMerchantDTO, SalesDashboardDTO } from "@aroma/shared";
 
 export default function PlatformMerchantsPage() {
+  const { user, loading: authLoading } = useAuth();
   const [merchants, setMerchants] = useState<PlatformMerchantDTO[]>([]);
   const [loading, setLoading] = useState(true);
   const [reps, setReps] = useState<{ userId: string; email: string; salesId: string }[]>([]);
@@ -37,8 +39,9 @@ export default function PlatformMerchantsPage() {
   }
 
   useEffect(() => {
+    if (authLoading || !user) return;
     loadData();
-  }, []);
+  }, [authLoading, user]);
 
   async function toggleStatus(merchant: PlatformMerchantDTO) {
     const nextStatus = merchant.status === "ACTIVE" ? "SUSPENDED" : "ACTIVE";

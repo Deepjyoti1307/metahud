@@ -9,7 +9,7 @@ import { useAuth } from "@/lib/auth-context";
 import type { LeadDTO, SalesDashboardDTO } from "@aroma/shared";
 
 export default function LeadsPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [leads, setLeads] = useState<LeadDTO[]>([]);
   const [loading, setLoading] = useState(true);
   const [teamReps, setTeamReps] = useState<{ userId: string; email: string; salesId: string }[]>([]);
@@ -40,8 +40,9 @@ export default function LeadsPage() {
   }
 
   useEffect(() => {
+    if (authLoading || !user) return;
     loadData();
-  }, [isSalesAdmin]);
+  }, [authLoading, user, isSalesAdmin]);
 
   async function handleReassign() {
     if (!selectedLead || !newOwnerUserId) return;
