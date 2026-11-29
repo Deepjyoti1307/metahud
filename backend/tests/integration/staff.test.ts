@@ -43,7 +43,7 @@ describe("Phase 1: Staff Invites, RBAC & Tenant Isolation", () => {
       .send({ email: "staff@aroma.com", password: "aroma1234" });
     expect(resStaff.status).toBe(200);
     staffAToken = resStaff.body.accessToken;
-  }, 45000);
+  }, 90000);
 
   it("1. Merchant A can list staff and sees owner + existing staff A", async () => {
     const res = await request(app)

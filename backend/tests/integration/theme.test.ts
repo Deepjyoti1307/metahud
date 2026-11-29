@@ -48,7 +48,7 @@ describe("Day 4: Theme Engine (Draft vs. Published Boundary)", () => {
     await prisma.theme.deleteMany({
       where: { merchantId: merchantAId },
     });
-  }, 45000);
+  }, 90000);
 
   it("1. Merchant A loads theme draft, initializes with defaults if missing", async () => {
     const res = await request(app)

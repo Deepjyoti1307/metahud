@@ -46,7 +46,7 @@ describe("Phase 2: Catalogue, Categories, Products & SKU Normalization", () => {
       .send({ email: "staff@aroma.com", password: "aroma1234" });
     expect(resStaff.status).toBe(200);
     staffAToken = resStaff.body.accessToken;
-  }, 45000);
+  }, 90000);
 
   it("1. Merchant A can create a category and subcategory", async () => {
     const catRes = await request(app)

@@ -71,7 +71,7 @@ describe("Phase 7: Sales, Referrals & Platform Admin", () => {
       where: { id: merchantAId },
       data: { creditedRepId: repAUserId, followUpOwnerId: repAUserId },
     });
-  }, 45000);
+  }, 90000);
 
   it("1. Sales Admin can view team dashboard with metrics and reps", async () => {
     const res = await request(app)

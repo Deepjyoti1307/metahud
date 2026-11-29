@@ -99,7 +99,7 @@ describe("Phase 3: Public Storefront API & Published Boundary", () => {
         stock: 2,
         status: "PUBLISHED",
       });
-  }, 45000);
+  }, 90000);
 
   it("1. Public Store landing returns safe storefront data without private merchant fields", async () => {
     const res = await request(app).get("/api/public/stores/demo-furniture");

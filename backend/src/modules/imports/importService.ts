@@ -90,7 +90,7 @@ export class BulkImportService {
 
     // Excel processing
     const workbook = new ExcelJS.Workbook();
-    await workbook.xlsx.load(buffer);
+    await workbook.xlsx.load(buffer as any);
     const worksheet = workbook.worksheets[0];
     if (!worksheet) {
       return [];
@@ -168,7 +168,7 @@ export class BulkImportService {
         fileName: file.originalname,
         fileType: file.originalname.toLowerCase().endsWith(".csv") ? "CSV" : "XLSX",
         status: "PROCESSING",
-        totalsJson: initialTotals,
+        totalsJson: initialTotals as any,
         createdById: userId,
       },
     });
@@ -466,7 +466,7 @@ export class BulkImportService {
         where: { id: importJob.id },
         data: {
           status: finalStatus,
-          totalsJson: totals,
+          totalsJson: totals as any,
         },
       });
 

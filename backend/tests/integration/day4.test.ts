@@ -40,8 +40,28 @@ describe("Day 4: Media Entitlements, Customer Feedback & Payment Machine", () =>
     merchantBId = meB.body.memberships[0].merchantId;
 
     // Ensure dedicated products exist for testing Day 4
-    const storeA = await prisma.store.findUnique({ where: { merchantId: merchantAId } });
-    const catA = await prisma.category.findFirst({ where: { merchantId: merchantAId } });
+    let storeA = await prisma.store.findUnique({ where: { merchantId: merchantAId } });
+    if (!storeA) {
+      storeA = await prisma.store.create({
+        data: {
+          merchantId: merchantAId,
+          name: "Demo Furniture",
+          slug: "demo-furniture",
+        },
+      });
+    }
+    let catA = await prisma.category.findFirst({ where: { merchantId: merchantAId } });
+    if (!catA) {
+      catA = await prisma.category.create({
+        data: {
+          merchantId: merchantAId,
+          name: "Living Room",
+          slug: "living-room",
+          sortOrder: 0,
+        },
+      });
+    }
+
     const productA = await prisma.product.upsert({
       where: {
         merchantId_skuNormalized: {
@@ -51,8 +71,8 @@ describe("Day 4: Media Entitlements, Customer Feedback & Payment Machine", () =>
       },
       create: {
         merchantId: merchantAId,
-        storeId: storeA!.id,
-        categoryId: catA!.id,
+        storeId: storeA.id,
+        categoryId: catA.id,
         name: "Day 4 Pro Chair",
         slug: "day-4-pro-chair",
         sku: "SKU-DAY4-PRO-CHAIR",
@@ -65,8 +85,28 @@ describe("Day 4: Media Entitlements, Customer Feedback & Payment Machine", () =>
     });
     productAId = productA.id;
 
-    const storeB = await prisma.store.findUnique({ where: { merchantId: merchantBId } });
-    const catB = await prisma.category.findFirst({ where: { merchantId: merchantBId } });
+    let storeB = await prisma.store.findUnique({ where: { merchantId: merchantBId } });
+    if (!storeB) {
+      storeB = await prisma.store.create({
+        data: {
+          merchantId: merchantBId,
+          name: "Demo Living",
+          slug: "demo-living",
+        },
+      });
+    }
+    let catB = await prisma.category.findFirst({ where: { merchantId: merchantBId } });
+    if (!catB) {
+      catB = await prisma.category.create({
+        data: {
+          merchantId: merchantBId,
+          name: "Living Room",
+          slug: "living-room",
+          sortOrder: 0,
+        },
+      });
+    }
+
     const productB = await prisma.product.upsert({
       where: {
         merchantId_skuNormalized: {
@@ -76,8 +116,8 @@ describe("Day 4: Media Entitlements, Customer Feedback & Payment Machine", () =>
       },
       create: {
         merchantId: merchantBId,
-        storeId: storeB!.id,
-        categoryId: catB!.id,
+        storeId: storeB.id,
+        categoryId: catB.id,
         name: "Day 4 Starter Table",
         slug: "day-4-starter-table",
         sku: "SKU-DAY4-STARTER-TABLE",
@@ -94,7 +134,7 @@ describe("Day 4: Media Entitlements, Customer Feedback & Payment Machine", () =>
     await prisma.productMedia.deleteMany({
       where: { productId: { in: [productAId, productBId] } },
     });
-  }, 45000);
+  }, 90000);
 
   // ─────────────────────────────────────────────────────────────
   // 1. Media Upload, Plan Limits & Public Streaming

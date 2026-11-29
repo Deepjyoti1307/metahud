@@ -1,5 +1,6 @@
 import type { ThemeConfigInput, ThemeDTO } from "@aroma/shared";
 import { themeConfigSchema } from "@aroma/shared";
+import { Prisma } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import { NotFoundError, ValidationError } from "../../lib/errors";
 
@@ -30,7 +31,7 @@ export async function getThemeDraft(merchantId: string): Promise<ThemeDTO> {
         storeId: store.id,
         merchantId,
         draftJson: DEFAULT_THEME_CONFIG as any,
-        publishedJson: null,
+        publishedJson: Prisma.DbNull,
         version: 0,
       },
     });
@@ -70,7 +71,7 @@ export async function saveThemeDraft(
       storeId: store.id,
       merchantId,
       draftJson: parsed.data as any,
-      publishedJson: null,
+      publishedJson: Prisma.DbNull,
       version: 0,
     },
     update: {
