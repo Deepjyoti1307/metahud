@@ -11,92 +11,102 @@ import ReactLenis from "lenis/react";
 
 export default function HomePage() {
   return (
-    <main className="bg-[#09090b] text-[#fafafa] selection:bg-purple-500/30 selection:text-purple-200">
-      <LandingHeader />
+    <ReactLenis
+      root
+      options={{
+        lerp: 0.05,            // 50% smoother inertial damping
+        duration: 1.5,         // Silkier deceleration curve
+        smoothWheel: true,     // Ultra-smooth mousewheel interpolation
+        wheelMultiplier: 0.85, // Smooth notches
+        touchMultiplier: 1.5,
+        infinite: false,
+      }}
+    >
+      <main className="bg-[#09090b] text-[#fafafa] selection:bg-purple-500/30 selection:text-purple-200">
+        <LandingHeader />
 
-      {/* ─────────────────────────────────────────────────────────────
-          1. STRETCHED CENTRESTAGED HERO SECTION (FULL SCREEN)
-             With interactive 3D WaveGrid ripple canvas in background
-          ───────────────────────────────────────────────────────────── */}
-      <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-20 text-center">
-        {/* Interactive 3D Wave Grid ripple canvas */}
-        <div className="absolute inset-0" aria-hidden="true">
-          <WaveGridBackground
-            colorBase="#0a0a0c"
-            colorHigh="#581c87"
-            gridSize={44}
-            cubeHeight={0.38}
-            waveAmplitude={0.24}
-            waveMaxHeight={0.28}
-            autoAnimate
-            vignette
-            className="opacity-60"
-          />
-          <div className="absolute inset-0 bg-[radial-gradient(100%_80%_at_50%_45%,transparent_0%,rgba(9,9,11,0.55)_50%,#09090b_100%)] pointer-events-none" />
-          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#09090b] via-[#09090b]/70 to-transparent pointer-events-none" />
-          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#09090b] to-transparent pointer-events-none" />
-        </div>
-
-        {/* Stretched Centrestaged Typography & Dual Liquid Metal CTAs */}
-        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center">
-          <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] leading-[1.06] tracking-tight text-white">
-            Catalogues that{" "}
-            <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-violet-200 to-indigo-300">
-              read like a store.
-            </span>
-          </h1>
-
-          <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-zinc-400">
-            One platform across merchant acquisition, sales attribution,
-            catalogue publishing, and subscription management — so every
-            product is found, sold, and remembered.
-          </p>
-
-          {/* Two buttons with exact same LiquidMetalButton UI */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/signup">
-              <LiquidMetalButton
-                icon={<ArrowRight className="w-4 h-4 text-purple-300" />}
-                metalConfig={{
-                  colorBack: "#3b82f6",
-                  colorTint: "#93c5fd",
-                }}
-                size="md"
-              >
-                Create a store
-              </LiquidMetalButton>
-            </Link>
-
-            <Link href="/login">
-              <LiquidMetalButton
-                icon={<ArrowRight className="w-4 h-4 text-purple-300" />}
-                metalConfig={{
-                  colorBack: "#3b82f6",
-                  colorTint: "#93c5fd",
-                }}
-                size="md"
-              >
-                Sign in
-              </LiquidMetalButton>
-            </Link>
+        {/* ─────────────────────────────────────────────────────────────
+            1. STRETCHED CENTRESTAGED HERO SECTION (FULL SCREEN)
+               With interactive 3D WaveGrid ripple canvas in background
+            ───────────────────────────────────────────────────────────── */}
+        <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-20 text-center">
+          {/* Interactive 3D Wave Grid ripple canvas */}
+          <div className="absolute inset-0" aria-hidden="true">
+            <WaveGridBackground
+              colorBase="#0a0a0c"
+              colorHigh="#581c87"
+              gridSize={44}
+              cubeHeight={0.38}
+              waveAmplitude={0.24}
+              waveMaxHeight={0.28}
+              autoAnimate
+              vignette
+              className="opacity-60"
+            />
+            <div className="absolute inset-0 bg-[radial-gradient(100%_80%_at_50%_45%,transparent_0%,rgba(9,9,11,0.55)_50%,#09090b_100%)] pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#09090b] via-[#09090b]/70 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#09090b] to-transparent pointer-events-none" />
           </div>
-        </div>
 
-        {/* Scroll Indicator Prompt */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-500 text-xs font-mono tracking-widest uppercase pointer-events-none">
-          <span className="text-[10px] tracking-[0.2em] opacity-75">Scroll to explore</span>
-          <div className="flex h-8 w-5 items-start justify-center rounded-full border border-white/20 p-1">
-            <div className="h-1.5 w-1 rounded-full bg-purple-400 animate-bounce" />
+          {/* Stretched Centrestaged Typography & Dual Liquid Metal CTAs */}
+          <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center">
+            <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] leading-[1.06] tracking-tight text-white">
+              Catalogues that{" "}
+              <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-violet-200 to-indigo-300">
+                read like a store.
+              </span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-zinc-400">
+              One platform across merchant acquisition, sales attribution,
+              catalogue publishing, and subscription management — so every
+              product is found, sold, and remembered.
+            </p>
+
+            {/* Two buttons with exact same LiquidMetalButton UI */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <Link href="/signup">
+                <LiquidMetalButton
+                  icon={<ArrowRight className="w-4 h-4 text-purple-300" />}
+                  metalConfig={{
+                    colorBack: "#3b82f6",
+                    colorTint: "#93c5fd",
+                  }}
+                  size="md"
+                >
+                  Create a store
+                </LiquidMetalButton>
+              </Link>
+
+              <Link href="/login">
+                <LiquidMetalButton
+                  icon={<ArrowRight className="w-4 h-4 text-purple-300" />}
+                  metalConfig={{
+                    colorBack: "#3b82f6",
+                    colorTint: "#93c5fd",
+                  }}
+                  size="md"
+                >
+                  Sign in
+                </LiquidMetalButton>
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* ─────────────────────────────────────────────────────────────
-          2. SCROLL ANIMATION SECTION: ABOUT, FEATURES & PRICING
-             (Apple-style glassmorphic card deck with zero photos)
-          ───────────────────────────────────────────────────────────── */}
-      <section className="relative w-full bg-[#09090b] pt-6 pb-20">
-        <ReactLenis root>
+          {/* Scroll Indicator Prompt */}
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-500 text-xs font-mono tracking-widest uppercase pointer-events-none">
+            <span className="text-[10px] tracking-[0.2em] opacity-75">Scroll to explore</span>
+            <div className="flex h-8 w-5 items-start justify-center rounded-full border border-white/20 p-1">
+              <div className="h-1.5 w-1 rounded-full bg-purple-400 animate-bounce" />
+            </div>
+          </div>
+        </section>
+
+        {/* ─────────────────────────────────────────────────────────────
+            2. SCROLL ANIMATION SECTION: ABOUT, FEATURES & PRICING
+               (Apple-style glassmorphic card deck with zero photos)
+            ───────────────────────────────────────────────────────────── */}
+        <section className="relative w-full bg-[#09090b] pt-6 pb-20">
           <StickySectionCards>
             {/* ── CARD 1: ABOUT ────────────────────────────────────── */}
             <div id="about" className="flex h-full flex-col justify-between">
@@ -324,13 +334,13 @@ export default function HomePage() {
               </div>
             </div>
           </StickySectionCards>
-        </ReactLenis>
-      </section>
+        </section>
 
-      {/* ─────────────────────────────────────────────────────────────
-          3. DUAL-LAYERED FOOTER (CLEAN CLASSIC DIRECTORY OVERLAPPED ON ANIMATED FOOTER)
-          ───────────────────────────────────────────────────────────── */}
-      <UniversalFooter />
-    </main>
+        {/* ─────────────────────────────────────────────────────────────
+            3. ULTIMATE UNIVERSAL FOOTER (SUPERIMPOSED DIRECTORY ON ASCII ART)
+            ───────────────────────────────────────────────────────────── */}
+        <UniversalFooter />
+      </main>
+    </ReactLenis>
   );
 }

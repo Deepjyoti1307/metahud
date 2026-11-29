@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
 
 interface StickySectionCardsProps {
@@ -27,6 +28,11 @@ export function StickySectionCards({
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeTab, setActiveTab] = useState(0);
   const triggerRef = useRef<ScrollTrigger | null>(null);
+
+  // Synchronize Lenis smooth scroll ticker directly with GSAP ScrollTrigger
+  useLenis(() => {
+    ScrollTrigger.update();
+  });
 
   useGSAP(
     () => {
@@ -54,7 +60,7 @@ export function StickySectionCards({
           start: "top 72px",
           end: `+=${window.innerHeight * (totalCards - 1) * 0.9}`,
           pin: true,
-          scrub: 0.6,
+          scrub: 1.2, // 50% smoother damped inertial scrub (up from 0.6)
           pinSpacing: true,
           onUpdate: (self) => {
             const progress = self.progress;
@@ -84,7 +90,7 @@ export function StickySectionCards({
             scale: 0.93,
             y: "-5%",
             opacity: 0.15,
-            duration: 1,
+            duration: 1.2,
             ease: "power2.inOut",
           },
           position,
@@ -97,7 +103,7 @@ export function StickySectionCards({
             y: "0%",
             scale: 1,
             opacity: 1,
-            duration: 1,
+            duration: 1.2,
             ease: "power2.inOut",
           },
           position,
