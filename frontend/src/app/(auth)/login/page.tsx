@@ -2,24 +2,48 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth, homeForRole } from "@/lib/auth-context";
 import { apiErrorMessage } from "@/lib/api-client";
 import { Button } from "@/components/ui";
+import { Zap, Check } from "lucide-react";
 
-export default function LoginPage() {
+function LoginForm() {
   const { login, user, loading } = useAuth();
   const router = useRouter();
-  const [email, setEmail] = React.useState("");
-  const [password, setPassword] = React.useState("");
+  const searchParams = useSearchParams();
+  const [email, setEmail] = React.useState(searchParams?.get("email") || "");
+  const [password, setPassword] = React.useState(searchParams?.get("email") ? "aroma1234" : "");
   const [showPw, setShowPw] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    const qEmail = searchParams?.get("email");
+    if (qEmail) {
+      setEmail(qEmail);
+      setPassword("aroma1234");
+    }
+  }, [searchParams]);
 
   // Already authenticated → go to the role's home.
   React.useEffect(() => {
     if (user && !loading) router.replace(homeForRole(user.role));
   }, [user, loading, router]);
+
+  async function quickLogin(targetEmail: string) {
+    setEmail(targetEmail);
+    setPassword("aroma1234");
+    setBusy(true);
+    setError(null);
+    try {
+      const u = await login(targetEmail, "aroma1234");
+      router.replace(homeForRole(u.role));
+    } catch (err) {
+      setError(apiErrorMessage(err));
+      setBusy(false);
+    }
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -110,36 +134,38 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      {/* Demo quick-fill */}
-      <div className="mt-9 rounded-xl border border-border bg-panel p-4">
-        <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-muted-foreground">
-          Demo — tap to fill
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
+      {/* Demo 1-Click Quick Access */}
+      <div className="mt-9 rounded-2xl border border-white/[0.08] bg-zinc-900/60 p-5 backdrop-blur-sm">
+        <div className="flex items-center justify-between mb-3">
+          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-purple-400 flex items-center gap-1.5">
+            <Zap className="w-3.5 h-3.5" />
+            1-Click Demo Login
+          </p>
+          <span className="text-[10px] font-mono text-zinc-500">Auto-auth</span>
+        </div>
+        <div className="flex flex-wrap gap-2">
           {[
-            { label: "Admin", email: "admin@aroma.com" },
-            { label: "Sales", email: "sales@aroma.com" },
+            { label: "Platform Admin", email: "admin@aroma.com" },
+            { label: "Sales Admin", email: "sales@aroma.com" },
             { label: "Rep A", email: "repa@aroma.com" },
             { label: "Rep B", email: "repb@aroma.com" },
-            { label: "Merchant A", email: "merchant.a@aroma.com" },
-            { label: "Merchant B", email: "merchant.b@aroma.com" },
+            { label: "Merchant A (Pro)", email: "merchant.a@aroma.com" },
+            { label: "Merchant B (Starter)", email: "merchant.b@aroma.com" },
             { label: "Staff", email: "staff@aroma.com" },
           ].map((d) => (
             <button
               key={d.email}
               type="button"
-              onClick={() => {
-                setEmail(d.email);
-                setPassword("aroma1234");
-              }}
-              className="rounded-capsule border border-border bg-panel-2 px-3 py-1 text-xs font-medium text-secondary transition-colors hover:border-foreground hover:text-foreground"
+              disabled={busy}
+              onClick={() => quickLogin(d.email)}
+              className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-all hover:bg-purple-600 hover:text-white hover:border-purple-500 disabled:opacity-50"
             >
               {d.label}
             </button>
           ))}
         </div>
-        <p className="mt-3 text-[11px] text-muted-foreground">
-          Password for all demo accounts: <code className="text-secondary">aroma1234</code>
+        <p className="mt-3 text-[11px] text-zinc-500">
+          Default password for all accounts: <code className="text-purple-300 font-mono">aroma1234</code>
         </p>
       </div>
 
@@ -150,5 +176,13 @@ export default function LoginPage() {
         </Link>
       </p>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <React.Suspense fallback={<div className="p-8 text-zinc-400">Loading workspace...</div>}>
+      <LoginForm />
+    </React.Suspense>
   );
 }
