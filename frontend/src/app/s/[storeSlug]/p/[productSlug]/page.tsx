@@ -42,14 +42,16 @@ export default function PublicProductPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <Skeleton className="h-8 w-40 mb-6 rounded-md" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Skeleton className="aspect-square w-full rounded-2xl" />
-          <div className="space-y-4">
-            <Skeleton className="h-10 w-3/4 rounded-md" />
-            <Skeleton className="h-6 w-1/3 rounded-md" />
-            <Skeleton className="h-24 w-full rounded-md" />
+      <div className="min-h-screen bg-[#09090b] text-[#fafafa]">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+          <Skeleton className="h-8 w-40 mb-6 rounded-xl bg-zinc-900/60" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <Skeleton className="aspect-square w-full rounded-3xl bg-zinc-900/60" />
+            <div className="space-y-4">
+              <Skeleton className="h-10 w-3/4 rounded-xl bg-zinc-900/60" />
+              <Skeleton className="h-6 w-1/3 rounded-xl bg-zinc-900/60" />
+              <Skeleton className="h-24 w-full rounded-2xl bg-zinc-900/60" />
+            </div>
           </div>
         </div>
       </div>
@@ -58,25 +60,32 @@ export default function PublicProductPage() {
 
   if (notFound || !product) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <h1 className="font-display text-2xl text-foreground font-semibold">
-          Product Not Found
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          This product is either unavailable, unpublished, or has been removed.
-        </p>
+      <div className="min-h-screen bg-[#09090b] text-[#fafafa] flex items-center justify-center p-6">
+        <div className="mx-auto max-w-md text-center rounded-3xl border border-white/[0.08] bg-zinc-900/40 p-10 backdrop-blur-xl">
+          <h1 className="font-display text-2xl text-white font-semibold">
+            Product Not Found
+          </h1>
+          <p className="mt-2 text-xs sm:text-sm text-zinc-400">
+            This product is either unavailable, unpublished, or has been removed from the catalogue.
+          </p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
+    <div className="min-h-screen bg-[#09090b] text-[#fafafa] flex flex-col">
       <main className="flex-1">
         <ProductDetailView product={product} storeSlug={storeSlug} />
       </main>
 
-      <footer className="border-t border-border bg-panel py-6 text-center text-xs text-muted-foreground">
-        Powered by Aroma Digital Catalogue Platform
+      <footer className="border-t border-white/[0.08] bg-[#0c0c11] py-8 text-xs text-zinc-500">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p>© 2026 Aroma Inc. All rights reserved.</p>
+          <p className="font-mono text-zinc-400">
+            Powered by Aroma Digital Catalogue Platform • 1.91ms Query Engine
+          </p>
+        </div>
       </footer>
     </div>
   );

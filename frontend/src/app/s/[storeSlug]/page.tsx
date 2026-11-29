@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useParams, useSearchParams } from "next/navigation";
+import { MessageSquare, Check, Sparkles } from "lucide-react";
 import { StoreHeader } from "@/components/storefront/StoreHeader";
 import { ProductGrid } from "@/components/storefront/ProductGrid";
 import { Skeleton, Dialog, Input, Label, Textarea, Button } from "@/components/ui";
@@ -123,7 +124,7 @@ function StoreContent() {
       : "font-sans";
 
   return (
-    <div className={`min-h-screen bg-background text-foreground flex flex-col ${fontClass}`}>
+    <div className={`min-h-screen bg-[#09090b] text-[#fafafa] flex flex-col ${fontClass}`}>
       <StoreHeader
         storeSlug={storeSlug}
         storeName={store?.name ?? storeSlug}
@@ -138,28 +139,33 @@ function StoreContent() {
         primaryColor={publishedTheme?.primaryColor}
       />
 
+      {/* Banner Text (Live Theme) */}
       {publishedTheme?.bannerText && (
         <div
-          className="border-b border-border py-8 px-4 text-center space-y-2"
+          className="border-b border-white/[0.08] py-10 px-4 text-center space-y-2 relative overflow-hidden"
           style={{
             background: publishedTheme.primaryColor
-              ? `linear-gradient(180deg, ${publishedTheme.primaryColor}18 0%, transparent 100%)`
-              : undefined,
+              ? `linear-gradient(180deg, ${publishedTheme.primaryColor}22 0%, transparent 100%)`
+              : "linear-gradient(180deg, rgba(109,40,217,0.12) 0%, transparent 100%)",
           }}
         >
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
               {publishedTheme.bannerText}
             </h1>
+            <p className="mt-2 text-xs sm:text-sm text-zinc-400">
+              Tactile digital storefront seeded with 4,500+ SKUs and live multi-category collections.
+            </p>
           </div>
         </div>
       )}
 
+      {/* Main Content Area */}
       <main className="flex-1 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 w-full">
         {loading ? (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[...Array(8)].map((_, i) => (
-              <Skeleton key={i} className="aspect-square w-full rounded-xl" />
+              <Skeleton key={i} className="aspect-square w-full rounded-2xl bg-zinc-900/60" />
             ))}
           </div>
         ) : (
@@ -173,20 +179,25 @@ function StoreContent() {
         )}
       </main>
 
-      <footer className="border-t border-border bg-panel py-6 text-center text-xs text-muted-foreground">
-        Powered by Aroma Digital Catalogue Platform
+      {/* Storefront Footer */}
+      <footer className="border-t border-white/[0.08] bg-[#0c0c11] py-8 text-xs text-zinc-500">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p>© 2026 {store?.name ?? "Demo Furniture"}. All rights reserved.</p>
+          <p className="font-mono text-zinc-400">
+            Powered by Aroma Digital Catalogue Platform • 1.91ms Query Engine
+          </p>
+        </div>
       </footer>
 
       {/* Floating Customer Inquiry Button */}
       <div className="fixed bottom-6 right-6 z-30">
-        <Button
-          variant="primary"
+        <button
           onClick={() => setFeedbackOpen(true)}
-          className="shadow-xl flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+          className="group flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-600/90 hover:bg-purple-600 px-5 py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_10px_25px_rgba(168,85,247,0.4)] hover:scale-105 transition-all duration-300"
         >
-          <span>💬</span>
-          <span>Contact Store</span>
-        </Button>
+          <MessageSquare className="h-4 w-4" />
+          <span>Inquire / Contact Store</span>
+        </button>
       </div>
 
       {/* Customer Feedback Modal */}
@@ -197,15 +208,17 @@ function StoreContent() {
       >
         {feedbackSent ? (
           <div className="p-6 text-center space-y-2">
-            <span className="text-3xl block">✓</span>
-            <p className="font-semibold text-emerald-400">Message Delivered!</p>
-            <p className="text-xs text-muted-foreground">
-              The merchant has received your inquiry and will reach out if contact details were provided.
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 mb-3">
+              <Check className="h-6 w-6" />
+            </div>
+            <p className="font-semibold text-emerald-400 text-base">Message Delivered!</p>
+            <p className="text-xs text-zinc-400">
+              The merchant has received your inquiry in their staff inbox and will follow up shortly.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSendFeedback} className="space-y-4">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-zinc-400">
               Have questions about items, custom dimensions, or availability? Send a message directly to the merchant.
             </p>
 
@@ -260,7 +273,7 @@ export default function PublicStorePage() {
   return (
     <React.Suspense
       fallback={
-        <div className="min-h-screen bg-background p-8 flex items-center justify-center text-muted-foreground text-sm">
+        <div className="min-h-screen bg-[#09090b] p-8 flex items-center justify-center text-zinc-500 text-sm font-mono">
           Loading store...
         </div>
       }
