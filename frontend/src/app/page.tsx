@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import { WaveGridBackground } from "@/components/ui/wave-grid-background";
 import { LiquidMetalButton } from "@/components/ui";
 import { LandingHeader } from "@/components/landing/LandingHeader";
 import { UniversalFooter } from "@/components/landing/UniversalFooter";
@@ -15,13 +16,25 @@ export default function HomePage() {
 
       {/* ─────────────────────────────────────────────────────────────
           1. STRETCHED CENTRESTAGED HERO SECTION (FULL SCREEN)
-             Requires scrolling to reach the About & feature sections
+             With interactive 3D WaveGrid ripple canvas in background
           ───────────────────────────────────────────────────────────── */}
       <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-20 text-center">
-        {/* Soft, smooth ambient lighting aura — zero blocky pixels */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[480px] w-[720px] rounded-full bg-purple-900/20 blur-[150px]" />
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[320px] w-[500px] rounded-full bg-violet-600/15 blur-[110px]" />
+        {/* Interactive 3D Wave Grid ripple canvas */}
+        <div className="absolute inset-0" aria-hidden="true">
+          <WaveGridBackground
+            colorBase="#0a0a0c"
+            colorHigh="#581c87"
+            gridSize={44}
+            cubeHeight={0.38}
+            waveAmplitude={0.24}
+            waveMaxHeight={0.28}
+            autoAnimate
+            vignette
+            className="opacity-60"
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(100%_80%_at_50%_45%,transparent_0%,rgba(9,9,11,0.55)_50%,#09090b_100%)] pointer-events-none" />
+          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#09090b] via-[#09090b]/70 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#09090b] to-transparent pointer-events-none" />
         </div>
 
         {/* Stretched Centrestaged Typography & Dual Liquid Metal CTAs */}
@@ -315,7 +328,7 @@ export default function HomePage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          3. DUAL-LAYERED FOOTER (CLASSIC FOOTER OVERLAPPED ON ANIMATED FOOTER)
+          3. DUAL-LAYERED FOOTER (CLEAN CLASSIC DIRECTORY OVERLAPPED ON ANIMATED FOOTER)
           ───────────────────────────────────────────────────────────── */}
       <UniversalFooter />
     </main>
