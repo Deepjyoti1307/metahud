@@ -10,15 +10,18 @@ import type { RepReferralsDTO } from "@aroma/shared";
 export default function ReferralsPage() {
   const [data, setData] = useState<RepReferralsDTO | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     async function load() {
       try {
+        setError(null);
         const res = await api<RepReferralsDTO>("/api/sales/referrals");
         setData(res);
-      } catch (e) {
+      } catch (e: any) {
         console.error("Failed to load referrals", e);
+        setError(e?.message || "Failed to load referrals");
       } finally {
         setLoading(false);
       }
@@ -42,6 +45,13 @@ export default function ReferralsPage() {
     <RequireAuth>
       <Shell title="My Referrals & Attribution">
         <div className="space-y-6">
+          {error && (
+            <Card className="p-4 bg-amber-500/10 border-amber-500/20 text-amber-300 text-sm">
+              <p className="font-semibold">Unable to load referral profile</p>
+              <p className="text-xs text-amber-400/80 mt-1">{error}</p>
+            </Card>
+          )}
+
           {/* Referral link card */}
           <Card className="p-6 bg-panel border-border space-y-4">
             <div>

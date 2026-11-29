@@ -65,8 +65,25 @@ export async function getSalesDashboard() {
 // ── Rep Referrals (Sales Rep own view) ───────────────────────
 
 export async function getRepReferrals(userId: string) {
-  const rep = await prisma.salesRep.findUnique({ where: { userId } });
-  if (!rep) throw new NotFoundError("Sales rep profile not found");
+  let rep = await prisma.salesRep.findUnique({ where: { userId } });
+  if (!rep) {
+    const user = await prisma.user.findUnique({ where: { id: userId } });
+    if (user && (user.role === "SALES_ADMIN" || user.role === "MAIN_ADMIN" || user.role === "SALES_REP")) {
+      const salesId = `REP-${user.role === "SALES_ADMIN" ? "ADMIN" : user.id.slice(0, 4).toUpperCase()}`;
+      const token = `ref-${user.role === "SALES_ADMIN" ? "sales-lead" : user.id.slice(0, 6)}-token`;
+      rep = await prisma.salesRep.upsert({
+        where: { userId },
+        update: {},
+        create: {
+          userId,
+          salesId,
+          referralToken: token,
+        },
+      });
+    } else {
+      throw new NotFoundError("Sales rep profile not found");
+    }
+  }
 
   const credited = await prisma.merchant.findMany({
     where: { creditedRepId: userId },

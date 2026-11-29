@@ -83,22 +83,24 @@ export default function SalesDashboardPage() {
           </div>
 
           {/* Quick Navigation Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Card className="p-6 bg-panel border-border flex flex-col justify-between">
-              <div>
-                <h3 className="text-lg font-display text-foreground">Referral Links & Signups</h3>
-                <p className="text-sm text-muted-foreground mt-1">
-                  View and copy your personal merchant referral token and track acquired storefronts.
-                </p>
-              </div>
-              <div className="mt-4">
-                <Link href="/sales/referrals">
-                  <Button variant="secondary" className="w-full sm:w-auto">
-                    Open Referrals →
-                  </Button>
-                </Link>
-              </div>
-            </Card>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {isSalesAdmin && (
+              <Card className="p-6 bg-panel border-border flex flex-col justify-between">
+                <div>
+                  <h3 className="text-lg font-display text-foreground">Team Management</h3>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Monitor sales rep performance, active follow-ups, and credited conversion metrics.
+                  </p>
+                </div>
+                <div className="mt-4">
+                  <Link href="/sales/team">
+                    <Button variant="secondary" className="w-full sm:w-auto">
+                      View Team →
+                    </Button>
+                  </Link>
+                </div>
+              </Card>
+            )}
 
             <Card className="p-6 bg-panel border-border flex flex-col justify-between">
               <div>
@@ -111,6 +113,22 @@ export default function SalesDashboardPage() {
                 <Link href="/sales/leads">
                   <Button variant="secondary" className="w-full sm:w-auto">
                     Open Leads →
+                  </Button>
+                </Link>
+              </div>
+            </Card>
+
+            <Card className="p-6 bg-panel border-border flex flex-col justify-between">
+              <div>
+                <h3 className="text-lg font-display text-foreground">Referral Links & Signups</h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  View and copy your personal merchant referral token and track acquired storefronts.
+                </p>
+              </div>
+              <div className="mt-4">
+                <Link href="/sales/referrals">
+                  <Button variant="secondary" className="w-full sm:w-auto">
+                    Open Referrals →
                   </Button>
                 </Link>
               </div>
