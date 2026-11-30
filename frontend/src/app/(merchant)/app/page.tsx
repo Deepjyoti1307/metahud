@@ -25,7 +25,7 @@ function MetricSkeleton() {
 }
 
 export default function MerchantPage() {
-  const { user, memberships, activeMerchantId } = useAuth();
+  const { user, memberships, activeMerchantId, can } = useAuth();
   const active = activeMerchantId
     ? memberships.find((m) => m.merchantId === activeMerchantId)
     : memberships[0];
@@ -37,6 +37,11 @@ export default function MerchantPage() {
   const [categoryCount, setCategoryCount] = React.useState<number | null>(null);
   const [theme, setTheme] = React.useState<ThemeDTO | null>(null);
   const [billing, setBilling] = React.useState<BillingDetailsDTO | null>(null);
+
+  // Whether this user may read theme / billing at all (staff are denied both
+  // — firing these fetches would just log 403s in the console).
+  const canReadTheme = can("THEME_MANAGE");
+  const canReadBilling = can("BILLING_READ");
 
   React.useEffect(() => {
     let cancelled = false;
@@ -62,20 +67,24 @@ export default function MerchantPage() {
       .then((res) => { if (!cancelled) setCategoryCount(res.data.length); })
       .catch(() => { if (!cancelled) setCategoryCount(0); });
 
-    api<{ ok: boolean; data: ThemeDTO }>("/api/theme/draft", {
-      merchantId: activeMerchantId,
-    })
-      .then((res) => { if (!cancelled) setTheme(res.data); })
-      .catch(() => {});
+    if (canReadTheme) {
+      api<{ ok: boolean; data: ThemeDTO }>("/api/theme/draft", {
+        merchantId: activeMerchantId,
+      })
+        .then((res) => { if (!cancelled) setTheme(res.data); })
+        .catch(() => {});
+    }
 
-    api<{ ok: boolean; data: BillingDetailsDTO }>("/api/billing/subscription", {
-      merchantId: activeMerchantId,
-    })
-      .then((res) => { if (!cancelled) setBilling(res.data); })
-      .catch(() => {});
+    if (canReadBilling) {
+      api<{ ok: boolean; data: BillingDetailsDTO }>("/api/billing/subscription", {
+        merchantId: activeMerchantId,
+      })
+        .then((res) => { if (!cancelled) setBilling(res.data); })
+        .catch(() => {});
+    }
 
     return () => { cancelled = true; };
-  }, [activeMerchantId]);
+  }, [activeMerchantId, canReadTheme, canReadBilling]);
 
   const themeCard = React.useMemo(() => {
     if (!theme) return { value: <MetricSkeleton />, sub: " " };
@@ -165,7 +174,12 @@ export default function MerchantPage() {
                 <span className="text-[11px] font-mono uppercase tracking-wider">Theme Boundary</span>
                 <Palette className="h-4 w-4 text-emerald-400" />
               </div>
-              {theme ? (
+              {!canReadTheme ? (
+                <>
+                  <p className="text-2xl sm:text-3xl font-display font-bold text-zinc-500">Restricted</p>
+                  <p className="text-[11px] text-zinc-500 mt-1 font-mono">Requires THEME_MANAGE</p>
+                </>
+              ) : theme ? (
                 <>
                   <p className={`text-2xl sm:text-3xl font-display font-bold ${theme.published ? "text-emerald-400" : "text-amber-400"}`}>
                     {themeCard.value}
@@ -182,7 +196,12 @@ export default function MerchantPage() {
                 <span className="text-[11px] font-mono uppercase tracking-wider">Storage Plan</span>
                 <ShieldCheck className="h-4 w-4 text-purple-400" />
               </div>
-              {billing ? (
+              {!canReadBilling ? (
+                <>
+                  <p className="text-2xl sm:text-3xl font-display font-bold text-zinc-500">Restricted</p>
+                  <p className="text-[11px] text-zinc-500 mt-1 font-mono">Requires BILLING_READ</p>
+                </>
+              ) : billing ? (
                 <>
                   <p className="text-2xl sm:text-3xl font-display font-bold text-white">
                     {planCard.value}
