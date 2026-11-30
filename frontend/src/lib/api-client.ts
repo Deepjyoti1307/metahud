@@ -16,10 +16,12 @@ const API_BASE =
 export type ApiToken = string | null;
 
 const TOKEN_STORAGE_KEY = "aroma_access_token";
+const MERCHANT_STORAGE_KEY = "aroma_active_merchant_id";
 
 let accessToken: ApiToken =
   typeof window !== "undefined" ? localStorage.getItem(TOKEN_STORAGE_KEY) : null;
-let activeMerchantId: string | null = null;
+let activeMerchantId: string | null =
+  typeof window !== "undefined" ? localStorage.getItem(MERCHANT_STORAGE_KEY) : null;
 
 /** Set by the login/signup response and by successful refreshes. */
 export function setAccessToken(token: ApiToken): void {
@@ -43,6 +45,13 @@ export function getAccessToken(): ApiToken {
 /** Set by the active store selection in AuthContext. */
 export function setActiveMerchantId(merchantId: string | null): void {
   activeMerchantId = merchantId;
+  if (typeof window !== "undefined") {
+    if (merchantId) {
+      localStorage.setItem(MERCHANT_STORAGE_KEY, merchantId);
+    } else {
+      localStorage.removeItem(MERCHANT_STORAGE_KEY);
+    }
+  }
 }
 
 /** Serialize an API error to a user-safe message. */

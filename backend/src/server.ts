@@ -80,7 +80,7 @@ if (require.main === module) {
   const app = createApp();
   startPrismaKeepalive(); // keep the Supabase pooler session warm so idle
   // gaps don't surface as transient P10xx/P2028 "Internal error" 500s.
-  app.listen(env.PORT, () => {
+  app.listen(env.PORT, "0.0.0.0", () => {
     console.log(`[aroma] API listening on ${env.API_URL} (port ${env.PORT})`);
     if (isDemoMode) console.log("[aroma] DEMO_MODE enabled");
   });

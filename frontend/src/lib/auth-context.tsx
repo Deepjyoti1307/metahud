@@ -57,7 +57,12 @@ export function homeForRole(role: Role): string {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = React.useState<UserDTO | null>(null);
   const [memberships, setMemberships] = React.useState<MerchantMembership[]>([]);
-  const [activeMerchantId, setActiveMerchantId] = React.useState<string | null>(null);
+  const [activeMerchantId, setActiveMerchantId] = React.useState<string | null>(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("aroma_active_merchant_id");
+    }
+    return null;
+  });
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
@@ -113,6 +118,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(null);
         setMemberships([]);
         setActiveMerchantId(null);
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("aroma_active_merchant_id");
+        }
       },
       selectMerchant(merchantId) {
         setActiveMerchantId(merchantId);

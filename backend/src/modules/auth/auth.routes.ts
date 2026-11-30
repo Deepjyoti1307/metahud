@@ -13,7 +13,7 @@ import { UnauthorizedError } from "../../lib/errors";
 import { validate } from "../../middleware/validate";
 import { authenticate } from "../../middleware/authenticate";
 import { signup, login, rotateRefreshToken, logout } from "./authService";
-import { env } from "../../config/env";
+import { env, isDemoMode } from "../../config/env";
 
 export const REFRESH_COOKIE = "aroma_refresh";
 
@@ -30,10 +30,10 @@ export function refreshCookieOpts() {
   };
 }
 
-// Login/refresh are the top brute-force targets.
+// Login/refresh are the top brute-force targets. Higher limit in demo mode to prevent test/recording lockouts.
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 20,
+  limit: isDemoMode ? 1000 : 20,
   standardHeaders: "draft-7",
   legacyHeaders: false,
 });
