@@ -4,6 +4,24 @@ Aroma is a production-grade multi-tenant digital catalogue and merchant commerce
 
 It provides an end-to-end operational pipeline across merchant acquisition, referral attribution, catalogue publishing, theme customization, bulk spreadsheet ingestion, customer inquiries, and subscription billing.
 
+## Aroma in 60 seconds
+
+**What it is**
+- Three folders, one repo: a Next.js site (port 3000), an Express API (port 4000), and a `shared` package of the types and rules they both follow.
+- The site never touches the database. Everything goes through the API, and the backend works out *who* you are and *which store* you're in from your login — not from what the page tells it.
+- Log in once, and the app shows only the screens your role is allowed to see.
+
+**What never breaks**
+- Store A can't peek into Store B (try it → 403).
+- Referral credit is permanent: you can hand off who *follows up*, never who *gets the credit*.
+- Bulk imports always land on 1,044 in / 6 rejected — same numbers every time.
+- Double a payment event and it just says "DUPLICATE" — it never bills twice.
+
+**Honest limitations**
+- Payments are a simulator, not a real payment processor.
+- Media lives on the server's disk in dev; real cloud storage is only wired up for the prod config.
+- The "AR" viewer is a basic 3D model viewer (not a real AR pipeline), and nothing here sends real email/SMS.
+
 ---
 
 ## 1. System Architecture & Tech Stack
