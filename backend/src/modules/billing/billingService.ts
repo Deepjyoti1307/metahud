@@ -6,6 +6,36 @@ import type { PaymentEventType } from "@prisma/client";
 
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
+/**
+ * Interactive-transaction runner with P2028/P1017 retry.
+ *
+ * Supabase's pgbouncer (even in session mode) recycles idle server
+ * connections; an interactive transaction opened on a stale session throws
+ * P2028 ("Transaction not found"). Retrying is safe: if the first attempt
+ * somehow committed, the idempotency guard on `eventId` makes the retry a
+ * no-op duplicate. All-or-nothing per attempt — nothing mutates on P2028.
+ */
+async function runInTransaction<T>(
+  fn: (tx: Parameters<Parameters<typeof prisma.$transaction>[0]>[0]) => Promise<T>,
+): Promise<T> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      return await prisma.$transaction(fn);
+    } catch (err) {
+      lastErr = err;
+      const code = (err as { code?: string } | null)?.code;
+      if (code === "P2028" || code === "P1017") {
+        // Stale pgbouncer session — back off briefly, then retry.
+        await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
+}
+
 export async function getBillingDetails(merchantId: string): Promise<BillingDetailsDTO> {
   const subscription = await prisma.subscription.findUnique({
     where: { merchantId },
@@ -178,7 +208,9 @@ export async function processPaymentEvent(input: ProcessEventInput) {
   }
 
   // 4. Atomic transaction: create PaymentEvent, update Subscription, create Payment
-  const result = await prisma.$transaction(async (tx) => {
+  //    (P2028-aware: pgbouncer may recycle idle sessions; retries are safe
+  //     because the eventId idempotency guard makes a re-dispatch a no-op.)
+  const result = await runInTransaction(async (tx) => {
     const event = await tx.paymentEvent.create({
       data: {
         subscriptionId: subscription.id,
