@@ -14,16 +14,19 @@
 // step (WAN DB) never loses the rest of the run.
 
 import { chromium } from "@playwright/test";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readdirSync, copyFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const FRONTEND = process.env.FRONTEND_URL ?? "http://localhost:3000";
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "recordings") + path.sep;
+const DOCS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "docs");
+const DOCS_OUT = path.join(DOCS_DIR, "recordings") + path.sep;
 const LONG = 60000; // WAN DB makes auth redirects slow; give it room.
 
 mkdirSync(OUT, { recursive: true });
+mkdirSync(DOCS_OUT, { recursive: true });
 
 const DEMO = [
   { n: "01-rbac-admin", email: "admin@aroma.com" },
@@ -327,8 +330,36 @@ async function main() {
       2,
     ),
   );
+
+  // Copy artifacts and video to docs/
+  try {
+    const videoDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "videos");
+    const videoFiles = readdirSync(videoDir).filter((f) => f.endsWith(".webm"));
+    if (videoFiles.length > 0) {
+      const latestVideo = videoFiles[videoFiles.length - 1];
+      const srcVideo = path.join(videoDir, latestVideo);
+      const destDocsVideo = path.join(DOCS_DIR, "submission-walkthrough.webm");
+      const destRecordingsVideo = path.join(DOCS_OUT, "submission-walkthrough.webm");
+      copyFileSync(srcVideo, destDocsVideo);
+      copyFileSync(srcVideo, destRecordingsVideo);
+      console.log(`🎥 Video successfully saved to docs/submission-walkthrough.webm`);
+    }
+  } catch (err) {
+    console.warn("Could not copy video to docs:", err.message);
+  }
+
+  try {
+    const files = readdirSync(OUT);
+    for (const f of files) {
+      copyFileSync(path.join(OUT, f), path.join(DOCS_OUT, f));
+    }
+    console.log(`📁 All screenshots and timeline copied to docs/recordings/`);
+  } catch (err) {
+    console.warn("Could not copy artifacts to docs:", err.message);
+  }
+
   console.log(`\nDone. ${results.filter((r) => r.ok).length}/${results.length} steps passed.`);
-  console.log(`Screenshots → ${OUT} · video → frontend/e2e/videos/`);
+  console.log(`Screenshots → ${DOCS_OUT} · video → docs/submission-walkthrough.webm`);
   await browser.close();
 }
 

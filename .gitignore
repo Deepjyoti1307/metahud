@@ -31,8 +31,13 @@ Thumbs.db
 # TS incremental build info
 *.tsbuildinfo
 
-# Docs — track markdown, ignore large binary PDFs
+# Docs — track markdown, ignore large binary PDFs and video recordings
 docs/*.pdf
+*.webm
+*.mp4
+docs/submission-walkthrough.webm
+frontend/e2e/videos/
+frontend/recordings/
 
 # Fixtures — generated binary files
 fixtures/*.xlsx
