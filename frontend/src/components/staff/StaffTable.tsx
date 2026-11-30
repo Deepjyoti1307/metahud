@@ -19,6 +19,15 @@ export function StaffTable({
   onRevokeInvite,
   canManage = true,
 }: StaffTableProps) {
+  if (members.length === 0 && invites.length === 0) {
+    return (
+      <EmptyState
+        title="No team members yet"
+        description="Invite staff to collaborate on your store catalogue, media, and theme."
+      />
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* Active Team Members */}

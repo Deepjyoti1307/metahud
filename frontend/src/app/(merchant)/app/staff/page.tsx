@@ -5,7 +5,7 @@ import { Shell } from "@/components/shell/Shell";
 import { RequireAuth } from "@/components/shell/RequireAuth";
 import { StaffTable } from "@/components/staff/StaffTable";
 import { InviteModal } from "@/components/staff/InviteModal";
-import { Button } from "@/components/ui";
+import { Button, Skeleton } from "@/components/ui";
 import { api, apiErrorMessage } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import type {
@@ -98,7 +98,11 @@ export default function StaffPage() {
           </div>
 
           {loading ? (
-            <p className="text-sm text-muted-foreground">Loading team memberships...</p>
+            <div className="space-y-3">
+              {[...Array(3)].map((_, i) => (
+                <Skeleton key={i} className="h-14 w-full rounded-lg" />
+              ))}
+            </div>
           ) : (
             <StaffTable
               members={members}

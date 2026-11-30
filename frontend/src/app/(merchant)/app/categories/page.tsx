@@ -4,6 +4,7 @@ import * as React from "react";
 import { Shell } from "@/components/shell/Shell";
 import { RequireAuth } from "@/components/shell/RequireAuth";
 import { CategoryManager } from "@/components/catalogue/CategoryManager";
+import { Skeleton } from "@/components/ui";
 import { api, apiErrorMessage } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import type { CategoryDTO } from "@aroma/shared";
@@ -66,7 +67,11 @@ export default function CategoriesPage() {
     <RequireAuth>
       <Shell title="Categories">
         {loading ? (
-          <p className="text-sm text-muted-foreground">Loading store categories...</p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {[...Array(2)].map((_, i) => (
+              <Skeleton key={i} className="h-36 w-full rounded-xl" />
+            ))}
+          </div>
         ) : (
           <CategoryManager
             categories={categories}

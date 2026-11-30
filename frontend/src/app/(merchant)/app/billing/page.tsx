@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Shell } from "@/components/shell/Shell";
 import { RequireAuth } from "@/components/shell/RequireAuth";
-import { Card, Button, Badge, Dialog, Select, Label, Input } from "@/components/ui";
+import { Card, Button, Badge, Dialog, Select, Label, Input, Skeleton } from "@/components/ui";
 import { api } from "@/lib/api-client";
 import type { BillingDetailsDTO } from "@aroma/shared";
 
@@ -119,11 +119,13 @@ export default function BillingPage() {
               <span className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
                 Current Plan
               </span>
-              <div className="flex items-center gap-3">
-                <span className="text-2xl font-bold font-display text-foreground">
-                  {loading ? "—" : data?.subscription.planName}
-                </span>
-                {data && (
+              {loading ? (
+                <Skeleton className="h-8 w-32 rounded" />
+              ) : (
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl font-bold font-display text-foreground">
+                    {data?.subscription.planName}
+                  </span>
                   <Badge
                     className={
                       data.subscription.status === "ACTIVE"
@@ -133,8 +135,8 @@ export default function BillingPage() {
                   >
                     {data.subscription.status}
                   </Badge>
-                )}
-              </div>
+                </div>
+              )}
               <p className="text-xs text-muted-foreground">
                 ${data?.subscription.price ?? 0} / {data?.subscription.billingInterval ?? "month"}
               </p>
@@ -144,11 +146,15 @@ export default function BillingPage() {
               <span className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
                 Billing Period End
               </span>
-              <div className="text-xl font-bold font-display text-foreground">
-                {data?.subscription.currentPeriodEnd
-                  ? new Date(data.subscription.currentPeriodEnd).toLocaleDateString()
-                  : "N/A"}
-              </div>
+              {loading ? (
+                <Skeleton className="h-8 w-32 rounded" />
+              ) : (
+                <div className="text-xl font-bold font-display text-foreground">
+                  {data?.subscription.currentPeriodEnd
+                    ? new Date(data.subscription.currentPeriodEnd).toLocaleDateString()
+                    : "N/A"}
+                </div>
+              )}
               <p className="text-xs text-muted-foreground">
                 {data?.subscription.cancelAtPeriodEnd ? (
                   <span className="text-amber-400">Cancels at period end</span>

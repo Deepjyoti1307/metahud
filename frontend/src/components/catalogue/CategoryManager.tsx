@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import type { CategoryDTO } from "@aroma/shared";
-import { Button, Input, Card, Badge, Dialog } from "@/components/ui";
+import { Button, Input, Card, Badge, Dialog, EmptyState } from "@/components/ui";
 
 interface CategoryManagerProps {
   categories: CategoryDTO[];
@@ -77,8 +77,21 @@ export function CategoryManager({
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {categories.map((c) => (
+      {categories.length === 0 ? (
+        <EmptyState
+          title="No categories yet"
+          description="Create your first catalogue category to organize products for customer navigation."
+          action={
+            canEdit ? (
+              <Button variant="primary" onClick={() => setIsAddingCat(true)}>
+                + Add Category
+              </Button>
+            ) : undefined
+          }
+        />
+      ) : (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {categories.map((c) => (
           <Card key={c.id} className="space-y-3 p-5">
             <div className="flex items-center justify-between">
               <div>
@@ -152,7 +165,8 @@ export function CategoryManager({
             </div>
           </Card>
         ))}
-      </div>
+        </div>
+      )}
 
       {/* Add Category Dialog */}
       <Dialog
