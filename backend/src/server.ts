@@ -14,7 +14,7 @@ import { mediaRouter } from "./modules/media/media.routes";
 import { feedbackRouter } from "./modules/feedback/feedback.routes";
 import { billingRouter } from "./modules/billing/billing.routes";
 import { notFoundHandler, errorHandler } from "./middleware/errorHandler";
-import { prisma } from "./lib/prisma";
+import { prisma, startPrismaKeepalive } from "./lib/prisma";
 
 /**
  * Standalone Express API. CORS is pinned to the Vercel frontend origin with
@@ -78,6 +78,8 @@ function createApp() {
 // Only start listening when run directly (not when imported by tests).
 if (require.main === module) {
   const app = createApp();
+  startPrismaKeepalive(); // keep the Supabase pooler session warm so idle
+  // gaps don't surface as transient P10xx/P2028 "Internal error" 500s.
   app.listen(env.PORT, () => {
     console.log(`[aroma] API listening on ${env.API_URL} (port ${env.PORT})`);
     if (isDemoMode) console.log("[aroma] DEMO_MODE enabled");

@@ -116,6 +116,14 @@ export async function api<T = unknown>(
       return api<T>(path, opts, true);
     }
     setAccessToken(null);
+    // Terminal 401: the session is truly gone (missing/expired Bearer AND a
+    // failed refresh). Don't surface a raw "Missing Bearer access token"
+    // error to the caller — bounce to the login page so a hard refresh or a
+    // dead cookie self-heals. (Refresh calls never carry a Bearer, so they
+    // can't loop here.)
+    if (typeof window !== "undefined" && !path.includes("/auth/")) {
+      window.location.replace("/login");
+    }
     // Fall through to return the 401 body so the caller can redirect to login.
   }
 

@@ -31,6 +31,10 @@ export default function SalesDashboardPage() {
 
   useEffect(() => {
     async function load() {
+      // Don't fire the data request until the session is actually hydrated —
+      // RequireAuth only gates the render, so on a hard refresh / anonymous
+      // visit `user` is null and an unauthenticated call would 401.
+      if (!user) return;
       try {
         if (isSalesAdmin) {
           const data = await api<SalesDashboardDTO>("/api/sales/dashboard");
@@ -42,11 +46,11 @@ export default function SalesDashboardPage() {
       } catch (e) {
         console.error("Failed to load sales data", e);
       } finally {
-        setLoading(false);
+        if (user) setLoading(false);
       }
     }
     load();
-  }, [isSalesAdmin]);
+  }, [user, isSalesAdmin]);
 
   const referralToken = repReferrals?.referralToken ?? "REP-ALICE";
   const referralLink =

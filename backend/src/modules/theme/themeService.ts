@@ -1,7 +1,7 @@
 import type { ThemeConfigInput, ThemeDTO } from "@aroma/shared";
 import { themeConfigSchema } from "@aroma/shared";
 import { Prisma } from "@prisma/client";
-import { prisma } from "../../lib/prisma";
+import { prisma, withPrismaRetry } from "../../lib/prisma";
 import { NotFoundError, ValidationError } from "../../lib/errors";
 
 const DEFAULT_THEME_CONFIG: ThemeConfigInput = {
@@ -26,15 +26,17 @@ export async function getThemeDraft(merchantId: string): Promise<ThemeDTO> {
     const store = await prisma.store.findUnique({ where: { merchantId } });
     if (!store) throw new NotFoundError("Store not found for this merchant");
 
-    theme = await prisma.theme.create({
-      data: {
-        storeId: store.id,
-        merchantId,
-        draftJson: DEFAULT_THEME_CONFIG as any,
-        publishedJson: Prisma.DbNull,
-        version: 0,
-      },
-    });
+    theme = await withPrismaRetry(() =>
+      prisma.theme.create({
+        data: {
+          storeId: store.id,
+          merchantId,
+          draftJson: DEFAULT_THEME_CONFIG as any,
+          publishedJson: Prisma.DbNull,
+          version: 0,
+        },
+      }),
+    );
   }
 
   return {
@@ -65,20 +67,22 @@ export async function saveThemeDraft(
   const store = await prisma.store.findUnique({ where: { merchantId } });
   if (!store) throw new NotFoundError("Store not found for this merchant");
 
-  const theme = await prisma.theme.upsert({
-    where: { storeId: store.id },
-    create: {
-      storeId: store.id,
-      merchantId,
-      draftJson: parsed.data as any,
-      publishedJson: Prisma.DbNull,
-      version: 0,
-    },
-    update: {
-      draftJson: parsed.data as any,
-      // publishedJson NOT updated — stays draft only!
-    },
-  });
+  const theme = await withPrismaRetry(() =>
+    prisma.theme.upsert({
+      where: { storeId: store.id },
+      create: {
+        storeId: store.id,
+        merchantId,
+        draftJson: parsed.data as any,
+        publishedJson: Prisma.DbNull,
+        version: 0,
+      },
+      update: {
+        draftJson: parsed.data as any,
+        // publishedJson NOT updated — stays draft only!
+      },
+    }),
+  );
 
   return {
     id: theme.id,
@@ -104,14 +108,16 @@ export async function publishTheme(merchantId: string): Promise<ThemeDTO> {
     throw new NotFoundError("No theme found to publish");
   }
 
-  const updated = await prisma.theme.update({
-    where: { id: theme.id },
-    data: {
-      publishedJson: theme.draftJson as any,
-      publishedAt: new Date(),
-      version: { increment: 1 },
-    },
-  });
+  const updated = await withPrismaRetry(() =>
+    prisma.theme.update({
+      where: { id: theme.id },
+      data: {
+        publishedJson: theme.draftJson as any,
+        publishedAt: new Date(),
+        version: { increment: 1 },
+      },
+    }),
+  );
 
   return {
     id: updated.id,
