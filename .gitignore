@@ -41,3 +41,5 @@ frontend/recordings/
 
 # Fixtures — generated binary files
 fixtures/*.xlsx
+# Exception: the 2-row update fixture is a required submission artifact
+!fixtures/2-row-update.xlsx
