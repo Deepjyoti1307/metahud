@@ -220,6 +220,17 @@ clear only generated `.next*` directories, and use a free port (for example
 3012). If locks persist after no server is running, pause OneDrive sync or move
 the working copy to a non-synced path such as `C:\dev\metahud`.
 
+## DB pooler mode (do not revert)
+
+`backend/.env` `DATABASE_URL` uses the Supabase **session pooler** (port 5432,
+no `pgbouncer=true`). The previous transaction-pooler URL (port 6543) forced a
+reconnect on every request: ~10s per query. On the session pooler a single
+DB round-trip to `ap-northeast-2` costs ~0.5s and a full API request
+(4–5 sequential Prisma queries in the auth middleware) lands around 2.4–3.7s.
+Verified 2026-11-26. Migrations still use `DIRECT_URL` (port 5432, direct).
+If a closer Supabase region becomes available, the per-query floor drops by
+the saved ~0.5s × queries-per-request.
+
 ## Guardrails for future agents
 
 - Do not discard existing uncommitted UI work.

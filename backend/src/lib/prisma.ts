@@ -1,9 +1,10 @@
 import { PrismaClient } from "@prisma/client";
 
 /**
- * Single PrismaClient per process. In production the Supabase Transaction
- * Pooler (port 6543, pgbouncer) keeps connection count bounded; `directUrl`
- * (port 5432) is only used by `prisma migrate` for schema operations.
+ * Single PrismaClient per process. `DATABASE_URL` must point at the Supabase
+ * SESSION pooler (port 5432, one persistent connection) — the transaction
+ * pooler (port 6543, pgbouncer=true) churns a reconnect every request and
+ * costs ~10s per query. `directUrl` (port 5432) is used by `prisma migrate`.
  */
 declare global {
   // eslint-disable-next-line no-var
