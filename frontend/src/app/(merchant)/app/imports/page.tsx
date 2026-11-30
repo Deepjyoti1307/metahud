@@ -24,9 +24,12 @@ export default function ImportsPage() {
   const [error, setError] = useState<string | null>(null);
 
   const fetchJobs = async () => {
+    if (!activeMerchantId) return;
     try {
       setLoading(true);
-      const res = await api<{ ok: boolean; data: ImportJobDTO[] }>("/api/imports");
+      const res = await api<{ ok: boolean; data: ImportJobDTO[] }>("/api/imports", {
+        merchantId: activeMerchantId,
+      });
       setJobs(res.data);
       if (res.data.length > 0 && !selectedJob) {
         selectJob(res.data[0]);
@@ -40,11 +43,13 @@ export default function ImportsPage() {
   };
 
   const selectJob = async (job: ImportJobDTO) => {
+    if (!activeMerchantId) return;
     setSelectedJob(job);
     if (job.totals.rejected > 0) {
       try {
         const res = await api<{ ok: boolean; data: ImportRowResultDTO[] }>(
-          `/api/imports/${job.id}/results?status=REJECTED`
+          `/api/imports/${job.id}/results?status=REJECTED`,
+          { merchantId: activeMerchantId },
         );
         setRejections(res.data);
       } catch (err) {
@@ -63,6 +68,10 @@ export default function ImportsPage() {
   }, [activeMerchantId]);
 
   const handleFileUpload = async (file: File) => {
+    if (!activeMerchantId) {
+      setError("No active store selected");
+      return;
+    }
     setUploading(true);
     setError(null);
 
@@ -88,7 +97,9 @@ export default function ImportsPage() {
       }
 
       // Refresh jobs list and select newest
-      const updatedJobsRes = await api<{ ok: boolean; data: ImportJobDTO[] }>("/api/imports");
+      const updatedJobsRes = await api<{ ok: boolean; data: ImportJobDTO[] }>("/api/imports", {
+        merchantId: activeMerchantId,
+      });
       setJobs(updatedJobsRes.data);
       const newJob = updatedJobsRes.data.find((j) => j.id === data.data.id) || data.data;
       await selectJob(newJob);
