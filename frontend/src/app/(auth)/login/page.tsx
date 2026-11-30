@@ -6,7 +6,71 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth, homeForRole } from "@/lib/auth-context";
 import { apiErrorMessage } from "@/lib/api-client";
 import { Button } from "@/components/ui";
-import { Zap, Check } from "lucide-react";
+import { Zap, Eye, EyeOff, Shield, TrendingUp, Store, ArrowRight, Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const DEMO_PERSONAS = [
+  {
+    category: "Platform Governance",
+    badgeColor: "border-purple-500/30 text-purple-300 bg-purple-500/10",
+    accounts: [
+      {
+        role: "Main Admin",
+        title: "Platform Administrator",
+        email: "admin@aroma.com",
+        desc: "Full governance, tenant lifecycle & audit log",
+      },
+    ],
+  },
+  {
+    category: "Sales Hub",
+    badgeColor: "border-emerald-500/30 text-emerald-300 bg-emerald-500/10",
+    accounts: [
+      {
+        role: "Sales Admin",
+        title: "Sales Director",
+        email: "sales@aroma.com",
+        desc: "Team performance & lead distribution",
+      },
+      {
+        role: "Sales Rep",
+        title: "Rep Alice",
+        email: "repa@aroma.com",
+        desc: "Permanent token REP-ALICE & referrals",
+      },
+      {
+        role: "Sales Rep",
+        title: "Rep Bob",
+        email: "repb@aroma.com",
+        desc: "Attribution pipeline & merchant leads",
+      },
+    ],
+  },
+  {
+    category: "Merchant Studio",
+    badgeColor: "border-blue-500/30 text-blue-300 bg-blue-500/10",
+    accounts: [
+      {
+        role: "Merchant Owner",
+        title: "Demo Furniture (Pro)",
+        email: "merchant.a@aroma.com",
+        desc: "4,500+ SKUs, theme studio & bulk import",
+      },
+      {
+        role: "Merchant Owner",
+        title: "Starter Merchant",
+        email: "merchant.b@aroma.com",
+        desc: "Standard 1,000 product catalogue plan",
+      },
+      {
+        role: "Merchant Staff",
+        title: "Staff Member",
+        email: "staff@aroma.com",
+        desc: "Catalogue & media editor (no billing)",
+      },
+    ],
+  },
+];
 
 function LoginForm() {
   const { login, user, loading } = useAuth();
@@ -16,6 +80,7 @@ function LoginForm() {
   const [password, setPassword] = React.useState(searchParams?.get("email") ? "aroma1234" : "");
   const [showPw, setShowPw] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const [activePersonaEmail, setActivePersonaEmail] = React.useState<string | null>(null);
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
@@ -26,7 +91,7 @@ function LoginForm() {
     }
   }, [searchParams]);
 
-  // Already authenticated → go to the role's home.
+  // Already authenticated → redirect to role home
   React.useEffect(() => {
     if (user && !loading) router.replace(homeForRole(user.role));
   }, [user, loading, router]);
@@ -34,6 +99,7 @@ function LoginForm() {
   async function quickLogin(targetEmail: string) {
     setEmail(targetEmail);
     setPassword("aroma1234");
+    setActivePersonaEmail(targetEmail);
     setBusy(true);
     setError(null);
     try {
@@ -42,6 +108,7 @@ function LoginForm() {
     } catch (err) {
       setError(apiErrorMessage(err));
       setBusy(false);
+      setActivePersonaEmail(null);
     }
   }
 
@@ -55,29 +122,93 @@ function LoginForm() {
     } catch (err) {
       setError(apiErrorMessage(err));
       setBusy(false);
+      setActivePersonaEmail(null);
     }
   }
 
   return (
-    <div>
-      <p className="mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.35em] text-muted-foreground">
-        <span className="inline-block h-px w-8 bg-accent-violet-bright/60" aria-hidden="true" />
-        Sign in
-      </p>
-      <h1 className="font-display text-4xl leading-tight tracking-tight text-foreground">
-        Welcome back.
-      </h1>
-      <p className="mt-3 text-sm text-secondary">
-        Enter your credentials to reach your Aroma workspace.
-      </p>
+    <div className="space-y-8">
+      {/* ── 1. HEADER ────────────────────────────────────────────── */}
+      <div>
+        <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-xs font-mono text-purple-300 mb-3">
+          <Zap className="h-3.5 w-3.5" />
+          <span>Access Authentication</span>
+        </div>
+        <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          Welcome back.
+        </h1>
+        <p className="mt-2 text-xs sm:text-sm text-zinc-400">
+          Enter credentials or choose from the 7 pre-seeded evaluation personas below.
+        </p>
+      </div>
 
-      <form onSubmit={submit} className="mt-9 space-y-7">
-        <div className="space-y-2">
+      {/* ── 2. 7 DEMO PERSONAS 1-CLICK LAUNCHER ──────────────────── */}
+      <div className="rounded-3xl border border-white/[0.1] bg-[#0c0c11]/80 p-5 sm:p-6 backdrop-blur-2xl shadow-2xl">
+        <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-4">
+          <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-purple-300 flex items-center gap-1.5 font-semibold">
+            <Zap className="h-3.5 w-3.5 text-purple-400" />
+            7 Demo Personas (1-Click Auto-Auth)
+          </span>
+          <span className="text-[10px] font-mono text-zinc-500">pw: aroma1234</span>
+        </div>
+
+        <div className="space-y-4">
+          {DEMO_PERSONAS.map((group) => (
+            <div key={group.category} className="space-y-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 block">
+                {group.category}
+              </span>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {group.accounts.map((acc) => {
+                  const isSigningIn = busy && activePersonaEmail === acc.email;
+
+                  return (
+                    <button
+                      key={acc.email}
+                      type="button"
+                      disabled={busy}
+                      onClick={() => quickLogin(acc.email)}
+                      className={cn(
+                        "group relative flex flex-col text-left rounded-xl border border-white/[0.08] bg-zinc-900/50 p-3 hover:border-purple-500/50 hover:bg-white/[0.05] transition-all duration-200 disabled:opacity-50",
+                        isSigningIn && "border-purple-500 bg-purple-950/30",
+                      )}
+                    >
+                      <div className="flex items-center justify-between w-full mb-1">
+                        <span className="text-xs font-semibold text-white group-hover:text-purple-200 transition-colors">
+                          {acc.title}
+                        </span>
+                        {isSigningIn ? (
+                          <Loader2 className="h-3.5 w-3.5 text-purple-400 animate-spin" />
+                        ) : (
+                          <ArrowRight className="h-3 w-3 text-zinc-600 group-hover:text-purple-300 group-hover:translate-x-0.5 transition-all" />
+                        )}
+                      </div>
+
+                      <span className="text-[10px] font-mono text-zinc-400 truncate">
+                        {acc.email}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── 3. STANDARD LOGIN FORM ─────────────────────────────────── */}
+      <form onSubmit={submit} className="rounded-3xl border border-white/[0.08] bg-zinc-900/30 p-6 backdrop-blur-xl space-y-4">
+        <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 block mb-2">
+          Or Sign In With Custom Email
+        </span>
+
+        <div className="space-y-1.5">
           <label
             htmlFor="email"
-            className="block text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground"
+            className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400"
           >
-            Email
+            Email Address
           </label>
           <input
             id="email"
@@ -86,26 +217,22 @@ function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@aroma.com"
-            className="w-full border-b border-border bg-transparent pb-2.5 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-foreground"
+            placeholder="admin@aroma.com"
+            className="w-full rounded-xl border border-white/[0.08] bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all"
           />
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <label
               htmlFor="password"
-              className="block text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground"
+              className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400"
             >
               Password
             </label>
-            <a
-              href="#"
-              className="text-xs font-medium text-accent-violet-bright hover:underline"
-            >
-              Forgot?
-            </a>
+            <span className="text-[10px] font-mono text-purple-400">Default: aroma1234</span>
           </div>
+
           <div className="relative">
             <input
               id="password"
@@ -115,73 +242,56 @@ function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full border-b border-border bg-transparent pb-2.5 pr-14 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-foreground"
+              className="w-full rounded-xl border border-white/[0.08] bg-black/50 pl-3.5 pr-10 py-2.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all"
             />
             <button
               type="button"
               onClick={() => setShowPw((v) => !v)}
-              className="absolute right-0 top-1/2 -translate-y-1/2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition"
             >
-              {showPw ? "Hide" : "Show"}
+              {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
-        {error && <p className="text-sm text-destructive">{error}</p>}
+        {error && (
+          <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+            {error}
+          </div>
+        )}
 
-        <Button type="submit" disabled={busy} className="h-12 w-full text-sm">
-          {busy ? "Signing in…" : "Sign in"}
+        <Button
+          type="submit"
+          disabled={busy}
+          className="w-full h-11 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-medium text-xs tracking-wide uppercase transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)] mt-2"
+        >
+          {busy ? "Authenticating…" : "Sign In to Workspace"}
         </Button>
       </form>
 
-      {/* Demo 1-Click Quick Access */}
-      <div className="mt-9 rounded-2xl border border-white/[0.08] bg-zinc-900/60 p-5 backdrop-blur-sm">
-        <div className="flex items-center justify-between mb-3">
-          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-purple-400 flex items-center gap-1.5">
-            <Zap className="w-3.5 h-3.5" />
-            1-Click Demo Login
-          </p>
-          <span className="text-[10px] font-mono text-zinc-500">Auto-auth</span>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {[
-            { label: "Platform Admin", email: "admin@aroma.com" },
-            { label: "Sales Admin", email: "sales@aroma.com" },
-            { label: "Rep A", email: "repa@aroma.com" },
-            { label: "Rep B", email: "repb@aroma.com" },
-            { label: "Merchant A (Pro)", email: "merchant.a@aroma.com" },
-            { label: "Merchant B (Starter)", email: "merchant.b@aroma.com" },
-            { label: "Staff", email: "staff@aroma.com" },
-          ].map((d) => (
-            <button
-              key={d.email}
-              type="button"
-              disabled={busy}
-              onClick={() => quickLogin(d.email)}
-              className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-all hover:bg-purple-600 hover:text-white hover:border-purple-500 disabled:opacity-50"
-            >
-              {d.label}
-            </button>
-          ))}
-        </div>
-        <p className="mt-3 text-[11px] text-zinc-500">
-          Default password for all accounts: <code className="text-purple-300 font-mono">aroma1234</code>
-        </p>
-      </div>
-
-      <p className="mt-8 text-sm text-muted-foreground">
-        New to Aroma?{" "}
-        <Link href="/signup" className="font-medium text-foreground underline-offset-4 hover:underline">
-          Create a store
+      {/* ── 4. SIGN UP LINK ────────────────────────────────────────── */}
+      <div className="text-center text-xs text-zinc-500">
+        Need to register a new tenant?{" "}
+        <Link
+          href="/signup"
+          className="font-medium text-purple-300 hover:text-purple-200 underline underline-offset-4"
+        >
+          Create a store (with sales referral)
         </Link>
-      </p>
+      </div>
     </div>
   );
 }
 
 export default function LoginPage() {
   return (
-    <React.Suspense fallback={<div className="p-8 text-zinc-400">Loading workspace...</div>}>
+    <React.Suspense
+      fallback={
+        <div className="p-8 text-center font-mono text-xs text-zinc-500">
+          Loading auth workspace...
+        </div>
+      }
+    >
       <LoginForm />
     </React.Suspense>
   );
