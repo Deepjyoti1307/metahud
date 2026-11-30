@@ -35,6 +35,37 @@ Rules:
   CTAs use the regular `Button`.
 - Empty states and skeletons required on every data page.
 
+## Live-data rule (enforced)
+
+No dashboard may render hardcoded numbers. Verified state:
+
+- Sales hub (`/sales`) and Platform hub (`/platform`) — fully API-driven
+  (`/api/sales/*`, `/api/platform/*`).
+- Merchant hub (`/app`) — the four metric cards now pull live data, keyed to
+  the active store:
+  - Catalog inventory → `GET /api/catalog/products?pageSize=1` (`total`)
+  - Collections → `GET /api/catalog/categories` (`.length`)
+  - Theme boundary → `GET /api/theme/draft` (`published` vs `draft`,
+    `gridColumns`/`density`)
+  - Storage plan → `GET /api/billing/subscription` (`planName`, `status`,
+    `billingInterval`)
+  - Each card shows a `MetricSkeleton` pulse while loading.
+- Any new dashboard page MUST follow the same pattern: fetch on mount,
+  skeleton while loading, empty state on zero rows — never static mock values.
+
+## Sequence (progress)
+
+1. ✅ Shell: persistent **left** glass panel, open by default; TopBar
+   hamburger (left of the title) collapses it; mobile drawer from the left.
+   No all-caps labels, no fake latency badges, no non-functional search.
+2. ✅ Merchant hub live metrics (above).
+3. Landing page refinement (sticky-card section wired; Antigravity also added
+   its own `StickySectionCards` — keep one, drop the other)
+4. Auth demo role pills
+5. Catalog tables, theme editor, imports, billing polish
+6. Platform + sales dashboard polish
+7. Storefront
+
 ## What is installed
 
 - shadcn base: `button, avatar, dropdown-menu, sidebar, sheet, tooltip,
@@ -54,23 +85,22 @@ Rules:
 
 `frontend/src/components/shell/`:
 
-- `Shell.tsx` owns sidebar state: desktop = collapse toggle (64px ↔ 256px,
-  hamburger), mobile = fixed drawer with backdrop (same hamburger).
-- `TopBar.tsx`: hamburger button + page title on the left; store link
-  (merchant roles only) + email on the right. Nothing else.
-- `Sidebar.tsx`: brand mark + "Aroma" (hidden when collapsed), merchant store
-  selector (expanded, merchant role only), permission-filtered nav with icons,
-  user email + logout footer. No badges, no labels, no glow effects.
-
-## Sequence
-
-1. ✅ Shell (hamburger sidebar + clean topbar)
-2. Landing page (hero refinement + sticky-card section already wired)
-3. Auth (demo role pills)
-4. Merchant dashboard + catalog tables
-5. Theme editor, imports, billing
-6. Platform + sales dashboards
-7. Storefront
+- **Navigation lives in a persistent left-hand glass panel**
+  (`Sidebar.tsx`, 288px), **open by default** on desktop. The TopBar hamburger
+  (left side, next to the page title) collapses it to zero width; clicking it
+  again reopens it.
+  Panel surface is translucent (`bg-[#0e0e14]/60 backdrop-blur-2xl`, inset
+  edge highlight) over ambient purple glows placed by `Shell.tsx`.
+- **Mobile (<md)**: the same panel becomes an off-canvas drawer sliding in
+  from the left, with a blurred backdrop; closes on backdrop click or after
+  a nav link is tapped.
+- `TopBar.tsx`: hamburger (left) + page title, user email on the right.
+  Nothing else.
+- `Sidebar.tsx` content (unchanged set): header (Aroma + workspace key +
+  close), store switcher (merchant roles with >1 store only),
+  permission-filtered nav with icons, user + logout footer. No badges, no
+  all-caps labels, no glow effects on items.
+- `Shell.tsx` owns the open/closed state (default open).
 
 Do not break: route paths, `api-client.ts`, `auth-context.tsx`, `nav.ts`
 permission filtering.

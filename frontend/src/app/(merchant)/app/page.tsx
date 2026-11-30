@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import {
   Package,
@@ -8,7 +9,6 @@ import {
   Palette,
   ExternalLink,
   ArrowRight,
-  Sparkles,
   Layers,
   Database,
   ShieldCheck,
@@ -16,6 +16,13 @@ import {
 import { Shell } from "@/components/shell/Shell";
 import { RequireAuth } from "@/components/shell/RequireAuth";
 import { useAuth } from "@/lib/auth-context";
+import { api } from "@/lib/api-client";
+import type { BillingDetailsDTO, CategoryDTO, Paginated, ProductDTO, ThemeDTO } from "@aroma/shared";
+
+/** Pulsing placeholder shown while a live metric is loading. */
+function MetricSkeleton() {
+  return <div className="h-8 w-20 animate-pulse rounded-md bg-white/[0.06]" />;
+}
 
 export default function MerchantPage() {
   const { user, memberships, activeMerchantId } = useAuth();
@@ -24,6 +31,69 @@ export default function MerchantPage() {
     : memberships[0];
   const storeSlug = active?.merchant?.slug ?? "furniture";
   const storeName = active?.merchant?.name ?? "Demo Furniture";
+
+  // Live metrics — all four cards read real endpoints, keyed to the active store.
+  const [productTotal, setProductTotal] = React.useState<number | null>(null);
+  const [categoryCount, setCategoryCount] = React.useState<number | null>(null);
+  const [theme, setTheme] = React.useState<ThemeDTO | null>(null);
+  const [billing, setBilling] = React.useState<BillingDetailsDTO | null>(null);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    setProductTotal(null);
+    setCategoryCount(null);
+    setTheme(null);
+    setBilling(null);
+
+    if (!activeMerchantId) return;
+
+    // Pass the merchant id explicitly: on first mount the api-client's
+    // module-level merchant var can still be null (auth context hydrates
+    // first), and a missing x-merchant-id header is a 400 from the backend.
+    api<Paginated<ProductDTO>>("/api/catalog/products?pageSize=1", {
+      merchantId: activeMerchantId,
+    })
+      .then((res) => { if (!cancelled) setProductTotal(res.total); })
+      .catch(() => { if (!cancelled) setProductTotal(0); });
+
+    api<{ ok: boolean; data: CategoryDTO[] }>("/api/catalog/categories", {
+      merchantId: activeMerchantId,
+    })
+      .then((res) => { if (!cancelled) setCategoryCount(res.data.length); })
+      .catch(() => { if (!cancelled) setCategoryCount(0); });
+
+    api<{ ok: boolean; data: ThemeDTO }>("/api/theme/draft", {
+      merchantId: activeMerchantId,
+    })
+      .then((res) => { if (!cancelled) setTheme(res.data); })
+      .catch(() => {});
+
+    api<{ ok: boolean; data: BillingDetailsDTO }>("/api/billing/subscription", {
+      merchantId: activeMerchantId,
+    })
+      .then((res) => { if (!cancelled) setBilling(res.data); })
+      .catch(() => {});
+
+    return () => { cancelled = true; };
+  }, [activeMerchantId]);
+
+  const themeCard = React.useMemo(() => {
+    if (!theme) return { value: <MetricSkeleton />, sub: " " };
+    const state = theme.published ? "Published" : "Draft";
+    const cfg = theme.published ?? theme.draft;
+    return {
+      value: state,
+      sub: `${cfg.gridColumns}-col ${cfg.density} grid`,
+    };
+  }, [theme]);
+
+  const planCard = React.useMemo(() => {
+    if (!billing) return { value: <MetricSkeleton />, sub: " " };
+    return {
+      value: billing.subscription.planName,
+      sub: `${billing.subscription.status.replace(/_/g, " ").toLowerCase()} · ${billing.subscription.billingInterval.toLowerCase()}`,
+    };
+  }, [billing]);
 
   return (
     <RequireAuth>
@@ -36,7 +106,6 @@ export default function MerchantPage() {
             <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-xs font-mono text-purple-300 mb-3">
-                  <Sparkles className="h-3 w-3" />
                   <span>Merchant Studio Hub</span>
                 </div>
                 <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white">
@@ -59,15 +128,21 @@ export default function MerchantPage() {
             </div>
           </div>
 
-          {/* ── 2. CORE METRICS ────────────────────────────────────── */}
+          {/* ── 2. LIVE METRICS ─────────────────────────────────────── */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="rounded-2xl border border-white/[0.08] bg-zinc-900/40 p-5 backdrop-blur-xl">
               <div className="flex items-center justify-between text-zinc-500 mb-2">
                 <span className="text-[11px] font-mono uppercase tracking-wider">Catalog Inventory</span>
                 <Package className="h-4 w-4 text-purple-400" />
               </div>
-              <p className="text-2xl sm:text-3xl font-display font-bold text-white">4,500+</p>
-              <p className="text-[11px] text-zinc-400 mt-1 font-mono">Seeded SKUs • Sub-2ms Queries</p>
+              {productTotal === null ? (
+                <MetricSkeleton />
+              ) : (
+                <p className="text-2xl sm:text-3xl font-display font-bold text-white">
+                  {productTotal.toLocaleString()}
+                </p>
+              )}
+              <p className="text-[11px] text-zinc-400 mt-1 font-mono">Active SKUs in your store</p>
             </div>
 
             <div className="rounded-2xl border border-white/[0.08] bg-zinc-900/40 p-5 backdrop-blur-xl">
@@ -75,8 +150,14 @@ export default function MerchantPage() {
                 <span className="text-[11px] font-mono uppercase tracking-wider">Collections</span>
                 <FolderTree className="h-4 w-4 text-blue-400" />
               </div>
-              <p className="text-2xl sm:text-3xl font-display font-bold text-white">6</p>
-              <p className="text-[11px] text-zinc-400 mt-1 font-mono">Living, Dining, Bedroom, Decor</p>
+              {categoryCount === null ? (
+                <MetricSkeleton />
+              ) : (
+                <p className="text-2xl sm:text-3xl font-display font-bold text-white">
+                  {categoryCount}
+                </p>
+              )}
+              <p className="text-[11px] text-zinc-400 mt-1 font-mono">Top-level categories</p>
             </div>
 
             <div className="rounded-2xl border border-white/[0.08] bg-zinc-900/40 p-5 backdrop-blur-xl">
@@ -84,8 +165,16 @@ export default function MerchantPage() {
                 <span className="text-[11px] font-mono uppercase tracking-wider">Theme Boundary</span>
                 <Palette className="h-4 w-4 text-emerald-400" />
               </div>
-              <p className="text-2xl sm:text-3xl font-display font-bold text-emerald-400">Published</p>
-              <p className="text-[11px] text-zinc-400 mt-1 font-mono">Steep Slate • Compact Grid</p>
+              {theme ? (
+                <>
+                  <p className={`text-2xl sm:text-3xl font-display font-bold ${theme.published ? "text-emerald-400" : "text-amber-400"}`}>
+                    {themeCard.value}
+                  </p>
+                  <p className="text-[11px] text-zinc-400 mt-1 font-mono">{themeCard.sub}</p>
+                </>
+              ) : (
+                <MetricSkeleton />
+              )}
             </div>
 
             <div className="rounded-2xl border border-white/[0.08] bg-zinc-900/40 p-5 backdrop-blur-xl">
@@ -93,8 +182,16 @@ export default function MerchantPage() {
                 <span className="text-[11px] font-mono uppercase tracking-wider">Storage Plan</span>
                 <ShieldCheck className="h-4 w-4 text-purple-400" />
               </div>
-              <p className="text-2xl sm:text-3xl font-display font-bold text-white">Pro Tier</p>
-              <p className="text-[11px] text-zinc-400 mt-1 font-mono">Unlimited High-Res Media</p>
+              {billing ? (
+                <>
+                  <p className="text-2xl sm:text-3xl font-display font-bold text-white">
+                    {planCard.value}
+                  </p>
+                  <p className="text-[11px] text-zinc-400 mt-1 font-mono">{planCard.sub}</p>
+                </>
+              ) : (
+                <MetricSkeleton />
+              )}
             </div>
           </div>
 
@@ -120,7 +217,7 @@ export default function MerchantPage() {
                   Product Catalogue
                 </h3>
                 <p className="text-xs text-zinc-400 leading-relaxed">
-                  Browse, search, and manage 4,500+ inventory SKUs with SKU normalization and price controls.
+                  Browse, search, and manage your inventory with SKU normalization and price controls.
                 </p>
               </Link>
 
