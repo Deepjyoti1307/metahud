@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { api, getAccessToken } from "@/lib/api-client";
+import { Shell } from "@/components/shell/Shell";
+import { RequireAuth } from "@/components/shell/RequireAuth";
 import type { ImportJobDTO, ImportRowResultDTO } from "@aroma/shared";
 import {
   ImportDropzone,
@@ -130,63 +132,67 @@ export default function ImportsPage() {
   };
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto pb-16">
-      <div>
-        <h1 className="font-serif text-3xl font-normal text-foreground">Bulk Catalogue Import</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Import thousands of products with automatic category resolution, duplicate SKU detection, and instant rejection reporting.
-        </p>
-      </div>
-
-      {error && (
-        <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-xs text-destructive flex items-center justify-between">
-          <span>{error}</span>
-          <button type="button" onClick={() => setError(null)} className="underline ml-4">
-            Dismiss
-          </button>
-        </div>
-      )}
-
-      {/* Upload Dropzone */}
-      <ImportDropzone onFileSelect={handleFileUpload} uploading={uploading} />
-
-      {/* Latest / Selected Job Details */}
-      {selectedJob && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-serif text-xl text-foreground flex items-center gap-2">
-              Import Result: <span className="font-mono text-sm text-secondary">{selectedJob.fileName}</span>
-            </h2>
-            <span className="text-xs font-mono text-muted-foreground">
-              {new Date(selectedJob.createdAt).toLocaleString()}
-            </span>
+    <RequireAuth>
+      <Shell title="Bulk Catalogue Import">
+        <div className="space-y-8 pb-8">
+          <div>
+            <h1 className="font-serif text-3xl font-normal text-foreground">Bulk Catalogue Import</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Import thousands of products with automatic category resolution, duplicate SKU detection, and instant rejection reporting.
+            </p>
           </div>
 
-          <ImportMetrics totals={selectedJob.totals} />
+          {error && (
+            <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-xs text-destructive flex items-center justify-between">
+              <span>{error}</span>
+              <button type="button" onClick={() => setError(null)} className="underline ml-4">
+                Dismiss
+              </button>
+            </div>
+          )}
 
-          {/* Rejection Details */}
-          <RejectionTable
-            jobId={selectedJob.id}
-            rejectedRows={rejections}
-            onDownloadCsv={handleDownloadCsv}
-            downloading={downloading}
-          />
+          {/* Upload Dropzone */}
+          <ImportDropzone onFileSelect={handleFileUpload} uploading={uploading} />
+
+          {/* Latest / Selected Job Details */}
+          {selectedJob && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-serif text-xl text-foreground flex items-center gap-2">
+                  Import Result: <span className="font-mono text-sm text-secondary">{selectedJob.fileName}</span>
+                </h2>
+                <span className="text-xs font-mono text-muted-foreground">
+                  {new Date(selectedJob.createdAt).toLocaleString()}
+                </span>
+              </div>
+
+              <ImportMetrics totals={selectedJob.totals} />
+
+              {/* Rejection Details */}
+              <RejectionTable
+                jobId={selectedJob.id}
+                rejectedRows={rejections}
+                onDownloadCsv={handleDownloadCsv}
+                downloading={downloading}
+              />
+            </div>
+          )}
+
+          {/* Import History */}
+          <div className="space-y-4 pt-4 border-t border-border">
+            <h3 className="font-serif text-lg text-foreground">Import History</h3>
+            {loading ? (
+              <div className="p-8 text-center text-xs text-muted-foreground">Loading history…</div>
+            ) : (
+              <ImportHistoryTable
+                jobs={jobs}
+                onSelectJob={selectJob}
+                selectedJobId={selectedJob?.id}
+              />
+            )}
+          </div>
         </div>
-      )}
-
-      {/* Import History */}
-      <div className="space-y-4 pt-4 border-t border-border">
-        <h3 className="font-serif text-lg text-foreground">Import History</h3>
-        {loading ? (
-          <div className="p-8 text-center text-xs text-muted-foreground">Loading history…</div>
-        ) : (
-          <ImportHistoryTable
-            jobs={jobs}
-            onSelectJob={selectJob}
-            selectedJobId={selectedJob?.id}
-          />
-        )}
-      </div>
-    </div>
+      </Shell>
+    </RequireAuth>
   );
 }

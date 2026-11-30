@@ -121,10 +121,10 @@ export default function BillingPage() {
               </span>
               {loading ? (
                 <Skeleton className="h-8 w-32 rounded" />
-              ) : (
+              ) : data ? (
                 <div className="flex items-center gap-3">
                   <span className="text-2xl font-bold font-display text-foreground">
-                    {data?.subscription.planName}
+                    {data.subscription.planName}
                   </span>
                   <Badge
                     className={
@@ -136,6 +136,8 @@ export default function BillingPage() {
                     {data.subscription.status}
                   </Badge>
                 </div>
+              ) : (
+                <span className="text-sm text-muted-foreground">No subscription data</span>
               )}
               <p className="text-xs text-muted-foreground">
                 ${data?.subscription.price ?? 0} / {data?.subscription.billingInterval ?? "month"}
