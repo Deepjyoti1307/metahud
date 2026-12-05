@@ -63,7 +63,7 @@ export default function BillingPage() {
     try {
       await api("/api/billing/plan-change", {
         method: "POST",
-        body: JSON.stringify({ nextPlanId: targetPlanId }),
+        body: { nextPlanId: targetPlanId },
       });
       setNotice(`Plan switch scheduled to ${targetName} at period end.`);
       await loadBilling();
@@ -82,12 +82,12 @@ export default function BillingPage() {
     try {
       const res = await api<{ ok: boolean; data: any }>("/api/billing/events", {
         method: "POST",
-        body: JSON.stringify({
+        body: {
           eventId: simEventId,
           type: simEventType,
           subscriptionId: data.subscription.id,
           payload: { nextPlanId: "plan-pro" },
-        }),
+        },
       });
 
       setSimResult(JSON.stringify(res.data, null, 2));

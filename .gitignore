@@ -36,7 +36,8 @@ docs/*.pdf
 *.webm
 *.mp4
 docs/submission-walkthrough.webm
-frontend/e2e/videos/
+demo_output/
+frontend/e2e/
 frontend/recordings/
 
 # Fixtures — generated binary files

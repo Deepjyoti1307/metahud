@@ -80,7 +80,7 @@ export default function ThemeEditorPage() {
     try {
       const res = await api<{ ok: boolean; data: ThemeDTO }>("/api/theme/draft", {
         method: "PUT",
-        body: JSON.stringify(draft),
+        body: draft,
       });
       setTheme(res.data);
       setSavedNotice("Draft saved successfully! (Not yet published to live store)");
@@ -99,7 +99,7 @@ export default function ThemeEditorPage() {
       // First save current draft to ensure it's up to date
       await api("/api/theme/draft", {
         method: "PUT",
-        body: JSON.stringify(draft),
+        body: draft,
       });
 
       // Promote to published

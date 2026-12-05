@@ -50,7 +50,7 @@ export default function LeadsPage() {
     try {
       await api(`/api/sales/leads/${selectedLead.id}/assignment`, {
         method: "PATCH",
-        body: JSON.stringify({ newOwnerUserId }),
+        body: { newOwnerUserId },
       });
       setSelectedLead(null);
       await loadData();

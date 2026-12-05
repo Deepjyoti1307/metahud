@@ -48,7 +48,7 @@ export default function PlatformMerchantsPage() {
     try {
       await api(`/api/platform/merchants/${merchant.id}/status`, {
         method: "PATCH",
-        body: JSON.stringify({ status: nextStatus }),
+        body: { status: nextStatus },
       });
       await loadData();
     } catch (e) {
@@ -63,10 +63,10 @@ export default function PlatformMerchantsPage() {
     try {
       await api(`/api/platform/referrals/${correctingMerchant.id}/correction`, {
         method: "POST",
-        body: JSON.stringify({
+        body: {
           newCreditedRepUserId: newRepUserId,
           reason: reason.trim(),
-        }),
+        },
       });
       setCorrectingMerchant(null);
       setReason("");
